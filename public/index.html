@@ -1,0 +1,5209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="The Big Year — A clean, cozy, responsive annual wall calendar planner for Misogi challenges, mini-adventures, travel, date nights, and intentional year planning." />
+  <meta name="theme-color" content="#F6F1E9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="The Big Year" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6F1E9'/%3E%3Crect x='10' y='13' width='44' height='40' rx='8' fill='%23FFFDF9' stroke='%23C4573B' stroke-width='4'/%3E%3Cline x1='22' y1='8' x2='22' y2='18' stroke='%23C4573B' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='42' y1='8' x2='42' y2='18' stroke='%23C4573B' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='12' y1='25' x2='52' y2='25' stroke='%23E5DCCD' stroke-width='3'/%3E%3Ccircle cx='32' cy='39' r='6' fill='%23C4573B'/%3E%3C/svg%3E" />
+  <title>The Big Year — Cozy Annual Wall Calendar</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Theme Tokens — strictly scoped to .app-shell (never on :root) */
+    .app-shell[data-theme="linen"] {
+      --canvas: #F6F1E9;
+      --surface: #FFFDF9;
+      --elevated: #FFFFFF;
+      --subtle: #F2ECE2;
+      --weekend: #F4EDE2;
+      --empty-cell: #EFE9DF;
+      --border: #E5DCCD;
+      --border-strong: #D5C8B4;
+      --ink-1: #2C241E;
+      --ink-2: #685C51;
+      --ink-3: #7A6E62;
+      --accent: #C4573B;
+      --accent-hover: #AC482E;
+      --accent-soft: #FAEAE5;
+      --accent-ink: #FFFDF9;
+      --success: #4A7856;
+      --success-soft: rgba(74, 120, 86, 0.14);
+      --selection-wash: rgba(196, 87, 59, 0.15);
+      --shadow-sm: 0 1px 2px rgba(44, 36, 30, 0.05);
+      --shadow-md: 0 8px 24px rgba(44, 36, 30, 0.10), 0 2px 6px rgba(44, 36, 30, 0.06);
+      --shadow-lg: 0 18px 44px rgba(44, 36, 30, 0.16), 0 4px 12px rgba(44, 36, 30, 0.08);
+      --backdrop: rgba(44, 36, 30, 0.34);
+      --grain-opacity: 0.025;
+      --ribbon-alpha: 0.14;
+      --ribbon-hover-alpha: 0.22;
+      color-scheme: light;
+    }
+
+    .app-shell[data-theme="fireside"] {
+      --canvas: #181411;
+      --surface: #221D19;
+      --elevated: #2A241F;
+      --subtle: #1E1916;
+      --weekend: #29231E;
+      --empty-cell: #1B1714;
+      --border: #362E27;
+      --border-strong: #4A4037;
+      --ink-1: #F2EBE0;
+      --ink-2: #B8ACA0;
+      --ink-3: #96897D;
+      --accent: #DC7457;
+      --accent-hover: #E7876C;
+      --accent-soft: #3D241D;
+      --accent-ink: #FFFDF9;
+      --success: #6CA07A;
+      --success-soft: rgba(108, 160, 122, 0.20);
+      --selection-wash: rgba(220, 116, 87, 0.22);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.56);
+      --backdrop: rgba(10, 8, 6, 0.62);
+      --grain-opacity: 0.03;
+      --ribbon-alpha: 0.23;
+      --ribbon-hover-alpha: 0.33;
+      color-scheme: dark;
+    }
+
+    .app-shell {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--canvas);
+      color: var(--ink-1);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Subtle warm paper texture overlay */
+    .app-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .app-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .serif {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-main {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink-1);
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .year-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .year-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-2);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .year-step-btn:hover {
+      background: var(--surface);
+      color: var(--ink-1);
+    }
+
+    .year-label-btn {
+      padding: 0 10px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-1);
+      transition: background-color 0.15s ease;
+    }
+
+    .year-label-btn:hover {
+      background: var(--surface);
+    }
+
+    /* View Switcher */
+    .view-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-tab {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--ink-1);
+    }
+
+    .view-tab[aria-selected="true"] {
+      background: var(--elevated);
+      color: var(--ink-1);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 170px;
+      height: 34px;
+      padding: 0 28px 0 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--ink-1);
+      font-size: 13px;
+      transition: width 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .search-input:focus {
+      width: 220px;
+      background: var(--elevated);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-3);
+      font-size: 14px;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--ink-1);
+    }
+
+    .btn-soft {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-1);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-soft:hover {
+      background: var(--subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: grid;
+      place-items: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--subtle);
+      color: var(--ink-1);
+    }
+
+    /* Filter & Misogi Beacon Strip */
+    .filter-bar {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .filter-bar-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .category-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+      padding: 2px 0;
+    }
+
+    .category-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      background: var(--subtle);
+      color: var(--ink-1);
+    }
+
+    .cat-pill.active {
+      background: var(--ink-1);
+      color: var(--surface);
+      border-color: var(--ink-1);
+    }
+
+    .cat-pill.active .cat-count {
+      color: var(--surface);
+      opacity: 0.78;
+    }
+
+    .cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .misogi-beacon {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-1);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      max-width: 340px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .misogi-beacon:hover {
+      border-color: var(--accent);
+    }
+
+    .misogi-star {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .misogi-beacon-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .misogi-beacon-days {
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Sample Notice Strip */
+    .sample-banner {
+      max-width: 1560px;
+      width: calc(100% - 40px);
+      margin: 12px auto 0;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-2);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sample-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-inline-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-inline-link:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Main Content Container */
+    .main-stage {
+      flex: 1;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 20px 36px;
+      min-width: 0;
+    }
+
+    /* View Sub-bar */
+    .wall-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-sm {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--subtle);
+      color: var(--ink-1);
+      font-weight: 600;
+    }
+
+    .wall-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ink-2);
+      flex-wrap: wrap;
+    }
+
+    .wall-stat strong {
+      color: var(--ink-1);
+      font-weight: 600;
+    }
+
+    /* YEAR WALL VIEW */
+    .year-wall-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .year-wall-scroll {
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .year-wall-board {
+      width: 100%;
+      min-width: var(--wall-min-width, 960px);
+    }
+
+    .wall-header-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border-strong);
+      position: sticky;
+      top: 0;
+      z-index: 8;
+    }
+
+    .wall-corner {
+      position: sticky;
+      left: 0;
+      z-index: 9;
+      background: var(--subtle);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      padding: 7px 4px;
+    }
+
+    .wall-dow-track {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 37), minmax(0, 1fr));
+    }
+
+    .wall-dow-cell {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      padding: 7px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .wall-dow-cell:last-child {
+      border-right: none;
+    }
+
+    .wall-dow-cell.is-weekend {
+      background: var(--weekend);
+      color: var(--ink-2);
+    }
+
+    .month-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .month-row:last-child {
+      border-bottom: none;
+    }
+
+    .month-label-cell {
+      position: sticky;
+      left: 0;
+      z-index: 6;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 4px;
+      transition: background-color 0.15s ease;
+    }
+
+    .month-label-cell:hover {
+      background: var(--subtle);
+    }
+
+    .month-abbr {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-1);
+    }
+
+    .month-mini-count {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .month-track {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 37), minmax(0, 1fr));
+      grid-template-rows: 23px repeat(3, var(--lane-h, 20px)) minmax(6px, auto);
+      row-gap: 2px;
+      padding-bottom: 3px;
+      min-height: var(--row-min-h, 94px);
+      position: relative;
+      user-select: none;
+    }
+
+    .day-cell {
+      grid-row: 1 / -1;
+      min-width: 0;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+      padding: 3px 3px 2px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      position: relative;
+      background: var(--surface);
+      transition: background-color 0.12s ease;
+    }
+
+    .day-cell:last-of-type {
+      border-right: none;
+    }
+
+    .day-cell.is-weekend {
+      background: var(--weekend);
+    }
+
+    .day-cell.is-empty {
+      background: var(--empty-cell);
+      cursor: default;
+    }
+
+    .day-cell:not(.is-empty):hover {
+      background: var(--subtle);
+    }
+
+    .day-cell.is-today {
+      box-shadow: inset 0 2px 0 var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .day-cell.is-drag-select {
+      background: var(--selection-wash) !important;
+    }
+
+    .day-cell.is-drop-target {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .day-num {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      color: var(--ink-2);
+      pointer-events: none;
+    }
+
+    .day-cell.is-today .day-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .day-more-btn {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      color: var(--accent);
+      padding: 0 3px;
+      border-radius: 4px;
+      z-index: 4;
+      justify-self: center;
+      align-self: center;
+    }
+
+    .day-more-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Spanning Event Ribbons (shared by Year Wall, Quarter, Month) */
+    .event-ribbon {
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: var(--lane-h, 20px);
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--ink-1);
+      background: var(--ribbon-bg, var(--subtle));
+      border-left: 3px solid var(--cat-color, var(--accent));
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.12s ease, opacity 0.15s ease;
+    }
+
+    .event-ribbon:hover {
+      background: var(--ribbon-hover-bg, var(--subtle));
+      z-index: 3;
+    }
+
+    .event-ribbon.is-misogi {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-left: none;
+      font-weight: 600;
+      padding: 0 7px;
+    }
+
+    .event-ribbon.is-misogi:hover {
+      background: var(--accent-hover);
+    }
+
+    .event-ribbon.clipped-left {
+      margin-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      border-left-width: 0;
+    }
+
+    .event-ribbon.clipped-right {
+      margin-right: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .event-ribbon.is-done {
+      opacity: 0.62;
+    }
+
+    .event-ribbon.is-done .ribbon-title {
+      text-decoration: line-through;
+    }
+
+    .event-ribbon.is-dimmed {
+      opacity: 0.22;
+    }
+
+    .ribbon-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    /* QUARTER VIEW */
+    .quarter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .quarter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .month-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .month-card-header {
+      padding: 12px 14px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .month-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+
+    .month-card-title:hover {
+      color: var(--accent);
+    }
+
+    .month-card-meta {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .cal7-dow-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .cal7-dow {
+      text-align: center;
+      padding: 6px 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+
+    .cal7-dow.is-weekend {
+      background: var(--weekend);
+      color: var(--ink-2);
+    }
+
+    .cal7-week-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: 26px repeat(var(--lanes, 3), var(--lane-h, 21px)) 6px;
+      row-gap: 3px;
+      min-height: var(--week-min-h, 88px);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .cal7-week-row:last-child {
+      border-bottom: none;
+    }
+
+    .cal7-day-cell {
+      grid-row: 1 / -1;
+      min-width: 0;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+      padding: 4px 5px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .cal7-day-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .cal7-day-cell.is-weekend {
+      background: var(--weekend);
+    }
+
+    .cal7-day-cell.is-outside {
+      background: var(--empty-cell);
+    }
+
+    .cal7-day-cell.is-outside .day-num {
+      color: var(--ink-3);
+      opacity: 0.6;
+    }
+
+    .cal7-day-cell.is-today {
+      background: var(--accent-soft);
+      box-shadow: inset 0 2px 0 var(--accent);
+    }
+
+    .cal7-day-cell.is-selected {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .cal7-day-cell:hover {
+      background: var(--subtle);
+    }
+
+    /* MONTH VIEW */
+    .month-scrubber {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0 10px;
+    }
+
+    .month-scrubber::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrubber-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      min-width: 54px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .scrubber-pill:hover {
+      background: var(--subtle);
+      color: var(--ink-1);
+    }
+
+    .scrubber-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .scrubber-label {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .scrubber-dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 6px;
+    }
+
+    .scrubber-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+    }
+
+    .scrubber-pill.active .scrubber-dot {
+      background: var(--accent-ink) !important;
+      opacity: 0.9;
+    }
+
+    .month-hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .month-hero-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .month-hero-title h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .month-board {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .month-board .cal7-week-row {
+      --lane-h: 23px;
+      --week-min-h: 112px;
+    }
+
+    .mobile-dots-row {
+      display: none;
+    }
+
+    .selected-day-card {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .selected-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .selected-day-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .day-events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-event-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease;
+    }
+
+    .day-event-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .day-event-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .day-event-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+
+    .day-event-item.is-done .day-event-title {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .day-event-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .day-event-notes {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    /* TIMELINE VIEW */
+    .timeline-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .timeline-month {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-month-head {
+      padding: 12px 16px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timeline-month-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .timeline-empty {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink-3);
+      font-size: 13px;
+    }
+
+    .timeline-items {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.12s ease;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-item:hover {
+      background: var(--subtle);
+    }
+
+    .timeline-date-col {
+      width: 118px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding-top: 2px;
+    }
+
+    .timeline-cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .check-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--accent-ink);
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    /* Floating Hover Popover */
+    .hover-popover {
+      position: fixed;
+      z-index: 60;
+      max-width: 280px;
+      background: var(--elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .hover-popover.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .popover-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 3px;
+    }
+
+    .popover-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+
+    .popover-date {
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
+
+    .popover-notes {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Popover Menu ("More") */
+    .menu-anchor {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 230px;
+      background: var(--elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      display: none;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+    }
+
+    .menu-item {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-1);
+      text-align: left;
+    }
+
+    .menu-item:hover {
+      background: var(--subtle);
+    }
+
+    .menu-item.danger {
+      color: var(--accent);
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 5px 6px;
+    }
+
+    /* Drawers & Bottom Sheets */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: var(--backdrop);
+      display: none;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      max-height: 100vh;
+      overflow: hidden;
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--ink-1);
+      font-size: 14px;
+    }
+
+    .form-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-1);
+    }
+
+    .cat-picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .cat-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .cat-choice.selected {
+      border-color: var(--ink-1);
+      background: var(--ink-1);
+      color: var(--surface);
+    }
+
+    .recurrence-preview {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .btn-danger {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-danger:hover {
+      border-color: var(--accent);
+    }
+
+    /* Misogi & Rhythm Drawer Cards */
+    .rhythm-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rhythm-card.misogi-hero {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+    }
+
+    .rhythm-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-tile-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-1);
+    }
+
+    .stat-tile-label {
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--success);
+      transition: width 0.25s ease;
+    }
+
+    .pace-chart {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 5px;
+      align-items: end;
+      height: 92px;
+      padding-top: 8px;
+    }
+
+    .pace-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .pace-bar {
+      width: 100%;
+      min-height: 5px;
+      border-radius: 4px 4px 2px 2px;
+      background: var(--accent);
+      opacity: 0.78;
+      transition: opacity 0.15s ease, height 0.25s ease;
+    }
+
+    .pace-col:hover .pace-bar {
+      opacity: 1;
+    }
+
+    .pace-month {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .milestone-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+    }
+
+    .milestone-text {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .milestone-row.done .milestone-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    /* Centered Modal (Categories) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch-btn.selected {
+      border-color: var(--ink-1);
+      transform: scale(1.1);
+    }
+
+    .cat-manage-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    /* Undo Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      background: var(--ink-1);
+      color: var(--surface);
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo {
+      color: var(--accent);
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* Mobile Responsive Layout */
+    @media (max-width: 767px) {
+      .header-main {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+
+      .brand-title {
+        font-size: 17px;
+      }
+
+      .view-switcher {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .view-tab {
+        flex: 1;
+        text-align: center;
+        padding: 7px 6px;
+        font-size: 12px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .search-wrap {
+        display: none;
+      }
+
+      .search-wrap.mobile-open {
+        display: flex;
+        order: 4;
+        width: 100%;
+      }
+
+      .search-wrap.mobile-open .search-input {
+        width: 100%;
+      }
+
+      .filter-bar-inner {
+        padding: 8px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .misogi-beacon {
+        max-width: 100%;
+        justify-content: space-between;
+      }
+
+      .main-stage {
+        padding: 12px 14px 32px;
+      }
+
+      .sample-banner {
+        width: calc(100% - 28px);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .rhythm-label-hide {
+        display: none;
+      }
+
+      /* Drawers become cozy bottom sheets on phones */
+      .drawer-backdrop {
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .drawer-panel {
+        max-width: 100%;
+        max-height: 90vh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 20px 20px 0 0;
+      }
+
+      .drawer-foot {
+        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .timeline-item {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .timeline-date-col {
+        width: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .month-board .cal7-week-row {
+        grid-template-rows: 26px 20px 6px;
+        min-height: 62px;
+        --week-min-h: 62px;
+      }
+
+      .month-board .event-ribbon {
+        display: none;
+      }
+
+      .month-board .mobile-dots-row {
+        display: flex;
+        grid-row: 2;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        flex-wrap: wrap;
+        padding: 0 3px;
+        pointer-events: none;
+      }
+
+      .mobile-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+      }
+    }
+
+    /* Clean Print Wall Poster */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.4in;
+      }
+
+      .site-header,
+      .filter-bar,
+      .sample-banner,
+      .wall-toolbar,
+      .hover-popover,
+      .drawer-backdrop,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      .app-shell::before {
+        display: none;
+      }
+
+      .app-shell,
+      .year-wall-frame,
+      .day-cell {
+        background: #FFFFFF !important;
+        color: #1A1A1A !important;
+        box-shadow: none !important;
+      }
+
+      .main-stage {
+        padding: 0;
+        max-width: none;
+      }
+
+      .year-wall-scroll {
+        overflow: visible !important;
+      }
+
+      .year-wall-board {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+
+      .month-row {
+        break-inside: avoid;
+      }
+
+      .month-track {
+        min-height: 64px !important;
+      }
+
+      .event-ribbon {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="appShell" class="app-shell" data-theme="linen">
+    <div class="app-inner">
+      <!-- Sticky Top Header -->
+      <header class="site-header">
+        <div class="header-main">
+          <div class="brand-group">
+            <div class="brand-mark">
+              <div class="brand-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <circle cx="12" cy="15.5" r="2" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <h1 class="brand-title serif">The Big Year</h1>
+            </div>
+            <div class="year-stepper" aria-label="Select year">
+              <button id="prevYearBtn" class="year-step-btn" type="button" title="Previous year" aria-label="Previous year">&#8249;</button>
+              <button id="yearLabelBtn" class="year-label-btn serif tabular" type="button" title="Jump to current year">2026</button>
+              <button id="nextYearBtn" class="year-step-btn" type="button" title="Next year" aria-label="Next year">&#8250;</button>
+            </div>
+          </div>
+
+          <nav class="view-switcher" role="tablist" aria-label="Calendar views">
+            <button id="viewWallBtn" class="view-tab" type="button" role="tab" data-view="wall" aria-selected="true">Year Wall</button>
+            <button id="viewQuarterBtn" class="view-tab" type="button" role="tab" data-view="quarter" aria-selected="false">Quarter</button>
+            <button id="viewMonthBtn" class="view-tab" type="button" role="tab" data-view="month" aria-selected="false">Month</button>
+            <button id="viewTimelineBtn" class="view-tab" type="button" role="tab" data-view="timeline" aria-selected="false">Timeline</button>
+          </nav>
+
+          <div class="header-actions">
+            <div id="searchWrap" class="search-wrap">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="searchInput" class="search-input" type="search" placeholder="Filter plans (/)" aria-label="Search plans" />
+              <button id="searchClearBtn" class="search-clear" type="button" title="Clear search" aria-label="Clear search" hidden>&times;</button>
+            </div>
+
+            <button id="mobileSearchToggleBtn" class="btn-icon" type="button" title="Search plans" aria-label="Toggle search" style="display: none;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+
+            <button id="rhythmDrawerBtn" class="btn-soft" type="button" title="Misogi and Annual Rhythm">
+              <span aria-hidden="true">&#10022;</span>
+              <span class="rhythm-label-hide">Year Rhythm</span>
+            </button>
+
+            <button id="shareBtn" class="btn-soft" type="button" title="Share calendar with friends or family">
+              <span id="shareBtnDot" class="cat-dot" style="background: var(--success); display: none;"></span>
+              <span id="shareBtnLabel">Share</span>
+            </button>
+
+            <button id="newPlanBtn" class="btn-primary" type="button" title="Add new plan (N)">
+              <span>+ Plan</span>
+            </button>
+
+            <div class="menu-anchor">
+              <button id="moreMenuBtn" class="btn-icon" type="button" title="More options" aria-label="More options" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="19" cy="12" r="2"></circle>
+                </svg>
+              </button>
+              <div id="moreDropdown" class="dropdown-menu" role="menu">
+                <button id="menuSwitchDeskBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Open Cozy Desk Edition</span>
+                  <span style="color: var(--ink-3); font-size: 12px;">&#8599;</span>
+                </button>
+                <div class="menu-divider"></div>
+                <button id="menuThemeBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Theme</span>
+                  <span id="menuThemeValue" style="color: var(--ink-3); font-size: 12px;">Warm Linen</span>
+                </button>
+                <button id="menuTodayBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Jump to Today</span>
+                  <span style="color: var(--ink-3); font-size: 12px;">T</span>
+                </button>
+                <button id="menuCategoriesBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Manage Categories</span>
+                </button>
+                <div class="menu-divider"></div>
+                <button id="menuExportIcsBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Export Calendar (.ics)</span>
+                </button>
+                <button id="menuExportJsonBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Export Backup (.json)</span>
+                </button>
+                <button id="menuImportJsonBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Import Backup (.json)</span>
+                </button>
+                <button id="menuPrintBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Print Wall Poster</span>
+                </button>
+                <div class="menu-divider"></div>
+                <button id="menuSampleToggleBtn" class="menu-item" type="button" role="menuitem">
+                  <span>Load Starter Sample Year</span>
+                </button>
+                <button id="menuClearYearBtn" class="menu-item danger" type="button" role="menuitem">
+                  <span>Clear Year Plans</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Strip & Misogi Beacon -->
+        <div class="filter-bar">
+          <div class="filter-bar-inner">
+            <div id="categoryStrip" class="category-strip" aria-label="Filter by category"></div>
+            <button id="misogiBeaconBtn" class="misogi-beacon" type="button" title="Open Year Rhythm &amp; Misogi spotlight">
+              <span class="misogi-star">&#10022;</span>
+              <span id="misogiBeaconText" class="misogi-beacon-text">Set your Misogi challenge</span>
+              <span id="misogiBeaconDays" class="misogi-beacon-days tabular"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sample Notice Strip -->
+      <div id="sampleBanner" class="sample-banner" hidden>
+        <span>Viewing a curated starter year — drag, edit, or clear anytime to begin with a blank canvas.</span>
+        <div class="sample-banner-actions">
+          <button id="startBlankBtn" class="btn-inline-link" type="button">Start blank year</button>
+          <button id="dismissSampleBtn" class="btn-soft" type="button" style="height: 28px; padding: 0 10px; font-size: 12px;">Dismiss</button>
+        </div>
+      </div>
+
+      <!-- Active View Stage -->
+      <main id="mainStage" class="main-stage"></main>
+    </div>
+
+    <!-- Floating Hover Popover -->
+    <div id="hoverPopover" class="hover-popover" role="tooltip" aria-hidden="true">
+      <div id="popoverCat" class="popover-cat"></div>
+      <div id="popoverTitle" class="popover-title"></div>
+      <div id="popoverDate" class="popover-date tabular"></div>
+      <div id="popoverNotes" class="popover-notes"></div>
+    </div>
+
+    <!-- Event Composer Drawer -->
+    <div id="eventDrawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="eventDrawerTitle">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <h2 id="eventDrawerTitle" class="serif">Plan Something</h2>
+          <button id="closeEventDrawerBtn" class="btn-icon" type="button" aria-label="Close composer">&times;</button>
+        </div>
+        <form id="eventForm" class="drawer-body">
+          <div class="form-field">
+            <label class="form-label" for="evTitleInput">What are you planning?</label>
+            <input id="evTitleInput" class="form-input" type="text" required maxlength="120" placeholder="e.g., Kyoto Autumn Trip, Monthly Date Night..." />
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">Category</span>
+            <div id="evCatPicker" class="cat-picker-grid"></div>
+          </div>
+
+          <div class="date-row">
+            <div class="form-field">
+              <label class="form-label" for="evStartInput">Start date</label>
+              <input id="evStartInput" class="form-input tabular" type="date" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="evEndInput">End date</label>
+              <input id="evEndInput" class="form-input tabular" type="date" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">Quick span</span>
+            <div class="quick-chips">
+              <button class="chip-btn" type="button" data-span="1">1 day</button>
+              <button class="chip-btn" type="button" data-span="weekend">Weekend</button>
+              <button class="chip-btn" type="button" data-span="3">3 days</button>
+              <button class="chip-btn" type="button" data-span="7">1 week</button>
+            </div>
+          </div>
+
+          <div id="recurrenceField" class="form-field">
+            <label class="form-label" for="evRepeatSelect">Repeat rhythm</label>
+            <select id="evRepeatSelect" class="form-select">
+              <option value="none">Once (no repeat)</option>
+              <option value="weekly">Weekly through year-end</option>
+              <option value="biweekly">Every 2 weeks through year-end</option>
+              <option value="monthly">Monthly through year-end</option>
+              <option value="kevin">Every 8 weeks (Kevin's Rule — 6/yr)</option>
+            </select>
+            <div id="recurrencePreview" class="recurrence-preview"></div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="evNotesInput">Cozy notes &amp; details</label>
+            <textarea id="evNotesInput" class="form-textarea" placeholder="Packing thoughts, trailhead, restaurant idea, why it matters..."></textarea>
+          </div>
+
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+            <input id="evDoneInput" type="checkbox" style="width: 16px; height: 16px; accent-color: var(--success);" />
+            <span>Mark as completed</span>
+          </label>
+        </form>
+        <div class="drawer-foot">
+          <div id="evDeleteGroup" style="display: flex; align-items: center; gap: 6px;">
+            <button id="evDeleteBtn" class="btn-danger" type="button" hidden>Delete</button>
+            <button id="evDeleteSeriesBtn" class="btn-danger" type="button" hidden>Delete Series</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+            <button id="evCancelBtn" class="btn-soft" type="button">Cancel</button>
+            <button id="evSaveBtn" class="btn-primary" type="submit" form="eventForm">Save Plan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day Detail Sheet -->
+    <div id="dayDrawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="dayDrawerTitle">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <h2 id="dayDrawerTitle" class="serif">Day Details</h2>
+            <div id="dayDrawerSubtitle" style="font-size: 12px; color: var(--ink-2); margin-top: 2px;"></div>
+          </div>
+          <button id="closeDayDrawerBtn" class="btn-icon" type="button" aria-label="Close day sheet">&times;</button>
+        </div>
+        <div id="dayDrawerBody" class="drawer-body"></div>
+        <div class="drawer-foot">
+          <button id="dayAddPlanBtn" class="btn-primary" type="button" style="width: 100%; justify-content: center;">+ Plan on this day</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Year Rhythm & Misogi Drawer -->
+    <div id="rhythmDrawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="rhythmDrawerTitle">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <h2 id="rhythmDrawerTitle" class="serif">Year Rhythm &amp; Misogi</h2>
+          <button id="closeRhythmDrawerBtn" class="btn-icon" type="button" aria-label="Close rhythm drawer">&times;</button>
+        </div>
+        <div id="rhythmDrawerBody" class="drawer-body"></div>
+      </div>
+    </div>
+
+    <!-- Manage Categories Modal -->
+    <div id="catModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+      <div class="modal-card">
+        <div class="drawer-head">
+          <h2 id="catModalTitle" class="serif">Categories &amp; Colors</h2>
+          <button id="closeCatModalBtn" class="btn-icon" type="button" aria-label="Close categories modal">&times;</button>
+        </div>
+        <div id="catModalBody" class="drawer-body"></div>
+      </div>
+    </div>
+
+    <!-- Share & Collaborate Modal -->
+    <div id="shareModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="modal-card">
+        <div class="drawer-head">
+          <h2 id="shareModalTitle" class="serif">Share Calendar</h2>
+          <button id="closeShareModalBtn" class="btn-icon" type="button" aria-label="Close share modal">&times;</button>
+        </div>
+        <div id="shareModalBody" class="drawer-body"></div>
+      </div>
+    </div>
+
+    <!-- Hidden File Input for JSON Import -->
+    <input id="importJsonInput" class="hidden-input" type="file" accept=".json,application/json" />
+
+    <!-- Undo Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <span id="toastMsg"></span>
+      <button id="toastUndoBtn" class="toast-undo" type="button" hidden>Undo</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'big_year_planner_v1';
+
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const MONTH_ABBR = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const DOW_SHORT = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      const DOW_MED = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+      const COZY_SWATCHES = [
+        '#C4573B', '#4A7856', '#446E85', '#B36270',
+        '#B8822E', '#7E5C78', '#6E665D', '#A84A32',
+        '#6B7F4B', '#53688A', '#C97A4B', '#5C493E'
+      ];
+
+      const DEFAULT_CATEGORIES = [
+        { id: 'misogi', name: 'Misogi', color: '#C4573B', isDefault: true, isMisogi: true },
+        { id: 'adventure', name: 'Mini-Adventure', color: '#4A7856', isDefault: true },
+        { id: 'travel', name: 'Travel', color: '#446E85', isDefault: true },
+        { id: 'date', name: 'Date Night', color: '#B36270', isDefault: true },
+        { id: 'health', name: 'Health & Ritual', color: '#B8822E', isDefault: true },
+        { id: 'family', name: 'Family & Friends', color: '#7E5C78', isDefault: true },
+        { id: 'work', name: 'Deep Sprint', color: '#6E665D', isDefault: true }
+      ];
+
+      // =========================================================================
+      // Pure Date Utilities (Strict YYYY-MM-DD strings, UTC math only, zero DST bugs)
+      // =========================================================================
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toISODate(y, m, d) {
+        return y + '-' + pad2(m + 1) + '-' + pad2(d);
+      }
+
+      function daysInMonth(y, m) {
+        return new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      }
+
+      function parseISODate(iso) {
+        if (typeof iso !== 'string') return null;
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+        if (!match) return null;
+        const y = Number(match[1]);
+        const m = Number(match[2]) - 1;
+        const d = Number(match[3]);
+        if (m < 0 || m > 11) return null;
+        if (d < 1 || d > daysInMonth(y, m)) return null;
+        return { y: y, m: m, d: d };
+      }
+
+      function isValidISODate(iso) {
+        return parseISODate(iso) !== null;
+      }
+
+      function todayISO() {
+        const now = new Date();
+        return toISODate(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function dayOfWeekMon0(y, m, d) {
+        return (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;
+      }
+
+      function isoToUTCMs(iso) {
+        const p = parseISODate(iso);
+        if (!p) return 0;
+        return Date.UTC(p.y, p.m, p.d);
+      }
+
+      function diffDays(startIso, endIso) {
+        return Math.round((isoToUTCMs(endIso) - isoToUTCMs(startIso)) / 86400000);
+      }
+
+      function addDays(iso, delta) {
+        const dt = new Date(isoToUTCMs(iso) + delta * 86400000);
+        return toISODate(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+      }
+
+      function clampRange(a, b) {
+        return a <= b ? [a, b] : [b, a];
+      }
+
+      function formatShortDate(iso) {
+        const p = parseISODate(iso);
+        if (!p) return iso;
+        return MONTH_ABBR[p.m].slice(0, 1) + MONTH_ABBR[p.m].slice(1).toLowerCase() + ' ' + p.d;
+      }
+
+      function formatFullDate(iso) {
+        const p = parseISODate(iso);
+        if (!p) return iso;
+        const dow = DOW_MED[dayOfWeekMon0(p.y, p.m, p.d)];
+        return dow + ', ' + MONTH_NAMES[p.m] + ' ' + p.d + ', ' + p.y;
+      }
+
+      function formatReadableRange(startIso, endIso) {
+        const a = parseISODate(startIso);
+        const b = parseISODate(endIso);
+        if (!a || !b) return startIso;
+        if (startIso === endIso) {
+          return MONTH_NAMES[a.m].slice(0, 3) + ' ' + a.d + ', ' + a.y;
+        }
+        if (a.y === b.y && a.m === b.m) {
+          return MONTH_NAMES[a.m].slice(0, 3) + ' ' + a.d + '–' + b.d + ', ' + a.y;
+        }
+        if (a.y === b.y) {
+          return MONTH_NAMES[a.m].slice(0, 3) + ' ' + a.d + ' – ' + MONTH_NAMES[b.m].slice(0, 3) + ' ' + b.d + ', ' + a.y;
+        }
+        return MONTH_NAMES[a.m].slice(0, 3) + ' ' + a.d + ', ' + a.y + ' – ' + MONTH_NAMES[b.m].slice(0, 3) + ' ' + b.d + ', ' + b.y;
+      }
+
+      function hexToRgba(hex, alpha) {
+        const clean = String(hex || '#6E665D').replace('#', '');
+        const full = clean.length === 3
+          ? clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2]
+          : clean.padEnd(6, '0').slice(0, 6);
+        const r = parseInt(full.slice(0, 2), 16);
+        const g = parseInt(full.slice(2, 4), 16);
+        const b = parseInt(full.slice(4, 6), 16);
+        if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) {
+          return 'rgba(110, 102, 93, ' + alpha + ')';
+        }
+        return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+      }
+
+      function uid(prefix) {
+        return (prefix || 'id') + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      // =========================================================================
+      // Segment Splitting, Lane Packing, Recurrence & ICS Export
+      // =========================================================================
+      function sliceEventsForRange(events, rangeStartIso, rangeEndIso, dayToColFn) {
+        const segments = [];
+        for (let i = 0; i < events.length; i++) {
+          const ev = events[i];
+          if (ev.startDate > rangeEndIso || ev.endDate < rangeStartIso) continue;
+          const clippedStart = ev.startDate < rangeStartIso ? rangeStartIso : ev.startDate;
+          const clippedEnd = ev.endDate > rangeEndIso ? rangeEndIso : ev.endDate;
+          const startCol = dayToColFn(clippedStart);
+          const endCol = dayToColFn(clippedEnd);
+          if (startCol < 1 || endCol < startCol) continue;
+          segments.push({
+            event: ev,
+            clippedStart: clippedStart,
+            clippedEnd: clippedEnd,
+            startCol: startCol,
+            endCol: endCol,
+            spanCols: endCol - startCol + 1,
+            clippedLeft: ev.startDate < rangeStartIso,
+            clippedRight: ev.endDate > rangeEndIso
+          });
+        }
+        return segments;
+      }
+
+      function packSegmentsIntoLanes(segments, maxVisibleLanes) {
+        const sorted = segments.slice().sort(function (a, b) {
+          if (a.startCol !== b.startCol) return a.startCol - b.startCol;
+          if (b.spanCols !== a.spanCols) return b.spanCols - a.spanCols;
+          const aMisogi = a.event.categoryId === 'misogi' ? 0 : 1;
+          const bMisogi = b.event.categoryId === 'misogi' ? 0 : 1;
+          if (aMisogi !== bMisogi) return aMisogi - bMisogi;
+          return String(a.event.title).localeCompare(String(b.event.title));
+        });
+
+        const laneEnds = [];
+        const placed = [];
+        const overflowByCol = {};
+
+        for (let i = 0; i < sorted.length; i++) {
+          const seg = sorted[i];
+          let assignedLane = -1;
+          for (let l = 0; l < laneEnds.length; l++) {
+            if (laneEnds[l] < seg.startCol) {
+              assignedLane = l;
+              break;
+            }
+          }
+          if (assignedLane === -1) {
+            assignedLane = laneEnds.length;
+            laneEnds.push(0);
+          }
+          laneEnds[assignedLane] = seg.endCol;
+
+          if (typeof maxVisibleLanes === 'number' && assignedLane >= maxVisibleLanes) {
+            for (let c = seg.startCol; c <= seg.endCol; c++) {
+              overflowByCol[c] = (overflowByCol[c] || 0) + 1;
+            }
+          } else {
+            placed.push({
+              event: seg.event,
+              clippedStart: seg.clippedStart,
+              clippedEnd: seg.clippedEnd,
+              startCol: seg.startCol,
+              endCol: seg.endCol,
+              spanCols: seg.spanCols,
+              clippedLeft: seg.clippedLeft,
+              clippedRight: seg.clippedRight,
+              lane: assignedLane
+            });
+          }
+        }
+
+        return {
+          placed: placed,
+          totalLanes: laneEnds.length,
+          overflowByCol: overflowByCol
+        };
+      }
+
+      function expandRecurringEvents(baseEvent, repeatType) {
+        const range = clampRange(baseEvent.startDate, baseEvent.endDate);
+        const start = range[0];
+        const end = range[1];
+        const duration = diffDays(start, end);
+        const parsedStart = parseISODate(start);
+        if (!parsedStart) return [];
+
+        const yearEnd = toISODate(parsedStart.y, 11, 31);
+        const seriesId = repeatType === 'none' ? null : uid('ser');
+        const out = [];
+        const maxCount = 60;
+
+        if (repeatType === 'none') {
+          out.push(Object.assign({}, baseEvent, {
+            id: baseEvent.id || uid('ev'),
+            startDate: start,
+            endDate: end,
+            seriesId: null
+          }));
+          return out;
+        }
+
+        let curStart = start;
+        let stepIndex = 0;
+
+        while (curStart <= yearEnd && stepIndex < maxCount) {
+          const curEnd = addDays(curStart, duration);
+          out.push(Object.assign({}, baseEvent, {
+            id: uid('ev'),
+            startDate: curStart,
+            endDate: curEnd,
+            seriesId: seriesId
+          }));
+
+          stepIndex++;
+          if (repeatType === 'weekly') {
+            curStart = addDays(start, stepIndex * 7);
+          } else if (repeatType === 'biweekly') {
+            curStart = addDays(start, stepIndex * 14);
+          } else if (repeatType === 'kevin') {
+            curStart = addDays(start, stepIndex * 56);
+          } else if (repeatType === 'monthly') {
+            const totalMonths = parsedStart.m + stepIndex;
+            const nextY = parsedStart.y + Math.floor(totalMonths / 12);
+            const nextM = totalMonths % 12;
+            const nextD = Math.min(parsedStart.d, daysInMonth(nextY, nextM));
+            curStart = toISODate(nextY, nextM, nextD);
+          } else {
+            break;
+          }
+        }
+        return out;
+      }
+
+      function getYearWeekends(year) {
+        const weekends = [];
+        const seenSat = {};
+        const jan1 = toISODate(year, 0, 1);
+        if (dayOfWeekMon0(year, 0, 1) === 6) {
+          const prevSat = addDays(jan1, -1);
+          seenSat[prevSat] = true;
+          weekends.push([prevSat, jan1]);
+        }
+        for (let m = 0; m < 12; m++) {
+          const dim = daysInMonth(year, m);
+          for (let d = 1; d <= dim; d++) {
+            if (dayOfWeekMon0(year, m, d) === 5) {
+              const sat = toISODate(year, m, d);
+              if (!seenSat[sat]) {
+                seenSat[sat] = true;
+                weekends.push([sat, addDays(sat, 1)]);
+              }
+            }
+          }
+        }
+        return weekends;
+      }
+
+      function countOpenWeekends(year, events) {
+        const weekends = getYearWeekends(year);
+        let open = 0;
+        for (let i = 0; i < weekends.length; i++) {
+          const sat = weekends[i][0];
+          const sun = weekends[i][1];
+          let busy = false;
+          for (let j = 0; j < events.length; j++) {
+            const ev = events[j];
+            if (ev.startDate <= sun && ev.endDate >= sat) {
+              busy = true;
+              break;
+            }
+          }
+          if (!busy) open++;
+        }
+        return { open: open, total: weekends.length };
+      }
+
+      function computeYearStats(year, events, misogiFocus, today) {
+        const yStart = toISODate(year, 0, 1);
+        const yEnd = toISODate(year, 11, 31);
+        const totalYearDays = diffDays(yStart, yEnd) + 1;
+
+        let daysLeft = 0;
+        let pctElapsed = 0;
+        if (today < yStart) {
+          daysLeft = totalYearDays;
+          pctElapsed = 0;
+        } else if (today > yEnd) {
+          daysLeft = 0;
+          pctElapsed = 100;
+        } else {
+          const elapsed = diffDays(yStart, today) + 1;
+          daysLeft = diffDays(today, yEnd);
+          pctElapsed = Math.min(100, Math.max(0, Math.round((elapsed / totalYearDays) * 100)));
+        }
+
+        const yearEvents = events.filter(function (ev) {
+          return ev.startDate <= yEnd && ev.endDate >= yStart;
+        });
+
+        let adventuresCount = 0;
+        let dateNightsCount = 0;
+        const travelDaysSet = {};
+        const monthlyCounts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        for (let i = 0; i < yearEvents.length; i++) {
+          const ev = yearEvents[i];
+          if (ev.categoryId === 'adventure') adventuresCount++;
+          if (ev.categoryId === 'date') dateNightsCount++;
+
+          const cs = ev.startDate < yStart ? yStart : ev.startDate;
+          const ce = ev.endDate > yEnd ? yEnd : ev.endDate;
+          const ps = parseISODate(cs);
+          const pe = parseISODate(ce);
+          if (ps && pe) {
+            for (let m = ps.m; m <= pe.m; m++) {
+              monthlyCounts[m]++;
+            }
+          }
+
+          if (ev.categoryId === 'travel') {
+            let cur = cs;
+            while (cur <= ce) {
+              travelDaysSet[cur] = true;
+              cur = addDays(cur, 1);
+            }
+          }
+        }
+
+        const weekendInfo = countOpenWeekends(year, yearEvents);
+
+        return {
+          totalYearDays: totalYearDays,
+          daysLeft: daysLeft,
+          pctElapsed: pctElapsed,
+          yearEventsCount: yearEvents.length,
+          adventuresCount: adventuresCount,
+          dateNightsCount: dateNightsCount,
+          travelDaysCount: Object.keys(travelDaysSet).length,
+          openWeekends: weekendInfo.open,
+          totalWeekends: weekendInfo.total,
+          monthlyCounts: monthlyCounts,
+          misogiFocus: misogiFocus
+        };
+      }
+
+      function escapeICS(text) {
+        return String(text || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/\r?\n/g, '\\n')
+          .replace(/;/g, '\\;')
+          .replace(/,/g, '\\,');
+      }
+
+      function buildICS(year, events, categoriesById) {
+        const yStart = toISODate(year, 0, 1);
+        const yEnd = toISODate(year, 11, 31);
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//The Big Year//Cozy Annual Planner//EN',
+          'CALSCALE:GREGORIAN',
+          'X-WR-CALNAME:The Big Year ' + year
+        ];
+
+        const list = events
+          .filter(function (ev) { return ev.startDate <= yEnd && ev.endDate >= yStart; })
+          .slice()
+          .sort(function (a, b) { return a.startDate.localeCompare(b.startDate); });
+
+        for (let i = 0; i < list.length; i++) {
+          const ev = list[i];
+          const cat = categoriesById[ev.categoryId];
+          const exclusiveEnd = addDays(ev.endDate, 1);
+          lines.push('BEGIN:VEVENT');
+          lines.push('UID:' + ev.id + '@thebigyear.app');
+          lines.push('DTSTAMP:' + stamp);
+          lines.push('DTSTART;VALUE=DATE:' + ev.startDate.replace(/-/g, ''));
+          lines.push('DTEND;VALUE=DATE:' + exclusiveEnd.replace(/-/g, ''));
+          lines.push('SUMMARY:' + escapeICS(ev.title));
+          if (cat) lines.push('CATEGORIES:' + escapeICS(cat.name));
+          if (ev.notes) lines.push('DESCRIPTION:' + escapeICS(ev.notes));
+          lines.push('END:VEVENT');
+        }
+
+        lines.push('END:VCALENDAR');
+        return lines.join('\r\n');
+      }
+
+      // =========================================================================
+      // Sample Starter Year Generator (Algorithmic, valid for any year)
+      // =========================================================================
+      function nthWeekdayInMonth(year, m, dowMon0, nth) {
+        const firstDow = dayOfWeekMon0(year, m, 1);
+        const offset = (dowMon0 - firstDow + 7) % 7;
+        let day = 1 + offset + (nth - 1) * 7;
+        const dim = daysInMonth(year, m);
+        while (day > dim) day -= 7;
+        return toISODate(year, m, day);
+      }
+
+      function generateSampleData(year) {
+        const events = [];
+        function addEv(title, categoryId, startDate, endDate, notes, done) {
+          events.push({
+            id: uid('ev'),
+            title: title,
+            categoryId: categoryId,
+            startDate: startDate,
+            endDate: endDate || startDate,
+            notes: notes || '',
+            done: Boolean(done),
+            seriesId: null
+          });
+        }
+
+        const misogiDate = nthWeekdayInMonth(year, 8, 5, 3);
+        addEv(
+          '50km Coastal Ridge Trail',
+          'misogi',
+          misogiDate,
+          misogiDate,
+          'Year-defining endurance day from sunrise at the cove to the lighthouse summit.',
+          false
+        );
+
+        const advMonths = [
+          { m: 1, title: 'Snowshoe Cabin Overnight', span: 1, notes: 'Thermos of spiced cider, zero cell reception.' },
+          { m: 3, title: 'Wildflower Coastal Loop', span: 0, notes: 'Early ferry & 18km cliff walk.' },
+          { m: 5, title: 'River Kayaking & Campfire', span: 1, notes: 'Paddle downstream and sleep under cedar trees.' },
+          { m: 7, title: 'Meteor Shower Ridge Camp', span: 1, notes: 'Perseids skywatching on the high plateau.' },
+          { m: 9, title: 'Orchard Cider & Bike Tour', span: 0, notes: '45km backroad loop with bakery stops.' },
+          { m: 11, title: 'Winter Solstice Hot Springs', span: 1, notes: 'Quiet end-of-year soak and reflection journal.' }
+        ];
+        for (let i = 0; i < advMonths.length; i++) {
+          const item = advMonths[i];
+          const sat = nthWeekdayInMonth(year, item.m, 5, 2);
+          addEv(item.title, 'adventure', sat, addDays(sat, item.span), item.notes, false);
+        }
+
+        const springStart = nthWeekdayInMonth(year, 2, 3, 3);
+        addEv('Kyoto & Uji Slow Spring', 'travel', springStart, addDays(springStart, 6), 'Morning temple walks, matcha tastings, and riverside inns.', false);
+
+        const summerStart = nthWeekdayInMonth(year, 6, 4, 2);
+        addEv('Lake House Family Week', 'travel', summerStart, addDays(summerStart, 5), 'Board games, dock swims, and grilled peaches.', false);
+
+        const autumnStart = nthWeekdayInMonth(year, 10, 2, 2);
+        addEv('Lisbon & Sintra Long Weekend', 'travel', autumnStart, addDays(autumnStart, 4), 'Tile alleys, trams, and warm custard tarts.', false);
+
+        const dateIdeas = [
+          'Handmade Pasta & Candlelight', 'Jazz Bar & Late Walk', 'Pottery Wheel Workshop',
+          'Botanical Sunset Picnic', 'Neighborhood Bistro Tasting', 'Rooftop Vinyl Night',
+          'Night Market Food Crawl', 'Stargazing Blanket & Wine', 'Cozy Ramen Rainy Date',
+          'Museum Late Hours & Gelato', 'Fireplace Acoustic Set', 'Year-End Toast Dinner'
+        ];
+        const dateSeriesId = uid('ser');
+        for (let m = 0; m < 12; m++) {
+          if (m === 2 || m === 6) continue;
+          const fri = nthWeekdayInMonth(year, m, 4, 1);
+          events.push({
+            id: uid('ev'),
+            title: dateIdeas[m],
+            categoryId: 'date',
+            startDate: fri,
+            endDate: fri,
+            notes: 'Phones on airplane mode from 7pm.',
+            done: false,
+            seriesId: dateSeriesId
+          });
+        }
+
+        const janReset = nthWeekdayInMonth(year, 0, 0, 2);
+        addEv('10-Day Morning Quiet & Stretch', 'health', janReset, addDays(janReset, 4), '20 minutes tea + mobility before opening laptop.', false);
+
+        const mayCheck = nthWeekdayInMonth(year, 4, 2, 2);
+        addEv('Mid-Year Base Miles Block', 'health', mayCheck, addDays(mayCheck, 3), 'Consistent aerobic pace building toward Misogi.', false);
+
+        const sepTaper = addDays(misogiDate, -10);
+        addEv('Misogi Taper & Sleep Focus', 'health', sepTaper, addDays(sepTaper, 4), '8+ hours sleep, gentle walks, hydration.', false);
+
+        const febBrunch = nthWeekdayInMonth(year, 1, 6, 3);
+        addEv('Sunday Waffle & Board Games', 'family', febBrunch, febBrunch, 'Invite neighbors over with fresh berries.', false);
+
+        const mayPicnic = nthWeekdayInMonth(year, 4, 5, 4);
+        addEv('Park Potluck Reunion', 'family', mayPicnic, mayPicnic, 'Bring lemon bars and frisbee.', false);
+
+        const octDinner = nthWeekdayInMonth(year, 9, 5, 3);
+        addEv('Autumn Harvest Soup Night', 'family', octDinner, octDinner, 'Roasted squash soup and sourdough.', false);
+
+        const decHolidays = toISODate(year, 11, 24);
+        addEv('Hearth & Home Holidays', 'family', decHolidays, toISODate(year, 11, 27), 'Slow mornings, baking, and family stories.', false);
+
+        const aprSprint = nthWeekdayInMonth(year, 3, 0, 1);
+        addEv('Creative Studio Sprint', 'work', aprSprint, addDays(aprSprint, 4), 'Ship the passion project with protected mornings.', false);
+
+        const novSprint = nthWeekdayInMonth(year, 10, 0, 4);
+        addEv('Annual Review & Next-Year Sketch', 'work', novSprint, addDays(novSprint, 2), 'Reflect on highlights, lessons, and next Misogi.', false);
+
+        const misogiFocus = {
+          title: '50km Coastal Ridge Trail',
+          targetDate: misogiDate,
+          done: false,
+          milestones: [
+            { id: uid('ms'), text: 'Complete 3 consecutive 20km weekend long runs', done: false },
+            { id: uid('ms'), text: 'Dial in trail nutrition & hydration vest', done: false },
+            { id: uid('ms'), text: 'Scout coastal elevation section with a friend', done: false }
+          ]
+        };
+
+        return { events: events, misogiFocus: misogiFocus };
+      }
+
+      // =========================================================================
+      // Safe Storage
+      // =========================================================================
+      const memoryFallback = {};
+      const safeStorage = {
+        get: function (key) {
+          try {
+            return window.localStorage ? window.localStorage.getItem(key) : (memoryFallback[key] || null);
+          } catch (e) {
+            return memoryFallback[key] || null;
+          }
+        },
+        set: function (key, val) {
+          memoryFallback[key] = val;
+          try {
+            if (window.localStorage) window.localStorage.setItem(key, val);
+          } catch (e) {
+            // Ignore sandboxed storage restrictions
+          }
+        }
+      };
+
+      // =========================================================================
+      // Application State
+      // =========================================================================
+      const currentYear = new Date().getFullYear();
+      const initialMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
+      const state = {
+        year: currentYear,
+        quarter: Math.floor(new Date().getMonth() / 3),
+        month: new Date().getMonth(),
+        selectedDate: todayISO(),
+        view: initialMobile ? 'month' : 'wall',
+        wallAlignment: 'weekday',
+        wallScale: 'fit',
+        themePref: 'auto',
+        activeCategory: 'all',
+        searchQuery: '',
+        categories: DEFAULT_CATEGORIES.map(function (c) { return Object.assign({}, c); }),
+        events: [],
+        misogiByYear: {},
+        isSample: false,
+        sampleDismissed: false,
+
+        editingEventId: null,
+        daySheetDate: null,
+        undoSnapshot: null,
+        toastTimer: null,
+        dragSelect: null,
+        suppressNextCellClick: false,
+        draggingEventId: null
+      };
+
+      function getMisogiForYear(year) {
+        if (!state.misogiByYear[year]) {
+          const yStart = toISODate(year, 0, 1);
+          const yEnd = toISODate(year, 11, 31);
+          const misogiEv = state.events.find(function (ev) {
+            return ev.categoryId === 'misogi' && ev.startDate <= yEnd && ev.endDate >= yStart;
+          });
+          state.misogiByYear[year] = {
+            title: misogiEv ? misogiEv.title : '',
+            targetDate: misogiEv ? misogiEv.startDate : toISODate(year, 8, 19),
+            done: misogiEv ? Boolean(misogiEv.done) : false,
+            milestones: []
+          };
+        }
+        return state.misogiByYear[year];
+      }
+
+      const shareState = {
+        calId: null,
+        readToken: null,
+        role: 'editor',
+        title: 'Our Shared Big Year',
+        version: 1,
+        maxMembers: 12,
+        members: [],
+        memberId: safeStorage.get('big_year_member_id') || uid('mem'),
+        memberName: safeStorage.get('big_year_member_name') || '',
+        eventSource: null,
+        syncTimer: null,
+        isRemoteApplying: false
+      };
+      safeStorage.set('big_year_member_id', shareState.memberId);
+
+      function saveState() {
+        const payload = {
+          year: state.year,
+          wallAlignment: state.wallAlignment,
+          wallScale: state.wallScale,
+          themePref: state.themePref,
+          categories: state.categories,
+          events: state.events,
+          misogiByYear: state.misogiByYear,
+          isSample: state.isSample,
+          sampleDismissed: state.sampleDismissed
+        };
+        if (!shareState.calId) {
+          safeStorage.set(STORAGE_KEY, JSON.stringify(payload));
+        } else if (shareState.role === 'editor' && !shareState.isRemoteApplying) {
+          scheduleRemotePush();
+        }
+      }
+
+      function loadState() {
+        const raw = safeStorage.get(STORAGE_KEY);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (typeof parsed.year === 'number') state.year = parsed.year;
+              if (parsed.wallAlignment === 'weekday' || parsed.wallAlignment === 'compact') state.wallAlignment = parsed.wallAlignment;
+              if (parsed.wallScale === 'fit' || parsed.wallScale === 'roomy') state.wallScale = parsed.wallScale;
+              if (parsed.themePref === 'auto' || parsed.themePref === 'linen' || parsed.themePref === 'fireside') state.themePref = parsed.themePref;
+              if (Array.isArray(parsed.categories) && parsed.categories.length > 0) state.categories = parsed.categories;
+              if (Array.isArray(parsed.events)) state.events = parsed.events;
+              if (parsed.misogiByYear && typeof parsed.misogiByYear === 'object') state.misogiByYear = parsed.misogiByYear;
+              state.isSample = Boolean(parsed.isSample);
+              state.sampleDismissed = Boolean(parsed.sampleDismissed);
+              return;
+            }
+          } catch (e) {
+            // Fall through to fresh sample initialization
+          }
+        }
+        const sample = generateSampleData(currentYear);
+        state.events = sample.events;
+        state.misogiByYear[currentYear] = sample.misogiFocus;
+        state.isSample = true;
+        state.sampleDismissed = false;
+        saveState();
+      }
+
+      // =========================================================================
+      // Theme Management (Never mutates :root)
+      // =========================================================================
+      function resolveTheme() {
+        if (state.themePref === 'linen' || state.themePref === 'fireside') {
+          return state.themePref;
+        }
+        const root = document.documentElement;
+        const hostBg = getComputedStyle(root).getPropertyValue('--background').trim();
+        if (hostBg) {
+          return root.classList.contains('light') ? 'linen' : 'fireside';
+        }
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'fireside';
+        }
+        return 'linen';
+      }
+
+      function applyTheme() {
+        const activeTheme = resolveTheme();
+        const shell = document.getElementById('appShell');
+        shell.setAttribute('data-theme', activeTheme);
+        const label = document.getElementById('menuThemeValue');
+        if (label) {
+          label.textContent = activeTheme === 'linen' ? 'Warm Linen' : 'Fireside';
+        }
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', activeTheme === 'linen' ? '#F6F1E9' : '#181411');
+        }
+      }
+
+      // =========================================================================
+      // Snapshot & Undo Helpers
+      // =========================================================================
+      function createSnapshot() {
+        return JSON.stringify({
+          events: state.events,
+          misogiByYear: state.misogiByYear,
+          isSample: state.isSample,
+          sampleDismissed: state.sampleDismissed
+        });
+      }
+
+      function restoreSnapshot(snapJson) {
+        if (!snapJson) return;
+        try {
+          const parsed = JSON.parse(snapJson);
+          state.events = parsed.events || [];
+          state.misogiByYear = parsed.misogiByYear || {};
+          state.isSample = Boolean(parsed.isSample);
+          state.sampleDismissed = Boolean(parsed.sampleDismissed);
+          saveState();
+          renderAll();
+        } catch (e) {
+          // Ignore malformed snapshot
+        }
+      }
+
+      function showToast(message, undoSnap) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toastMsg');
+        const undoBtn = document.getElementById('toastUndoBtn');
+        msgEl.textContent = message;
+        state.undoSnapshot = undoSnap || null;
+        undoBtn.hidden = !undoSnap;
+        toast.classList.add('visible');
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(function () {
+          toast.classList.remove('visible');
+          state.undoSnapshot = null;
+        }, 5500);
+      }
+
+      // =========================================================================
+      // Category & Filtering Helpers
+      // =========================================================================
+      function getCategoriesMap() {
+        const map = {};
+        for (let i = 0; i < state.categories.length; i++) {
+          map[state.categories[i].id] = state.categories[i];
+        }
+        return map;
+      }
+
+      function getYearFilteredEvents() {
+        const yStart = toISODate(state.year, 0, 1);
+        const yEnd = toISODate(state.year, 11, 31);
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.events.filter(function (ev) {
+          if (ev.startDate > yEnd || ev.endDate < yStart) return false;
+          if (state.activeCategory !== 'all' && ev.categoryId !== state.activeCategory) return false;
+          if (q) {
+            const hay = (ev.title + ' ' + (ev.notes || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function eventMatchesFilter(ev) {
+        if (state.activeCategory !== 'all' && ev.categoryId !== state.activeCategory) return false;
+        const q = state.searchQuery.trim().toLowerCase();
+        if (q) {
+          const hay = (ev.title + ' ' + (ev.notes || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+
+      function getEventsOnDate(iso) {
+        return state.events
+          .filter(function (ev) {
+            return ev.startDate <= iso && ev.endDate >= iso && eventMatchesFilter(ev);
+          })
+          .sort(function (a, b) {
+            if (a.categoryId === 'misogi' && b.categoryId !== 'misogi') return -1;
+            if (b.categoryId === 'misogi' && a.categoryId !== 'misogi') return 1;
+            return a.startDate.localeCompare(b.startDate);
+          });
+      }
+
+      // =========================================================================
+      // DOM Creation Helpers
+      // =========================================================================
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function createEventRibbon(seg, catsMap) {
+        const ev = seg.event;
+        const cat = catsMap[ev.categoryId] || { color: '#6E665D', name: 'Plan' };
+        const isMisogi = ev.categoryId === 'misogi' || Boolean(cat.isMisogi);
+        const ribbon = el('div', 'event-ribbon');
+        if (isMisogi) ribbon.classList.add('is-misogi');
+        if (seg.clippedLeft) ribbon.classList.add('clipped-left');
+        if (seg.clippedRight) ribbon.classList.add('clipped-right');
+        if (ev.done) ribbon.classList.add('is-done');
+
+        ribbon.style.gridColumn = seg.startCol + ' / span ' + seg.spanCols;
+        ribbon.style.gridRow = String(seg.lane + 2);
+        ribbon.style.setProperty('--cat-color', cat.color);
+        if (!isMisogi) {
+          ribbon.style.setProperty('--ribbon-bg', hexToRgba(cat.color, 0.14));
+          ribbon.style.setProperty('--ribbon-hover-bg', hexToRgba(cat.color, 0.24));
+        }
+        ribbon.setAttribute('data-event-id', ev.id);
+        ribbon.setAttribute('draggable', 'true');
+        ribbon.setAttribute('role', 'button');
+        ribbon.setAttribute('tabindex', '0');
+        ribbon.setAttribute('aria-label', ev.title + ', ' + formatReadableRange(ev.startDate, ev.endDate));
+
+        const prefix = isMisogi ? '✦ ' : (ev.done ? '✓ ' : '');
+        const titleSpan = el('span', 'ribbon-title', prefix + ev.title);
+        ribbon.appendChild(titleSpan);
+
+        ribbon.addEventListener('click', function (e) {
+          e.stopPropagation();
+          hidePopover();
+          openEventComposer(ev.id);
+        });
+
+        ribbon.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openEventComposer(ev.id);
+          }
+        });
+
+        ribbon.addEventListener('mouseenter', function () {
+          showPopover(ribbon, ev, cat);
+        });
+        ribbon.addEventListener('mouseleave', hidePopover);
+
+        ribbon.addEventListener('dragstart', function (e) {
+          hidePopover();
+          state.draggingEventId = ev.id;
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', ev.id);
+          }
+        });
+        ribbon.addEventListener('dragend', function () {
+          state.draggingEventId = null;
+          clearDropTargets();
+        });
+
+        return ribbon;
+      }
+
+      // =========================================================================
+      // Header, Filter Strip & Sample Banner Rendering
+      // =========================================================================
+      function renderHeaderAndStrip() {
+        document.getElementById('yearLabelBtn').textContent = String(state.year);
+
+        const tabs = document.querySelectorAll('.view-tab');
+        for (let i = 0; i < tabs.length; i++) {
+          tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-view') === state.view ? 'true' : 'false');
+        }
+
+        const searchClear = document.getElementById('searchClearBtn');
+        searchClear.hidden = !state.searchQuery;
+
+        const banner = document.getElementById('sampleBanner');
+        banner.hidden = !(state.isSample && !state.sampleDismissed);
+
+        const strip = document.getElementById('categoryStrip');
+        strip.innerHTML = '';
+
+        const yStart = toISODate(state.year, 0, 1);
+        const yEnd = toISODate(state.year, 11, 31);
+        const yearEvents = state.events.filter(function (ev) {
+          return ev.startDate <= yEnd && ev.endDate >= yStart;
+        });
+
+        const countsByCat = {};
+        for (let i = 0; i < yearEvents.length; i++) {
+          const cid = yearEvents[i].categoryId;
+          countsByCat[cid] = (countsByCat[cid] || 0) + 1;
+        }
+
+        const allPill = el('button', 'cat-pill' + (state.activeCategory === 'all' ? ' active' : ''));
+        allPill.type = 'button';
+        allPill.appendChild(el('span', null, 'All'));
+        allPill.appendChild(el('span', 'cat-count tabular', String(yearEvents.length)));
+        allPill.addEventListener('click', function () {
+          state.activeCategory = 'all';
+          renderAll();
+        });
+        strip.appendChild(allPill);
+
+        for (let i = 0; i < state.categories.length; i++) {
+          const cat = state.categories[i];
+          const pill = el('button', 'cat-pill' + (state.activeCategory === cat.id ? ' active' : ''));
+          pill.type = 'button';
+          const dot = el('span', 'cat-dot');
+          dot.style.background = cat.color;
+          pill.appendChild(dot);
+          pill.appendChild(el('span', null, cat.name));
+          pill.appendChild(el('span', 'cat-count tabular', String(countsByCat[cat.id] || 0)));
+          pill.addEventListener('click', function () {
+            state.activeCategory = state.activeCategory === cat.id ? 'all' : cat.id;
+            renderAll();
+          });
+          strip.appendChild(pill);
+        }
+
+        const manageBtn = el('button', 'cat-pill', '+ Categories');
+        manageBtn.type = 'button';
+        manageBtn.addEventListener('click', openCategoriesModal);
+        strip.appendChild(manageBtn);
+
+        const misogi = getMisogiForYear(state.year);
+        const beaconText = document.getElementById('misogiBeaconText');
+        const beaconDays = document.getElementById('misogiBeaconDays');
+        if (misogi && misogi.title) {
+          beaconText.textContent = misogi.title;
+          if (misogi.done) {
+            beaconDays.textContent = 'Done ✓';
+          } else if (isValidISODate(misogi.targetDate)) {
+            const delta = diffDays(todayISO(), misogi.targetDate);
+            if (delta > 0) beaconDays.textContent = delta + 'd left';
+            else if (delta === 0) beaconDays.textContent = 'Today!';
+            else beaconDays.textContent = Math.abs(delta) + 'd ago';
+          } else {
+            beaconDays.textContent = '';
+          }
+        } else {
+          beaconText.textContent = 'Set your ' + state.year + ' Misogi';
+          beaconDays.textContent = 'Plan 1 big thing';
+        }
+      }
+
+      // =========================================================================
+      // VIEW 1: YEAR WALL (Signature Big Ass Calendar)
+      // =========================================================================
+      function renderYearWall(container) {
+        const catsMap = getCategoriesMap();
+        const filteredEvents = getYearFilteredEvents();
+        const today = todayISO();
+        const stats = computeYearStats(state.year, state.events, getMisogiForYear(state.year), today);
+
+        const toolbar = el('div', 'wall-toolbar');
+        const left = el('div', 'toolbar-left');
+
+        const alignSeg = el('div', 'segmented-sm');
+        const btnWeekday = el('button', 'seg-btn' + (state.wallAlignment === 'weekday' ? ' active' : ''), 'Weekday Aligned');
+        btnWeekday.type = 'button';
+        btnWeekday.addEventListener('click', function () {
+          state.wallAlignment = 'weekday';
+          saveState();
+          renderMainView();
+        });
+        const btnCompact = el('button', 'seg-btn' + (state.wallAlignment === 'compact' ? ' active' : ''), '1–31 Compact');
+        btnCompact.type = 'button';
+        btnCompact.addEventListener('click', function () {
+          state.wallAlignment = 'compact';
+          saveState();
+          renderMainView();
+        });
+        alignSeg.appendChild(btnWeekday);
+        alignSeg.appendChild(btnCompact);
+        left.appendChild(alignSeg);
+
+        const scaleSeg = el('div', 'segmented-sm');
+        const btnFit = el('button', 'seg-btn' + (state.wallScale === 'fit' ? ' active' : ''), 'Fit');
+        btnFit.type = 'button';
+        btnFit.addEventListener('click', function () {
+          state.wallScale = 'fit';
+          saveState();
+          renderMainView();
+        });
+        const btnRoomy = el('button', 'seg-btn' + (state.wallScale === 'roomy' ? ' active' : ''), 'Roomy');
+        btnRoomy.type = 'button';
+        btnRoomy.addEventListener('click', function () {
+          state.wallScale = 'roomy';
+          saveState();
+          renderMainView();
+        });
+        scaleSeg.appendChild(btnFit);
+        scaleSeg.appendChild(btnRoomy);
+        left.appendChild(scaleSeg);
+
+        const statsRow = el('div', 'wall-stats tabular');
+        const s1 = el('span', 'wall-stat');
+        s1.innerHTML = '<strong>' + stats.daysLeft + '</strong> days left (' + stats.pctElapsed + '% through ' + state.year + ')';
+        const s2 = el('span', 'wall-stat');
+        s2.innerHTML = '<strong>' + stats.openWeekends + '</strong>/' + stats.totalWeekends + ' open weekends';
+        const s3 = el('span', 'wall-stat');
+        s3.innerHTML = '<strong>' + stats.adventuresCount + '</strong>/6 mini-adventures';
+        statsRow.appendChild(s1);
+        statsRow.appendChild(s2);
+        statsRow.appendChild(s3);
+
+        toolbar.appendChild(left);
+        toolbar.appendChild(statsRow);
+        container.appendChild(toolbar);
+
+        const isWeekdayAligned = state.wallAlignment === 'weekday';
+        const cols = isWeekdayAligned ? 37 : 31;
+        const cellMin = state.wallScale === 'roomy' ? 36 : 24;
+        const laneH = state.wallScale === 'roomy' ? 21 : 19;
+        const rowMinH = state.wallScale === 'roomy' ? 96 : 86;
+
+        const frame = el('div', 'year-wall-frame');
+        const scroll = el('div', 'year-wall-scroll');
+        const board = el('div', 'year-wall-board');
+        board.style.setProperty('--cols', String(cols));
+        board.style.setProperty('--wall-min-width', (56 + cols * cellMin) + 'px');
+        board.style.setProperty('--lane-h', laneH + 'px');
+        board.style.setProperty('--row-min-h', rowMinH + 'px');
+
+        const headerRow = el('div', 'wall-header-row');
+        headerRow.appendChild(el('div', 'wall-corner', String(state.year)));
+        const dowTrack = el('div', 'wall-dow-track');
+        for (let c = 0; c < cols; c++) {
+          const cell = el('div', 'wall-dow-cell tabular');
+          if (isWeekdayAligned) {
+            const dow = c % 7;
+            cell.textContent = DOW_SHORT[dow];
+            if (dow >= 5) cell.classList.add('is-weekend');
+          } else {
+            cell.textContent = String(c + 1);
+          }
+          dowTrack.appendChild(cell);
+        }
+        headerRow.appendChild(dowTrack);
+        board.appendChild(headerRow);
+
+        for (let m = 0; m < 12; m++) {
+          const dim = daysInMonth(state.year, m);
+          const firstDow = isWeekdayAligned ? dayOfWeekMon0(state.year, m, 1) : 0;
+          const mStart = toISODate(state.year, m, 1);
+          const mEnd = toISODate(state.year, m, dim);
+
+          const segments = sliceEventsForRange(filteredEvents, mStart, mEnd, function (iso) {
+            const p = parseISODate(iso);
+            if (!p) return 1;
+            return firstDow + p.d;
+          });
+          const packed = packSegmentsIntoLanes(segments, 3);
+
+          const monthRow = el('div', 'month-row');
+          const monthBtn = el('button', 'month-label-cell');
+          monthBtn.type = 'button';
+          monthBtn.title = 'Open ' + MONTH_NAMES[m] + ' ' + state.year;
+          monthBtn.appendChild(el('span', 'month-abbr', MONTH_ABBR[m]));
+          if (segments.length > 0) {
+            monthBtn.appendChild(el('span', 'month-mini-count tabular', segments.length + (segments.length === 1 ? ' plan' : ' plans')));
+          }
+          monthBtn.addEventListener('click', function () {
+            state.month = m;
+            state.view = 'month';
+            renderAll();
+          });
+          monthRow.appendChild(monthBtn);
+
+          const track = el('div', 'month-track');
+
+          for (let colIdx = 1; colIdx <= cols; colIdx++) {
+            const dayNum = colIdx - firstDow;
+            const isValidDay = dayNum >= 1 && dayNum <= dim;
+            const cell = el('div', 'day-cell');
+            cell.style.gridColumn = String(colIdx);
+
+            if (!isValidDay) {
+              cell.classList.add('is-empty');
+              if (isWeekdayAligned && ((colIdx - 1) % 7 >= 5)) {
+                cell.classList.add('is-weekend');
+              }
+              track.appendChild(cell);
+              continue;
+            }
+
+            const iso = toISODate(state.year, m, dayNum);
+            const dow = dayOfWeekMon0(state.year, m, dayNum);
+            cell.setAttribute('data-date', iso);
+            if (dow >= 5) cell.classList.add('is-weekend');
+            if (iso === today) cell.classList.add('is-today');
+
+            const numSpan = el('span', 'day-num tabular', String(dayNum));
+            cell.appendChild(numSpan);
+
+            attachDayCellInteractions(cell, iso);
+            track.appendChild(cell);
+
+            const overflowCount = packed.overflowByCol[colIdx] || 0;
+            if (overflowCount > 0) {
+              const moreBtn = el('button', 'day-more-btn tabular', '+' + overflowCount);
+              moreBtn.type = 'button';
+              moreBtn.style.gridColumn = String(colIdx);
+              moreBtn.style.gridRow = '5';
+              moreBtn.title = overflowCount + ' more plans on ' + formatShortDate(iso);
+              moreBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                openDayDrawer(iso);
+              });
+              track.appendChild(moreBtn);
+            }
+          }
+
+          for (let s = 0; s < packed.placed.length; s++) {
+            track.appendChild(createEventRibbon(packed.placed[s], catsMap));
+          }
+
+          monthRow.appendChild(track);
+          board.appendChild(monthRow);
+        }
+
+        scroll.appendChild(board);
+        frame.appendChild(scroll);
+        container.appendChild(frame);
+      }
+
+      // =========================================================================
+      // Shared Week-by-Week 7-Col Month Grid Builder (Quarter & Month Views)
+      // =========================================================================
+      function buildWeekRowsForMonth(year, month0, filteredEvents, options) {
+        const catsMap = getCategoriesMap();
+        const today = todayISO();
+        const dim = daysInMonth(year, month0);
+        const firstDow = dayOfWeekMon0(year, month0, 1);
+        const totalCells = Math.ceil((firstDow + dim) / 7) * 7;
+        const numWeeks = totalCells / 7;
+        const maxLanes = options.maxLanes || 3;
+
+        const gridWrap = el('div');
+        const dowRow = el('div', 'cal7-dow-row');
+        for (let i = 0; i < 7; i++) {
+          const c = el('div', 'cal7-dow' + (i >= 5 ? ' is-weekend' : ''), DOW_MED[i]);
+          dowRow.appendChild(c);
+        }
+        gridWrap.appendChild(dowRow);
+
+        const firstGridDate = addDays(toISODate(year, month0, 1), -firstDow);
+
+        for (let w = 0; w < numWeeks; w++) {
+          const weekStart = addDays(firstGridDate, w * 7);
+          const weekEnd = addDays(weekStart, 6);
+
+          const segments = sliceEventsForRange(filteredEvents, weekStart, weekEnd, function (iso) {
+            return diffDays(weekStart, iso) + 1;
+          });
+          const packed = packSegmentsIntoLanes(segments, maxLanes);
+          const visibleLanes = Math.max(options.minLanes || 2, Math.min(maxLanes, packed.totalLanes));
+
+          const weekRow = el('div', 'cal7-week-row');
+          weekRow.style.setProperty('--lanes', String(visibleLanes));
+          if (options.laneH) weekRow.style.setProperty('--lane-h', options.laneH + 'px');
+          if (options.weekMinH) weekRow.style.setProperty('--week-min-h', options.weekMinH + 'px');
+
+          for (let d = 0; d < 7; d++) {
+            const col = d + 1;
+            const iso = addDays(weekStart, d);
+            const p = parseISODate(iso);
+            const isOutside = !p || p.m !== month0 || p.y !== year;
+
+            const cell = el('div', 'cal7-day-cell');
+            cell.style.gridColumn = String(col);
+            cell.setAttribute('data-date', iso);
+            if (d >= 5) cell.classList.add('is-weekend');
+            if (isOutside) cell.classList.add('is-outside');
+            if (iso === today) cell.classList.add('is-today');
+            if (options.selectedDate && iso === options.selectedDate) cell.classList.add('is-selected');
+
+            const numEl = el('span', 'day-num tabular', p ? String(p.d) : '');
+            cell.appendChild(numEl);
+
+            const overflow = packed.overflowByCol[col] || 0;
+            if (overflow > 0) {
+              const moreBtn = el('button', 'day-more-btn tabular', '+' + overflow);
+              moreBtn.type = 'button';
+              moreBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                openDayDrawer(iso);
+              });
+              cell.appendChild(moreBtn);
+            }
+
+            if (options.onDayClick) {
+              cell.addEventListener('click', function () {
+                options.onDayClick(iso);
+              });
+            } else {
+              attachDayCellInteractions(cell, iso);
+            }
+
+            if (options.showMobileDots) {
+              const dotsRow = el('div', 'mobile-dots-row');
+              dotsRow.style.gridColumn = String(col);
+              const dayEvs = getEventsOnDate(iso);
+              const shown = dayEvs.slice(0, 4);
+              for (let k = 0; k < shown.length; k++) {
+                const dot = el('span', 'mobile-dot');
+                const cat = catsMap[shown[k].categoryId];
+                dot.style.background = cat ? cat.color : '#6E665D';
+                dotsRow.appendChild(dot);
+              }
+              weekRow.appendChild(cell);
+              weekRow.appendChild(dotsRow);
+            } else {
+              weekRow.appendChild(cell);
+            }
+          }
+
+          for (let s = 0; s < packed.placed.length; s++) {
+            weekRow.appendChild(createEventRibbon(packed.placed[s], catsMap));
+          }
+
+          gridWrap.appendChild(weekRow);
+        }
+
+        return gridWrap;
+      }
+
+      // =========================================================================
+      // VIEW 2: QUARTER VIEW
+      // =========================================================================
+      function renderQuarterView(container) {
+        const filteredEvents = getYearFilteredEvents();
+        const toolbar = el('div', 'wall-toolbar');
+        const qTabs = el('div', 'quarter-tabs');
+        const qRanges = ['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec'];
+
+        for (let q = 0; q < 4; q++) {
+          const btn = el('button', 'seg-btn' + (state.quarter === q ? ' active' : ''));
+          btn.type = 'button';
+          btn.style.background = state.quarter === q ? 'var(--ink-1)' : 'var(--surface)';
+          btn.style.color = state.quarter === q ? 'var(--surface)' : 'var(--ink-2)';
+          btn.style.border = '1px solid var(--border)';
+          btn.style.padding = '6px 12px';
+          btn.style.borderRadius = '999px';
+          btn.textContent = 'Q' + (q + 1) + ' · ' + qRanges[q];
+          btn.addEventListener('click', function () {
+            state.quarter = q;
+            renderMainView();
+          });
+          qTabs.appendChild(btn);
+        }
+        toolbar.appendChild(qTabs);
+        container.appendChild(toolbar);
+
+        const grid = el('div', 'quarter-grid');
+        const startMonth = state.quarter * 3;
+        for (let offset = 0; offset < 3; offset++) {
+          const m = startMonth + offset;
+          const mStart = toISODate(state.year, m, 1);
+          const mEnd = toISODate(state.year, m, daysInMonth(state.year, m));
+          const mEvents = filteredEvents.filter(function (ev) {
+            return ev.startDate <= mEnd && ev.endDate >= mStart;
+          });
+
+          const card = el('section', 'month-card');
+          const head = el('div', 'month-card-header');
+          const titleBtn = el('button', 'month-card-title serif', MONTH_NAMES[m] + ' ' + state.year);
+          titleBtn.type = 'button';
+          titleBtn.addEventListener('click', function () {
+            state.month = m;
+            state.view = 'month';
+            renderAll();
+          });
+          head.appendChild(titleBtn);
+          head.appendChild(el('span', 'month-card-meta tabular', mEvents.length + (mEvents.length === 1 ? ' plan' : ' plans')));
+          card.appendChild(head);
+
+          card.appendChild(buildWeekRowsForMonth(state.year, m, filteredEvents, {
+            maxLanes: 3,
+            minLanes: 2,
+            laneH: 19,
+            weekMinH: 78
+          }));
+
+          grid.appendChild(card);
+        }
+        container.appendChild(grid);
+      }
+
+      // =========================================================================
+      // VIEW 3: MONTH VIEW (Mobile-First + Detailed Desktop View)
+      // =========================================================================
+      function renderMonthView(container) {
+        const catsMap = getCategoriesMap();
+        const filteredEvents = getYearFilteredEvents();
+
+        const scrubber = el('div', 'month-scrubber');
+        for (let m = 0; m < 12; m++) {
+          const mStart = toISODate(state.year, m, 1);
+          const mEnd = toISODate(state.year, m, daysInMonth(state.year, m));
+          const mEvents = filteredEvents.filter(function (ev) {
+            return ev.startDate <= mEnd && ev.endDate >= mStart;
+          });
+          const pill = el('button', 'scrubber-pill' + (state.month === m ? ' active' : ''));
+          pill.type = 'button';
+          pill.appendChild(el('span', 'scrubber-label', MONTH_ABBR[m].slice(0, 1) + MONTH_ABBR[m].slice(1).toLowerCase()));
+
+          const dots = el('div', 'scrubber-dots');
+          const seenCats = {};
+          let dotCount = 0;
+          for (let i = 0; i < mEvents.length && dotCount < 4; i++) {
+            const cid = mEvents[i].categoryId;
+            if (!seenCats[cid]) {
+              seenCats[cid] = true;
+              const dot = el('span', 'scrubber-dot');
+              dot.style.background = (catsMap[cid] && catsMap[cid].color) || '#6E665D';
+              dots.appendChild(dot);
+              dotCount++;
+            }
+          }
+          pill.appendChild(dots);
+
+          pill.addEventListener('click', function () {
+            state.month = m;
+            const parsedSel = parseISODate(state.selectedDate);
+            if (!parsedSel || parsedSel.y !== state.year || parsedSel.m !== m) {
+              state.selectedDate = toISODate(state.year, m, 1);
+            }
+            renderMainView();
+          });
+          scrubber.appendChild(pill);
+        }
+        container.appendChild(scrubber);
+
+        const hero = el('div', 'month-hero-bar');
+        const titleGroup = el('div', 'month-hero-title');
+        const prevBtn = el('button', 'btn-icon', '‹');
+        prevBtn.type = 'button';
+        prevBtn.setAttribute('aria-label', 'Previous month');
+        prevBtn.addEventListener('click', function () {
+          if (state.month === 0) {
+            state.year -= 1;
+            state.month = 11;
+          } else {
+            state.month -= 1;
+          }
+          state.selectedDate = toISODate(state.year, state.month, 1);
+          renderAll();
+        });
+
+        const nextBtn = el('button', 'btn-icon', '›');
+        nextBtn.type = 'button';
+        nextBtn.setAttribute('aria-label', 'Next month');
+        nextBtn.addEventListener('click', function () {
+          if (state.month === 11) {
+            state.year += 1;
+            state.month = 0;
+          } else {
+            state.month += 1;
+          }
+          state.selectedDate = toISODate(state.year, state.month, 1);
+          renderAll();
+        });
+
+        titleGroup.appendChild(prevBtn);
+        titleGroup.appendChild(el('h2', 'serif', MONTH_NAMES[state.month] + ' ' + state.year));
+        titleGroup.appendChild(nextBtn);
+        hero.appendChild(titleGroup);
+
+        const addInMonthBtn = el('button', 'btn-soft', '+ Plan in ' + MONTH_ABBR[state.month].slice(0, 1) + MONTH_ABBR[state.month].slice(1).toLowerCase());
+        addInMonthBtn.type = 'button';
+        addInMonthBtn.addEventListener('click', function () {
+          const parsedSel = parseISODate(state.selectedDate);
+          const dateToUse = (parsedSel && parsedSel.y === state.year && parsedSel.m === state.month)
+            ? state.selectedDate
+            : toISODate(state.year, state.month, 1);
+          openEventComposer(null, dateToUse, dateToUse);
+        });
+        hero.appendChild(addInMonthBtn);
+        container.appendChild(hero);
+
+        const selParsed = parseISODate(state.selectedDate);
+        if (!selParsed || selParsed.y !== state.year || selParsed.m !== state.month) {
+          const td = todayISO();
+          const tp = parseISODate(td);
+          state.selectedDate = (tp && tp.y === state.year && tp.m === state.month) ? td : toISODate(state.year, state.month, 1);
+        }
+
+        const board = el('div', 'month-board');
+        board.appendChild(buildWeekRowsForMonth(state.year, state.month, filteredEvents, {
+          maxLanes: 4,
+          minLanes: 2,
+          laneH: 22,
+          weekMinH: 108,
+          selectedDate: state.selectedDate,
+          showMobileDots: true,
+          onDayClick: function (iso) {
+            const p = parseISODate(iso);
+            if (p && (p.y !== state.year || p.m !== state.month)) {
+              state.year = p.y;
+              state.month = p.m;
+            }
+            state.selectedDate = iso;
+            const dayEvs = getEventsOnDate(iso);
+            if (window.innerWidth >= 768) {
+              if (dayEvs.length > 0) openDayDrawer(iso);
+              else openEventComposer(null, iso, iso);
+            } else {
+              renderMainView();
+            }
+          }
+        }));
+        container.appendChild(board);
+
+        const selCard = el('section', 'selected-day-card');
+        const selHead = el('div', 'selected-day-head');
+        selHead.appendChild(el('h3', 'selected-day-title serif', formatFullDate(state.selectedDate)));
+        const planDayBtn = el('button', 'btn-primary', '+ Plan on ' + formatShortDate(state.selectedDate));
+        planDayBtn.type = 'button';
+        planDayBtn.addEventListener('click', function () {
+          openEventComposer(null, state.selectedDate, state.selectedDate);
+        });
+        selHead.appendChild(planDayBtn);
+        selCard.appendChild(selHead);
+
+        const dayEvs = getEventsOnDate(state.selectedDate);
+        const listEl = el('div', 'day-events-list');
+        if (dayEvs.length === 0) {
+          listEl.appendChild(el('div', null, 'Open day — tap the button above to add a date night, trip, or ritual.'));
+          listEl.lastChild.style.color = 'var(--ink-3)';
+          listEl.lastChild.style.fontSize = '13px';
+        } else {
+          for (let i = 0; i < dayEvs.length; i++) {
+            listEl.appendChild(createDayEventCard(dayEvs[i], catsMap));
+          }
+        }
+        selCard.appendChild(listEl);
+        container.appendChild(selCard);
+      }
+
+      // =========================================================================
+      // VIEW 4: TIMELINE / YEAR JOURNAL VIEW
+      // =========================================================================
+      function renderTimelineView(container) {
+        const catsMap = getCategoriesMap();
+        const filteredEvents = getYearFilteredEvents();
+        const feed = el('div', 'timeline-feed');
+
+        for (let m = 0; m < 12; m++) {
+          const mStart = toISODate(state.year, m, 1);
+          const mEnd = toISODate(state.year, m, daysInMonth(state.year, m));
+          const mEvents = filteredEvents
+            .filter(function (ev) { return ev.startDate <= mEnd && ev.endDate >= mStart; })
+            .sort(function (a, b) { return a.startDate.localeCompare(b.startDate); });
+
+          const section = el('section', 'timeline-month');
+          const head = el('div', 'timeline-month-head');
+          head.appendChild(el('h3', 'serif', MONTH_NAMES[m] + ' ' + state.year));
+          const addBtn = el('button', 'btn-soft', '+ Add');
+          addBtn.type = 'button';
+          addBtn.style.height = '28px';
+          addBtn.style.padding = '0 10px';
+          addBtn.style.fontSize = '12px';
+          addBtn.addEventListener('click', function () {
+            openEventComposer(null, mStart, mStart);
+          });
+          head.appendChild(addBtn);
+          section.appendChild(head);
+
+          if (mEvents.length === 0) {
+            const empty = el('div', 'timeline-empty');
+            empty.appendChild(el('span', null, 'Open canvas — plenty of room for spontaneous plans.'));
+            section.appendChild(empty);
+          } else {
+            const items = el('div', 'timeline-items');
+            for (let i = 0; i < mEvents.length; i++) {
+              const ev = mEvents[i];
+              const cat = catsMap[ev.categoryId] || { name: 'Plan', color: '#6E665D' };
+              const row = el('div', 'timeline-item');
+
+              const check = createDoneCheckButton(ev);
+              row.appendChild(check);
+
+              const dateCol = el('div', 'timeline-date-col tabular', formatReadableRange(ev.startDate, ev.endDate));
+              row.appendChild(dateCol);
+
+              const body = el('div', 'day-event-body');
+              const title = el('div', 'day-event-title', (ev.categoryId === 'misogi' ? '✦ ' : '') + ev.title);
+              if (ev.done) {
+                title.style.textDecoration = 'line-through';
+                title.style.opacity = '0.62';
+              }
+              body.appendChild(title);
+
+              const meta = el('div', 'day-event-meta');
+              const chip = el('span', 'timeline-cat-chip');
+              const dot = el('span', 'cat-dot');
+              dot.style.background = cat.color;
+              chip.appendChild(dot);
+              chip.appendChild(el('span', null, cat.name));
+              meta.appendChild(chip);
+
+              const spanDays = diffDays(ev.startDate, ev.endDate) + 1;
+              if (spanDays > 1) {
+                meta.appendChild(el('span', 'tabular', spanDays + ' days'));
+              }
+              body.appendChild(meta);
+
+              if (ev.notes) {
+                body.appendChild(el('div', 'day-event-notes', ev.notes));
+              }
+
+              body.addEventListener('click', function () {
+                openEventComposer(ev.id);
+              });
+              row.appendChild(body);
+              items.appendChild(row);
+            }
+            section.appendChild(items);
+          }
+
+          feed.appendChild(section);
+        }
+
+        container.appendChild(feed);
+      }
+
+      // =========================================================================
+      // Reusable Card & Interaction Builders
+      // =========================================================================
+      function createDoneCheckButton(ev) {
+        const btn = el('button', 'check-btn' + (ev.done ? ' checked' : ''));
+        btn.type = 'button';
+        btn.setAttribute('aria-label', ev.done ? 'Mark incomplete' : 'Mark complete');
+        btn.textContent = ev.done ? '✓' : '';
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          ev.done = !ev.done;
+          if (ev.categoryId === 'misogi') {
+            const p = parseISODate(ev.startDate);
+            if (p && state.misogiByYear[p.y]) {
+              state.misogiByYear[p.y].done = ev.done;
+            }
+          }
+          saveState();
+          renderAll();
+          if (state.daySheetDate) renderDayDrawerContent(state.daySheetDate);
+        });
+        return btn;
+      }
+
+      function createDayEventCard(ev, catsMap) {
+        const cat = catsMap[ev.categoryId] || { name: 'Plan', color: '#6E665D' };
+        const item = el('div', 'day-event-item' + (ev.done ? ' is-done' : ''));
+        item.appendChild(createDoneCheckButton(ev));
+
+        const body = el('div', 'day-event-body');
+        body.appendChild(el('div', 'day-event-title', (ev.categoryId === 'misogi' ? '✦ ' : '') + ev.title));
+
+        const meta = el('div', 'day-event-meta');
+        const chip = el('span', 'timeline-cat-chip');
+        const dot = el('span', 'cat-dot');
+        dot.style.background = cat.color;
+        chip.appendChild(dot);
+        chip.appendChild(el('span', null, cat.name));
+        meta.appendChild(chip);
+
+        const spanDays = diffDays(ev.startDate, ev.endDate) + 1;
+        meta.appendChild(el('span', 'tabular', formatReadableRange(ev.startDate, ev.endDate) + (spanDays > 1 ? ' (' + spanDays + 'd)' : '')));
+        body.appendChild(meta);
+
+        if (ev.notes) {
+          body.appendChild(el('div', 'day-event-notes', ev.notes));
+        }
+        body.addEventListener('click', function () {
+          closeAllDrawers();
+          openEventComposer(ev.id);
+        });
+        item.appendChild(body);
+        return item;
+      }
+
+      function attachDayCellInteractions(cell, iso) {
+        cell.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          if (e.target && e.target.closest && e.target.closest('.day-more-btn')) return;
+          state.dragSelect = { anchor: iso, current: iso, moved: false };
+          updateDragHighlight();
+        });
+
+        cell.addEventListener('pointerenter', function (e) {
+          if (!state.dragSelect || e.pointerType !== 'mouse') return;
+          if (state.dragSelect.current !== iso) {
+            state.dragSelect.current = iso;
+            state.dragSelect.moved = true;
+            updateDragHighlight();
+          }
+        });
+
+        cell.addEventListener('click', function () {
+          if (state.suppressNextCellClick) {
+            state.suppressNextCellClick = false;
+            return;
+          }
+          if (state.dragSelect) return;
+          const dayEvs = getEventsOnDate(iso);
+          if (dayEvs.length > 0) {
+            openDayDrawer(iso);
+          } else {
+            openEventComposer(null, iso, iso);
+          }
+        });
+
+        cell.addEventListener('dragover', function (e) {
+          if (!state.draggingEventId) return;
+          e.preventDefault();
+          clearDropTargets();
+          cell.classList.add('is-drop-target');
+        });
+        cell.addEventListener('dragleave', function () {
+          cell.classList.remove('is-drop-target');
+        });
+        cell.addEventListener('drop', function (e) {
+          e.preventDefault();
+          clearDropTargets();
+          const evId = state.draggingEventId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+          state.draggingEventId = null;
+          if (!evId) return;
+          const ev = state.events.find(function (item) { return item.id === evId; });
+          if (!ev || ev.startDate === iso) return;
+          const snap = createSnapshot();
+          const duration = diffDays(ev.startDate, ev.endDate);
+          ev.startDate = iso;
+          ev.endDate = addDays(iso, duration);
+          saveState();
+          renderAll();
+          showToast('Moved "' + ev.title + '" to ' + formatShortDate(iso), snap);
+        });
+      }
+
+      function updateDragHighlight() {
+        const allCells = document.querySelectorAll('.day-cell.is-drag-select');
+        for (let i = 0; i < allCells.length; i++) {
+          allCells[i].classList.remove('is-drag-select');
+        }
+        if (!state.dragSelect) return;
+        const range = clampRange(state.dragSelect.anchor, state.dragSelect.current);
+        const cells = document.querySelectorAll('.day-cell[data-date]');
+        for (let i = 0; i < cells.length; i++) {
+          const d = cells[i].getAttribute('data-date');
+          if (d >= range[0] && d <= range[1]) {
+            cells[i].classList.add('is-drag-select');
+          }
+        }
+      }
+
+      function clearDropTargets() {
+        const targets = document.querySelectorAll('.is-drop-target');
+        for (let i = 0; i < targets.length; i++) {
+          targets[i].classList.remove('is-drop-target');
+        }
+      }
+
+      window.addEventListener('pointerup', function (e) {
+        if (!state.dragSelect) return;
+        const ds = state.dragSelect;
+        state.dragSelect = null;
+        updateDragHighlight();
+        if (e.pointerType !== 'mouse') return;
+        state.suppressNextCellClick = true;
+        setTimeout(function () { state.suppressNextCellClick = false; }, 0);
+        const range = clampRange(ds.anchor, ds.current);
+        if (ds.moved && range[0] !== range[1]) {
+          openEventComposer(null, range[0], range[1]);
+        } else {
+          const dayEvs = getEventsOnDate(ds.anchor);
+          if (dayEvs.length > 0) openDayDrawer(ds.anchor);
+          else openEventComposer(null, ds.anchor, ds.anchor);
+        }
+      });
+
+      // =========================================================================
+      // Floating Hover Popover
+      // =========================================================================
+      function showPopover(targetEl, ev, cat) {
+        if (window.innerWidth < 768) return;
+        const pop = document.getElementById('hoverPopover');
+        document.getElementById('popoverCat').innerHTML = '';
+        const dot = el('span', 'cat-dot');
+        dot.style.background = cat.color;
+        document.getElementById('popoverCat').appendChild(dot);
+        document.getElementById('popoverCat').appendChild(el('span', null, cat.name));
+        document.getElementById('popoverTitle').textContent = ev.title;
+        const days = diffDays(ev.startDate, ev.endDate) + 1;
+        document.getElementById('popoverDate').textContent =
+          formatReadableRange(ev.startDate, ev.endDate) + (days > 1 ? ' · ' + days + ' days' : '');
+        const notesEl = document.getElementById('popoverNotes');
+        notesEl.textContent = ev.notes || '';
+        notesEl.hidden = !ev.notes;
+
+        pop.classList.add('visible');
+        pop.setAttribute('aria-hidden', 'false');
+
+        const rect = targetEl.getBoundingClientRect();
+        const popRect = pop.getBoundingClientRect();
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
+        let top = rect.bottom + 8;
+        if (top + popRect.height > window.innerHeight - 12) {
+          top = Math.max(12, rect.top - popRect.height - 8);
+        }
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      }
+
+      function hidePopover() {
+        const pop = document.getElementById('hoverPopover');
+        pop.classList.remove('visible');
+        pop.setAttribute('aria-hidden', 'true');
+      }
+
+      // =========================================================================
+      // Drawers & Modals
+      // =========================================================================
+      function closeAllDrawers() {
+        document.getElementById('eventDrawerBackdrop').classList.remove('open');
+        document.getElementById('dayDrawerBackdrop').classList.remove('open');
+        document.getElementById('rhythmDrawerBackdrop').classList.remove('open');
+        document.getElementById('catModalBackdrop').classList.remove('open');
+        document.getElementById('shareModalBackdrop').classList.remove('open');
+        state.daySheetDate = null;
+      }
+
+      function updateRecurrencePreview() {
+        const repeat = document.getElementById('evRepeatSelect').value;
+        const start = document.getElementById('evStartInput').value;
+        const end = document.getElementById('evEndInput').value || start;
+        const preview = document.getElementById('recurrencePreview');
+        if (state.editingEventId || repeat === 'none' || !isValidISODate(start)) {
+          preview.textContent = '';
+          return;
+        }
+        const safeEnd = isValidISODate(end) && end >= start ? end : start;
+        const generated = expandRecurringEvents({ startDate: start, endDate: safeEnd }, repeat);
+        const parsed = parseISODate(start);
+        preview.textContent = 'Creates ' + generated.length + ' plans across ' + (parsed ? parsed.y : state.year);
+      }
+
+      function openEventComposer(eventId, presetStart, presetEnd) {
+        closeAllDrawers();
+        state.editingEventId = eventId || null;
+
+        const existing = eventId
+          ? state.events.find(function (ev) { return ev.id === eventId; })
+          : null;
+
+        const titleEl = document.getElementById('eventDrawerTitle');
+        const titleInput = document.getElementById('evTitleInput');
+        const startInput = document.getElementById('evStartInput');
+        const endInput = document.getElementById('evEndInput');
+        const repeatField = document.getElementById('recurrenceField');
+        const repeatSelect = document.getElementById('evRepeatSelect');
+        const notesInput = document.getElementById('evNotesInput');
+        const doneInput = document.getElementById('evDoneInput');
+        const delBtn = document.getElementById('evDeleteBtn');
+        const delSeriesBtn = document.getElementById('evDeleteSeriesBtn');
+        const saveBtn = document.getElementById('evSaveBtn');
+
+        const selectedCatId = existing
+          ? existing.categoryId
+          : (state.activeCategory !== 'all' ? state.activeCategory : 'adventure');
+
+        if (existing) {
+          titleEl.textContent = 'Edit Plan';
+          titleInput.value = existing.title;
+          startInput.value = existing.startDate;
+          endInput.value = existing.endDate;
+          repeatField.hidden = true;
+          notesInput.value = existing.notes || '';
+          doneInput.checked = Boolean(existing.done);
+          delBtn.hidden = false;
+          delSeriesBtn.hidden = !existing.seriesId;
+          saveBtn.textContent = 'Update Plan';
+        } else {
+          const fallbackDate = state.year === currentYear ? todayISO() : toISODate(state.year, 0, 15);
+          const defaultDate = presetStart || (state.view === 'month' ? state.selectedDate : fallbackDate);
+          titleEl.textContent = 'Plan Something';
+          titleInput.value = '';
+          startInput.value = defaultDate;
+          endInput.value = presetEnd || defaultDate;
+          repeatField.hidden = false;
+          repeatSelect.value = 'none';
+          notesInput.value = '';
+          doneInput.checked = false;
+          delBtn.hidden = true;
+          delSeriesBtn.hidden = true;
+          saveBtn.textContent = 'Save Plan';
+        }
+
+        const picker = document.getElementById('evCatPicker');
+        picker.innerHTML = '';
+        picker.setAttribute('data-selected-cat', selectedCatId);
+        for (let i = 0; i < state.categories.length; i++) {
+          const cat = state.categories[i];
+          const btn = el('button', 'cat-choice' + (cat.id === selectedCatId ? ' selected' : ''));
+          btn.type = 'button';
+          btn.setAttribute('data-cat-id', cat.id);
+          const dot = el('span', 'cat-dot');
+          dot.style.background = cat.color;
+          btn.appendChild(dot);
+          btn.appendChild(el('span', null, cat.name));
+          btn.addEventListener('click', function () {
+            picker.setAttribute('data-selected-cat', cat.id);
+            const allChoices = picker.querySelectorAll('.cat-choice');
+            for (let k = 0; k < allChoices.length; k++) {
+              allChoices[k].classList.toggle('selected', allChoices[k].getAttribute('data-cat-id') === cat.id);
+            }
+          });
+          picker.appendChild(btn);
+        }
+
+        updateRecurrencePreview();
+        document.getElementById('eventDrawerBackdrop').classList.add('open');
+        setTimeout(function () { titleInput.focus(); }, 40);
+      }
+
+      function openDayDrawer(iso) {
+        closeAllDrawers();
+        state.daySheetDate = iso;
+        renderDayDrawerContent(iso);
+        document.getElementById('dayDrawerBackdrop').classList.add('open');
+      }
+
+      function renderDayDrawerContent(iso) {
+        document.getElementById('dayDrawerTitle').textContent = formatShortDate(iso);
+        document.getElementById('dayDrawerSubtitle').textContent = formatFullDate(iso);
+        const body = document.getElementById('dayDrawerBody');
+        body.innerHTML = '';
+        const catsMap = getCategoriesMap();
+        const dayEvs = getEventsOnDate(iso);
+
+        if (dayEvs.length === 0) {
+          const empty = el('div', 'rhythm-card', 'Nothing scheduled for this day yet.');
+          empty.style.color = 'var(--ink-2)';
+          body.appendChild(empty);
+        } else {
+          const list = el('div', 'day-events-list');
+          for (let i = 0; i < dayEvs.length; i++) {
+            list.appendChild(createDayEventCard(dayEvs[i], catsMap));
+          }
+          body.appendChild(list);
+        }
+      }
+
+      function openRhythmDrawer() {
+        closeAllDrawers();
+        renderRhythmDrawerContent();
+        document.getElementById('rhythmDrawerBackdrop').classList.add('open');
+      }
+
+      function renderRhythmDrawerContent() {
+        const body = document.getElementById('rhythmDrawerBody');
+        body.innerHTML = '';
+        const misogi = getMisogiForYear(state.year);
+        const stats = computeYearStats(state.year, state.events, misogi, todayISO());
+
+        const hero = el('section', 'rhythm-card misogi-hero');
+        const head = el('div', null);
+        head.style.display = 'flex';
+        head.style.justifyContent = 'space-between';
+        head.style.alignItems = 'center';
+        const badge = el('span', null, '✦ ' + state.year + ' MISOGI CHALLENGE');
+        badge.style.fontSize = '12px';
+        badge.style.fontWeight = '700';
+        badge.style.color = 'var(--accent)';
+        head.appendChild(badge);
+
+        const doneToggle = el('button', 'chip-btn', misogi.done ? 'Completed ✓' : 'Mark Done');
+        doneToggle.type = 'button';
+        doneToggle.addEventListener('click', function () {
+          misogi.done = !misogi.done;
+          saveState();
+          renderHeaderAndStrip();
+          renderRhythmDrawerContent();
+        });
+        head.appendChild(doneToggle);
+        hero.appendChild(head);
+
+        const titleInput = el('input', 'form-input');
+        titleInput.type = 'text';
+        titleInput.value = misogi.title || '';
+        titleInput.placeholder = 'One bold year-defining challenge...';
+        titleInput.addEventListener('change', function () {
+          misogi.title = titleInput.value.trim();
+          saveState();
+          renderHeaderAndStrip();
+        });
+        hero.appendChild(titleInput);
+
+        const targetRow = el('div', 'date-row');
+        const dateWrap = el('div', 'form-field');
+        dateWrap.appendChild(el('label', 'form-label', 'Target date'));
+        const targetInput = el('input', 'form-input tabular');
+        targetInput.type = 'date';
+        targetInput.value = misogi.targetDate || toISODate(state.year, 8, 19);
+        targetInput.addEventListener('change', function () {
+          if (isValidISODate(targetInput.value)) {
+            misogi.targetDate = targetInput.value;
+            saveState();
+            renderHeaderAndStrip();
+            renderRhythmDrawerContent();
+          }
+        });
+        dateWrap.appendChild(targetInput);
+        targetRow.appendChild(dateWrap);
+
+        const pinWrap = el('div', 'form-field');
+        pinWrap.appendChild(el('span', 'form-label', 'Wall calendar pin'));
+        const pinBtn = el('button', 'btn-soft', 'Pin Misogi on Wall');
+        pinBtn.type = 'button';
+        pinBtn.style.height = '40px';
+        pinBtn.style.justifyContent = 'center';
+        pinBtn.addEventListener('click', function () {
+          const title = (titleInput.value || '').trim() || 'Misogi Challenge';
+          const date = isValidISODate(targetInput.value) ? targetInput.value : toISODate(state.year, 8, 19);
+          misogi.title = title;
+          misogi.targetDate = date;
+          const yStart = toISODate(state.year, 0, 1);
+          const yEnd = toISODate(state.year, 11, 31);
+          const existing = state.events.find(function (ev) {
+            return ev.categoryId === 'misogi' && ev.startDate <= yEnd && ev.endDate >= yStart;
+          });
+          if (existing) {
+            existing.title = title;
+            existing.startDate = date;
+            existing.endDate = date;
+          } else {
+            state.events.push({
+              id: uid('ev'),
+              title: title,
+              categoryId: 'misogi',
+              startDate: date,
+              endDate: date,
+              notes: 'Annual Misogi challenge',
+              done: misogi.done,
+              seriesId: null
+            });
+          }
+          saveState();
+          renderAll();
+          showToast('Pinned "' + title + '" to ' + formatShortDate(date));
+        });
+        pinWrap.appendChild(pinBtn);
+        targetRow.appendChild(pinWrap);
+        hero.appendChild(targetRow);
+
+        hero.appendChild(el('div', 'form-label', 'Preparation milestones'));
+        const msList = el('div');
+        msList.style.display = 'flex';
+        msList.style.flexDirection = 'column';
+        msList.style.gap = '6px';
+        for (let i = 0; i < misogi.milestones.length; i++) {
+          const ms = misogi.milestones[i];
+          const row = el('div', 'milestone-row' + (ms.done ? ' done' : ''));
+          const chk = el('button', 'check-btn' + (ms.done ? ' checked' : ''), ms.done ? '✓' : '');
+          chk.type = 'button';
+          chk.addEventListener('click', function () {
+            ms.done = !ms.done;
+            saveState();
+            renderRhythmDrawerContent();
+          });
+          const txt = el('span', 'milestone-text', ms.text);
+          const del = el('button', 'search-clear', '×');
+          del.type = 'button';
+          del.style.position = 'static';
+          del.addEventListener('click', function () {
+            misogi.milestones.splice(i, 1);
+            saveState();
+            renderRhythmDrawerContent();
+          });
+          row.appendChild(chk);
+          row.appendChild(txt);
+          row.appendChild(del);
+          msList.appendChild(row);
+        }
+        hero.appendChild(msList);
+
+        const addMsForm = el('form');
+        addMsForm.style.display = 'flex';
+        addMsForm.style.gap = '6px';
+        const msInput = el('input', 'form-input');
+        msInput.type = 'text';
+        msInput.placeholder = 'Add milestone step...';
+        const msAddBtn = el('button', 'btn-soft', 'Add');
+        msAddBtn.type = 'submit';
+        msAddBtn.style.height = '40px';
+        addMsForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const txt = msInput.value.trim();
+          if (!txt) return;
+          misogi.milestones.push({ id: uid('ms'), text: txt, done: false });
+          saveState();
+          renderRhythmDrawerContent();
+        });
+        addMsForm.appendChild(msInput);
+        addMsForm.appendChild(msAddBtn);
+        hero.appendChild(addMsForm);
+        body.appendChild(hero);
+
+        const statsGrid = el('div', 'rhythm-stats-grid');
+
+        const advTile = el('div', 'stat-tile');
+        advTile.appendChild(el('div', 'stat-tile-value tabular', stats.adventuresCount + ' / 6'));
+        advTile.appendChild(el('div', 'stat-tile-label', "Kevin's Rule Mini-Adventures"));
+        const track = el('div', 'progress-track');
+        const fill = el('div', 'progress-fill');
+        fill.style.width = Math.min(100, Math.round((stats.adventuresCount / 6) * 100)) + '%';
+        track.appendChild(fill);
+        advTile.appendChild(track);
+        statsGrid.appendChild(advTile);
+
+        const wkTile = el('div', 'stat-tile');
+        wkTile.appendChild(el('div', 'stat-tile-value tabular', stats.openWeekends + ' / ' + stats.totalWeekends));
+        wkTile.appendChild(el('div', 'stat-tile-label', 'Open Weekends Left'));
+        statsGrid.appendChild(wkTile);
+
+        const dateTile = el('div', 'stat-tile');
+        dateTile.appendChild(el('div', 'stat-tile-value tabular', String(stats.dateNightsCount)));
+        dateTile.appendChild(el('div', 'stat-tile-label', 'Date Nights Planned'));
+        statsGrid.appendChild(dateTile);
+
+        const travelTile = el('div', 'stat-tile');
+        travelTile.appendChild(el('div', 'stat-tile-value tabular', stats.travelDaysCount + 'd'));
+        travelTile.appendChild(el('div', 'stat-tile-label', 'Travel Days'));
+        statsGrid.appendChild(travelTile);
+
+        body.appendChild(statsGrid);
+
+        const paceCard = el('section', 'rhythm-card');
+        paceCard.appendChild(el('div', 'form-label', 'Monthly Pace (tap any month to view)'));
+        const maxCount = Math.max(1, Math.max.apply(null, stats.monthlyCounts));
+        const chart = el('div', 'pace-chart');
+        for (let m = 0; m < 12; m++) {
+          const cnt = stats.monthlyCounts[m];
+          const col = el('button', 'pace-col');
+          col.type = 'button';
+          col.title = MONTH_NAMES[m] + ': ' + cnt + ' plans';
+          const bar = el('div', 'pace-bar');
+          bar.style.height = cnt === 0 ? '5px' : Math.max(12, Math.round((cnt / maxCount) * 62)) + 'px';
+          if (cnt === 0) bar.style.opacity = '0.2';
+          const lbl = el('span', 'pace-month', MONTH_ABBR[m].slice(0, 1));
+          col.appendChild(bar);
+          col.appendChild(lbl);
+          col.addEventListener('click', function () {
+            state.month = m;
+            state.view = 'month';
+            closeAllDrawers();
+            renderAll();
+          });
+          chart.appendChild(col);
+        }
+        paceCard.appendChild(chart);
+        body.appendChild(paceCard);
+      }
+
+      // =========================================================================
+      // Categories Manager Modal
+      // =========================================================================
+      function openCategoriesModal() {
+        closeAllDrawers();
+        renderCategoriesModalContent();
+        document.getElementById('catModalBackdrop').classList.add('open');
+      }
+
+      function renderCategoriesModalContent() {
+        const body = document.getElementById('catModalBody');
+        body.innerHTML = '';
+
+        for (let i = 0; i < state.categories.length; i++) {
+          const cat = state.categories[i];
+          const row = el('div', 'cat-manage-row');
+          const colorInput = el('button', 'swatch-btn');
+          colorInput.type = 'button';
+          colorInput.style.background = cat.color;
+          colorInput.title = 'Cycle cozy swatch';
+          colorInput.addEventListener('click', function () {
+            const idx = COZY_SWATCHES.indexOf(cat.color);
+            cat.color = COZY_SWATCHES[(idx + 1) % COZY_SWATCHES.length];
+            saveState();
+            renderAll();
+            renderCategoriesModalContent();
+          });
+
+          const nameInput = el('input', 'form-input');
+          nameInput.type = 'text';
+          nameInput.value = cat.name;
+          nameInput.style.padding = '6px 9px';
+          nameInput.addEventListener('change', function () {
+            const val = nameInput.value.trim();
+            if (val) {
+              cat.name = val;
+              saveState();
+              renderAll();
+            }
+          });
+
+          row.appendChild(colorInput);
+          row.appendChild(nameInput);
+
+          if (!cat.isDefault) {
+            const delBtn = el('button', 'btn-danger', 'Delete');
+            delBtn.type = 'button';
+            delBtn.style.height = '32px';
+            delBtn.addEventListener('click', function () {
+              for (let j = 0; j < state.events.length; j++) {
+                if (state.events[j].categoryId === cat.id) {
+                  state.events[j].categoryId = 'work';
+                }
+              }
+              state.categories.splice(i, 1);
+              if (state.activeCategory === cat.id) state.activeCategory = 'all';
+              saveState();
+              renderAll();
+              renderCategoriesModalContent();
+            });
+            row.appendChild(delBtn);
+          }
+
+          body.appendChild(row);
+        }
+
+        const addCard = el('form', 'rhythm-card');
+        addCard.appendChild(el('div', 'form-label', 'Create new category'));
+        const newNameInput = el('input', 'form-input');
+        newNameInput.type = 'text';
+        newNameInput.placeholder = 'e.g., Creative Hobby, Volunteer...';
+        addCard.appendChild(newNameInput);
+
+        let chosenSwatch = COZY_SWATCHES[8];
+        const swatches = el('div', 'swatch-grid');
+        for (let i = 0; i < COZY_SWATCHES.length; i++) {
+          const swColor = COZY_SWATCHES[i];
+          const sw = el('button', 'swatch-btn' + (swColor === chosenSwatch ? ' selected' : ''));
+          sw.type = 'button';
+          sw.style.background = swColor;
+          sw.addEventListener('click', function () {
+            chosenSwatch = swColor;
+            const btns = swatches.querySelectorAll('.swatch-btn');
+            for (let k = 0; k < btns.length; k++) {
+              btns[k].classList.toggle('selected', btns[k] === sw);
+            }
+          });
+          swatches.appendChild(sw);
+        }
+        addCard.appendChild(swatches);
+
+        const submitBtn = el('button', 'btn-primary', 'Add Category');
+        submitBtn.type = 'submit';
+        submitBtn.style.justifyContent = 'center';
+        addCard.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = newNameInput.value.trim();
+          if (!name) return;
+          state.categories.push({
+            id: uid('cat'),
+            name: name,
+            color: chosenSwatch,
+            isDefault: false
+          });
+          saveState();
+          renderAll();
+          renderCategoriesModalContent();
+        });
+        addCard.appendChild(submitBtn);
+        body.appendChild(addCard);
+      }
+
+      // =========================================================================
+      // Main Render Orchestrator
+      // =========================================================================
+      function renderMainView() {
+        const stage = document.getElementById('mainStage');
+        stage.innerHTML = '';
+        if (state.view === 'wall') {
+          renderYearWall(stage);
+        } else if (state.view === 'quarter') {
+          renderQuarterView(stage);
+        } else if (state.view === 'month') {
+          renderMonthView(stage);
+        } else {
+          renderTimelineView(stage);
+        }
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderHeaderAndStrip();
+        renderMainView();
+      }
+
+      // =========================================================================
+      // Event Listeners & File Export / Import
+      // =========================================================================
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function initEvents() {
+        document.getElementById('prevYearBtn').addEventListener('click', function () {
+          state.year -= 1;
+          renderAll();
+        });
+        document.getElementById('nextYearBtn').addEventListener('click', function () {
+          state.year += 1;
+          renderAll();
+        });
+        document.getElementById('yearLabelBtn').addEventListener('click', function () {
+          const td = todayISO();
+          const p = parseISODate(td);
+          state.year = p.y;
+          state.month = p.m;
+          state.quarter = Math.floor(p.m / 3);
+          state.selectedDate = td;
+          renderAll();
+        });
+
+        const viewTabs = document.querySelectorAll('.view-tab');
+        for (let i = 0; i < viewTabs.length; i++) {
+          viewTabs[i].addEventListener('click', function () {
+            state.view = this.getAttribute('data-view');
+            renderAll();
+          });
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function () {
+          state.searchQuery = searchInput.value;
+          renderAll();
+        });
+        document.getElementById('searchClearBtn').addEventListener('click', function () {
+          state.searchQuery = '';
+          searchInput.value = '';
+          renderAll();
+          searchInput.focus();
+        });
+
+        const mobileSearchBtn = document.getElementById('mobileSearchToggleBtn');
+        function syncMobileSearchBtn() {
+          mobileSearchBtn.style.display = window.innerWidth < 768 ? 'grid' : 'none';
+        }
+        syncMobileSearchBtn();
+        window.addEventListener('resize', syncMobileSearchBtn);
+        mobileSearchBtn.addEventListener('click', function () {
+          const wrap = document.getElementById('searchWrap');
+          wrap.classList.toggle('mobile-open');
+          if (wrap.classList.contains('mobile-open')) searchInput.focus();
+        });
+
+        document.getElementById('newPlanBtn').addEventListener('click', function () {
+          openEventComposer(null);
+        });
+        document.getElementById('rhythmDrawerBtn').addEventListener('click', openRhythmDrawer);
+        document.getElementById('misogiBeaconBtn').addEventListener('click', openRhythmDrawer);
+
+        document.getElementById('startBlankBtn').addEventListener('click', function () {
+          const snap = createSnapshot();
+          state.events = [];
+          state.misogiByYear = {};
+          state.isSample = false;
+          state.sampleDismissed = true;
+          saveState();
+          renderAll();
+          showToast('Started a clean blank year', snap);
+        });
+        document.getElementById('dismissSampleBtn').addEventListener('click', function () {
+          state.sampleDismissed = true;
+          saveState();
+          renderHeaderAndStrip();
+        });
+
+        const moreBtn = document.getElementById('moreMenuBtn');
+        const moreDropdown = document.getElementById('moreDropdown');
+        function closeMoreMenu() {
+          moreDropdown.classList.remove('open');
+          moreBtn.setAttribute('aria-expanded', 'false');
+        }
+        moreBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const willOpen = !moreDropdown.classList.contains('open');
+          moreDropdown.classList.toggle('open', willOpen);
+          moreBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.addEventListener('click', function (e) {
+          if (!moreDropdown.contains(e.target) && e.target !== moreBtn) {
+            closeMoreMenu();
+          }
+        });
+
+        document.getElementById('menuThemeBtn').addEventListener('click', function () {
+          const cur = resolveTheme();
+          state.themePref = cur === 'linen' ? 'fireside' : 'linen';
+          saveState();
+          applyTheme();
+          closeMoreMenu();
+        });
+
+        document.getElementById('menuTodayBtn').addEventListener('click', function () {
+          const td = todayISO();
+          const p = parseISODate(td);
+          state.year = p.y;
+          state.month = p.m;
+          state.quarter = Math.floor(p.m / 3);
+          state.selectedDate = td;
+          renderAll();
+          closeMoreMenu();
+        });
+
+        document.getElementById('menuCategoriesBtn').addEventListener('click', function () {
+          closeMoreMenu();
+          openCategoriesModal();
+        });
+
+        document.getElementById('menuExportIcsBtn').addEventListener('click', function () {
+          closeMoreMenu();
+          const ics = buildICS(state.year, state.events, getCategoriesMap());
+          downloadFile('the-big-year-' + state.year + '.ics', ics, 'text/calendar;charset=utf-8');
+          showToast('Exported ' + state.year + ' calendar (.ics)');
+        });
+
+        document.getElementById('menuExportJsonBtn').addEventListener('click', function () {
+          closeMoreMenu();
+          const json = JSON.stringify({
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            categories: state.categories,
+            events: state.events,
+            misogiByYear: state.misogiByYear
+          }, null, 2);
+          downloadFile('the-big-year-backup-' + state.year + '.json', json, 'application/json');
+          showToast('Downloaded JSON backup');
+        });
+
+        document.getElementById('menuImportJsonBtn').addEventListener('click', function () {
+          closeMoreMenu();
+          document.getElementById('importJsonInput').click();
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            try {
+              const data = JSON.parse(String(reader.result || '{}'));
+              if (!Array.isArray(data.events)) throw new Error('Missing events array');
+              const snap = createSnapshot();
+              const validEvents = data.events.filter(function (ev) {
+                return ev && ev.title && isValidISODate(ev.startDate) && isValidISODate(ev.endDate);
+              });
+              if (Array.isArray(data.categories) && data.categories.length > 0) {
+                state.categories = data.categories;
+              }
+              state.events = validEvents;
+              if (data.misogiByYear && typeof data.misogiByYear === 'object') {
+                state.misogiByYear = data.misogiByYear;
+              }
+              state.isSample = false;
+              saveState();
+              renderAll();
+              showToast('Imported ' + validEvents.length + ' plans', snap);
+            } catch (err) {
+              showToast('Could not import JSON: invalid backup format');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('menuPrintBtn').addEventListener('click', function () {
+          closeMoreMenu();
+          state.view = 'wall';
+          renderAll();
+          setTimeout(function () { window.print(); }, 60);
+        });
+
+        document.getElementById('menuSampleToggleBtn').addEventListener('click', function () {
+          closeMoreMenu();
+          const snap = createSnapshot();
+          const sample = generateSampleData(state.year);
+          state.events = state.events.filter(function (ev) {
+            return ev.startDate < toISODate(state.year, 0, 1) || ev.endDate > toISODate(state.year, 11, 31);
+          }).concat(sample.events);
+          state.misogiByYear[state.year] = sample.misogiFocus;
+          state.isSample = true;
+          state.sampleDismissed = false;
+          saveState();
+          renderAll();
+          showToast('Loaded sample plans for ' + state.year, snap);
+        });
+
+        document.getElementById('menuClearYearBtn').addEventListener('click', function () {
+          closeMoreMenu();
+          const snap = createSnapshot();
+          const yStart = toISODate(state.year, 0, 1);
+          const yEnd = toISODate(state.year, 11, 31);
+          state.events = state.events.filter(function (ev) {
+            return ev.startDate > yEnd || ev.endDate < yStart;
+          });
+          delete state.misogiByYear[state.year];
+          state.isSample = false;
+          saveState();
+          renderAll();
+          showToast('Cleared all plans in ' + state.year, snap);
+        });
+
+        document.getElementById('evStartInput').addEventListener('change', function () {
+          const endIn = document.getElementById('evEndInput');
+          if (!endIn.value || endIn.value < this.value) endIn.value = this.value;
+          updateRecurrencePreview();
+        });
+        document.getElementById('evEndInput').addEventListener('change', updateRecurrencePreview);
+        document.getElementById('evRepeatSelect').addEventListener('change', updateRecurrencePreview);
+
+        const quickChips = document.querySelectorAll('[data-span]');
+        for (let i = 0; i < quickChips.length; i++) {
+          quickChips[i].addEventListener('click', function () {
+            const startIn = document.getElementById('evStartInput');
+            const endIn = document.getElementById('evEndInput');
+            const span = this.getAttribute('data-span');
+            const base = isValidISODate(startIn.value) ? startIn.value : toISODate(state.year, state.month, 1);
+            if (span === 'weekend') {
+              const p = parseISODate(base);
+              const dow = dayOfWeekMon0(p.y, p.m, p.d);
+              const sat = dow === 6 ? addDays(base, -1) : addDays(base, 5 - dow);
+              startIn.value = sat;
+              endIn.value = addDays(sat, 1);
+            } else {
+              const days = Number(span);
+              startIn.value = base;
+              endIn.value = addDays(base, days - 1);
+            }
+            updateRecurrencePreview();
+          });
+        }
+
+        document.getElementById('eventForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const title = document.getElementById('evTitleInput').value.trim();
+          const startDate = document.getElementById('evStartInput').value;
+          const endDate = document.getElementById('evEndInput').value || startDate;
+          if (!title || !isValidISODate(startDate) || !isValidISODate(endDate)) return;
+
+          const range = clampRange(startDate, endDate);
+          const categoryId = document.getElementById('evCatPicker').getAttribute('data-selected-cat') || 'adventure';
+          const notes = document.getElementById('evNotesInput').value.trim();
+          const done = document.getElementById('evDoneInput').checked;
+          const repeat = document.getElementById('evRepeatSelect').value;
+
+          if (state.editingEventId) {
+            const ev = state.events.find(function (item) { return item.id === state.editingEventId; });
+            if (ev) {
+              ev.title = title;
+              ev.categoryId = categoryId;
+              ev.startDate = range[0];
+              ev.endDate = range[1];
+              ev.notes = notes;
+              ev.done = done;
+            }
+          } else {
+            const created = expandRecurringEvents({
+              title: title,
+              categoryId: categoryId,
+              startDate: range[0],
+              endDate: range[1],
+              notes: notes,
+              done: done
+            }, repeat);
+            state.events = state.events.concat(created);
+          }
+
+          if (categoryId === 'misogi') {
+            const p = parseISODate(range[0]);
+            if (p) {
+              const mFocus = getMisogiForYear(p.y);
+              mFocus.title = title;
+              mFocus.targetDate = range[0];
+              mFocus.done = done;
+            }
+          }
+
+          state.isSample = false;
+          saveState();
+          closeAllDrawers();
+          renderAll();
+        });
+
+        document.getElementById('evDeleteBtn').addEventListener('click', function () {
+          if (!state.editingEventId) return;
+          const snap = createSnapshot();
+          const idx = state.events.findIndex(function (ev) { return ev.id === state.editingEventId; });
+          if (idx !== -1) {
+            const removed = state.events.splice(idx, 1)[0];
+            saveState();
+            closeAllDrawers();
+            renderAll();
+            showToast('Deleted "' + removed.title + '"', snap);
+          }
+        });
+
+        document.getElementById('evDeleteSeriesBtn').addEventListener('click', function () {
+          if (!state.editingEventId) return;
+          const ev = state.events.find(function (item) { return item.id === state.editingEventId; });
+          if (!ev || !ev.seriesId) return;
+          const snap = createSnapshot();
+          const sid = ev.seriesId;
+          state.events = state.events.filter(function (item) { return item.seriesId !== sid; });
+          saveState();
+          closeAllDrawers();
+          renderAll();
+          showToast('Deleted entire "' + ev.title + '" series', snap);
+        });
+
+        document.getElementById('closeEventDrawerBtn').addEventListener('click', closeAllDrawers);
+        document.getElementById('evCancelBtn').addEventListener('click', closeAllDrawers);
+        document.getElementById('closeDayDrawerBtn').addEventListener('click', closeAllDrawers);
+        document.getElementById('closeRhythmDrawerBtn').addEventListener('click', closeAllDrawers);
+        document.getElementById('closeCatModalBtn').addEventListener('click', closeAllDrawers);
+        document.getElementById('closeShareModalBtn').addEventListener('click', closeAllDrawers);
+        document.getElementById('shareBtn').addEventListener('click', openShareModal);
+        document.getElementById('menuSwitchDeskBtn').addEventListener('click', function () {
+          closeMoreMenu();
+          if (shareState.calId) {
+            const ro = shareState.role === 'viewer' && shareState.readToken ? ('?ro=' + encodeURIComponent(shareState.readToken)) : '';
+            window.location.href = '/desk/c/' + encodeURIComponent(shareState.calId) + ro;
+          } else {
+            window.location.href = './cozy-desk.html';
+          }
+        });
+
+        document.getElementById('dayAddPlanBtn').addEventListener('click', function () {
+          const iso = state.daySheetDate || todayISO();
+          openEventComposer(null, iso, iso);
+        });
+
+        const backdrops = ['eventDrawerBackdrop', 'dayDrawerBackdrop', 'rhythmDrawerBackdrop', 'catModalBackdrop', 'shareModalBackdrop'];
+        for (let i = 0; i < backdrops.length; i++) {
+          const bd = document.getElementById(backdrops[i]);
+          bd.addEventListener('click', function (e) {
+            if (e.target === bd) closeAllDrawers();
+          });
+        }
+
+        document.getElementById('toastUndoBtn').addEventListener('click', function () {
+          if (state.undoSnapshot) {
+            const snap = state.undoSnapshot;
+            state.undoSnapshot = null;
+            document.getElementById('toast').classList.remove('visible');
+            restoreSnapshot(snap);
+          }
+        });
+
+        window.addEventListener('themechange', applyTheme);
+        if (window.matchMedia) {
+          const mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) mq.addEventListener('change', applyTheme);
+        }
+
+        document.addEventListener('keydown', function (e) {
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+          if (e.key === 'Escape') {
+            closeAllDrawers();
+            closeMoreMenu();
+            hidePopover();
+            return;
+          }
+          if (typing) return;
+
+          if (e.key === 'n' || e.key === 'N') {
+            e.preventDefault();
+            openEventComposer(null);
+          } else if (e.key === '/') {
+            e.preventDefault();
+            if (window.innerWidth < 768) {
+              document.getElementById('searchWrap').classList.add('mobile-open');
+            }
+            searchInput.focus();
+          } else if (e.key === 't' || e.key === 'T') {
+            e.preventDefault();
+            const td = todayISO();
+            const p = parseISODate(td);
+            state.year = p.y;
+            state.month = p.m;
+            state.quarter = Math.floor(p.m / 3);
+            state.selectedDate = td;
+            renderAll();
+          } else if (e.key === 'ArrowLeft') {
+            if (state.view === 'month') {
+              if (state.month === 0) { state.year--; state.month = 11; } else { state.month--; }
+            } else if (state.view === 'quarter') {
+              if (state.quarter === 0) { state.year--; state.quarter = 3; } else { state.quarter--; }
+            } else {
+              state.year--;
+            }
+            renderAll();
+          } else if (e.key === 'ArrowRight') {
+            if (state.view === 'month') {
+              if (state.month === 11) { state.year++; state.month = 0; } else { state.month++; }
+            } else if (state.view === 'quarter') {
+              if (state.quarter === 3) { state.year++; state.quarter = 0; } else { state.quarter++; }
+            } else {
+              state.year++;
+            }
+            renderAll();
+          }
+        });
+      }
+
+      // =========================================================================
+      // Shared Calendar & Live SSE Sync
+      // =========================================================================
+      function updateShareHeaderBadge() {
+        const dot = document.getElementById('shareBtnDot');
+        const lbl = document.getElementById('shareBtnLabel');
+        const newBtn = document.getElementById('newPlanBtn');
+        if (!dot || !lbl) return;
+        if (shareState.calId) {
+          dot.style.display = 'inline-block';
+          dot.style.background = shareState.role === 'viewer' ? '#B8822E' : 'var(--success)';
+          lbl.textContent = shareState.role === 'viewer'
+            ? 'View Only'
+            : ('Shared (' + shareState.members.length + '/' + shareState.maxMembers + ')');
+          if (newBtn) newBtn.disabled = shareState.role === 'viewer';
+        } else {
+          dot.style.display = 'none';
+          lbl.textContent = 'Share';
+          if (newBtn) newBtn.disabled = false;
+        }
+      }
+
+      function applyRemoteCalendar(cal, role) {
+        shareState.isRemoteApplying = true;
+        try {
+          shareState.calId = cal.id;
+          shareState.role = role || shareState.role;
+          if (cal.readToken) shareState.readToken = cal.readToken;
+          shareState.title = cal.title || shareState.title;
+          shareState.version = cal.version || 1;
+          shareState.maxMembers = cal.maxMembers || 12;
+          shareState.members = Array.isArray(cal.members) ? cal.members : [];
+          if (cal.planner && typeof cal.planner === 'object') {
+            if (Array.isArray(cal.planner.categories) && cal.planner.categories.length > 0) {
+              state.categories = cal.planner.categories;
+            }
+            if (Array.isArray(cal.planner.events)) state.events = cal.planner.events;
+            if (cal.planner.misogiByYear && typeof cal.planner.misogiByYear === 'object') {
+              state.misogiByYear = cal.planner.misogiByYear;
+            }
+            state.isSample = false;
+          }
+          updateShareHeaderBadge();
+          renderAll();
+          if (document.getElementById('shareModalBackdrop').classList.contains('open')) {
+            renderShareModalContent();
+          }
+        } finally {
+          shareState.isRemoteApplying = false;
+        }
+      }
+
+      function connectSseStream() {
+        if (shareState.eventSource) {
+          shareState.eventSource.close();
+          shareState.eventSource = null;
+        }
+        if (!shareState.calId || typeof EventSource === 'undefined') return;
+        const es = new EventSource('/api/calendars/' + encodeURIComponent(shareState.calId) + '/events');
+        es.addEventListener('update', function (ev) {
+          try {
+            const payload = JSON.parse(ev.data || '{}');
+            if (payload.version && payload.version > shareState.version) {
+              fetchSharedCalendar(shareState.calId, shareState.readToken, true);
+              showToast('Updated by ' + (payload.updatedBy || 'a collaborator'));
+            }
+          } catch (e) {}
+        });
+        es.addEventListener('members', function (ev) {
+          try {
+            const payload = JSON.parse(ev.data || '{}');
+            if (Array.isArray(payload.members)) {
+              shareState.members = payload.members;
+              updateShareHeaderBadge();
+              if (document.getElementById('shareModalBackdrop').classList.contains('open')) {
+                renderShareModalContent();
+              }
+            }
+          } catch (e) {}
+        });
+        shareState.eventSource = es;
+      }
+
+      function scheduleRemotePush() {
+        if (shareState.syncTimer) clearTimeout(shareState.syncTimer);
+        shareState.syncTimer = setTimeout(function () {
+          pushPlannerToRemote();
+        }, 350);
+      }
+
+      function pushPlannerToRemote() {
+        if (!shareState.calId || shareState.role !== 'editor' || typeof fetch !== 'function') return;
+        fetch('/api/calendars/' + encodeURIComponent(shareState.calId), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            memberId: shareState.memberId,
+            memberName: shareState.memberName || 'Friend',
+            version: shareState.version,
+            section: 'planner',
+            data: {
+              categories: state.categories,
+              events: state.events,
+              misogiByYear: state.misogiByYear
+            }
+          })
+        }).then(function (r) {
+          return r.json().then(function (data) { return { status: r.status, data: data }; });
+        }).then(function (res) {
+          if (res.status === 200) {
+            shareState.version = res.data.version;
+            if (Array.isArray(res.data.members)) shareState.members = res.data.members;
+            updateShareHeaderBadge();
+          } else if (res.status === 409 && res.data && res.data.calendar) {
+            applyRemoteCalendar(res.data.calendar, 'editor');
+            showToast('Synced newer changes from a collaborator');
+          }
+        }).catch(function () {});
+      }
+
+      function fetchSharedCalendar(calId, roToken, silent) {
+        if (typeof fetch !== 'function') return Promise.resolve();
+        const qs = roToken
+          ? ('?ro=' + encodeURIComponent(roToken))
+          : ('?memberId=' + encodeURIComponent(shareState.memberId) + '&memberName=' + encodeURIComponent(shareState.memberName || 'Friend'));
+        return fetch('/api/calendars/' + encodeURIComponent(calId) + qs)
+          .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (res) {
+            if (res.status === 200 && res.data && res.data.calendar) {
+              if (roToken) shareState.readToken = roToken;
+              applyRemoteCalendar(res.data.calendar, res.data.role);
+              if (!shareState.eventSource) connectSseStream();
+              if (!silent) showToast(res.data.role === 'viewer' ? 'Opened shared calendar (View Only)' : 'Connected to shared calendar');
+            } else {
+              showToast((res.data && res.data.message) || 'Could not open shared calendar');
+            }
+          }).catch(function () {
+            if (!silent) showToast('Server unavailable — staying in local mode');
+          });
+      }
+
+      function openShareModal() {
+        closeAllDrawers();
+        renderShareModalContent();
+        document.getElementById('shareModalBackdrop').classList.add('open');
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Link copied to clipboard');
+          }).catch(function () {
+            showToast('Copy: ' + text);
+          });
+        } else {
+          showToast('Link: ' + text);
+        }
+      }
+
+      function renderShareModalContent() {
+        const body = document.getElementById('shareModalBody');
+        body.innerHTML = '';
+
+        const nameField = el('div', 'form-field');
+        nameField.appendChild(el('label', 'form-label', 'Your display name'));
+        const nameInput = el('input', 'form-input');
+        nameInput.type = 'text';
+        nameInput.value = shareState.memberName;
+        nameInput.placeholder = 'e.g., Alex, Sam...';
+        nameInput.addEventListener('change', function () {
+          shareState.memberName = nameInput.value.trim();
+          safeStorage.set('big_year_member_name', shareState.memberName);
+          if (shareState.calId && shareState.role === 'editor') pushPlannerToRemote();
+        });
+        nameField.appendChild(nameInput);
+        body.appendChild(nameField);
+
+        if (!shareState.calId) {
+          const createCard = el('form', 'rhythm-card');
+          createCard.appendChild(el('div', 'form-label', 'Share this calendar (up to 12 people)'));
+          const titleIn = el('input', 'form-input');
+          titleIn.type = 'text';
+          titleIn.value = 'Our ' + state.year + ' Big Year';
+          titleIn.placeholder = 'Calendar name...';
+          createCard.appendChild(titleIn);
+          const createBtn = el('button', 'btn-primary', 'Create Shared Calendar Link');
+          createBtn.type = 'submit';
+          createBtn.style.justifyContent = 'center';
+          createCard.addEventListener('submit', function (e) {
+            e.preventDefault();
+            shareState.memberName = nameInput.value.trim() || 'Host';
+            safeStorage.set('big_year_member_name', shareState.memberName);
+            fetch('/api/calendars', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                title: titleIn.value.trim() || ('Our ' + state.year + ' Big Year'),
+                memberId: shareState.memberId,
+                memberName: shareState.memberName,
+                planner: {
+                  categories: state.categories,
+                  events: state.events,
+                  misogiByYear: state.misogiByYear
+                }
+              })
+            }).then(function (r) { return r.json(); }).then(function (res) {
+              if (res && res.calendar) {
+                window.history.replaceState({}, '', '/c/' + res.calendar.id);
+                applyRemoteCalendar(res.calendar, 'editor');
+                connectSseStream();
+                renderShareModalContent();
+                showToast('Shared calendar created!');
+              }
+            }).catch(function () {
+              showToast('Start the app server (npm start) to enable live sharing');
+            });
+          });
+          createCard.appendChild(createBtn);
+          body.appendChild(createCard);
+
+          const joinCard = el('form', 'rhythm-card');
+          joinCard.appendChild(el('div', 'form-label', 'Or join an existing shared calendar'));
+          const codeIn = el('input', 'form-input');
+          codeIn.type = 'text';
+          codeIn.placeholder = 'Paste share link or calendar code...';
+          joinCard.appendChild(codeIn);
+          const joinBtn = el('button', 'btn-soft', 'Join Calendar');
+          joinBtn.type = 'submit';
+          joinBtn.style.justifyContent = 'center';
+          joinCard.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const raw = codeIn.value.trim();
+            if (!raw) return;
+            let calId = raw;
+            let ro = null;
+            const m = /\/c\/([a-zA-Z0-9_-]+)/.exec(raw);
+            if (m) calId = m[1];
+            const roMatch = /[?&]ro=([a-zA-Z0-9_-]+)/.exec(raw);
+            if (roMatch) ro = roMatch[1];
+            shareState.memberName = nameInput.value.trim() || 'Friend';
+            safeStorage.set('big_year_member_name', shareState.memberName);
+            window.history.replaceState({}, '', '/c/' + encodeURIComponent(calId) + (ro ? '?ro=' + encodeURIComponent(ro) : ''));
+            fetchSharedCalendar(calId, ro, false).then(function () { renderShareModalContent(); });
+          });
+          joinCard.appendChild(joinBtn);
+          body.appendChild(joinCard);
+          return;
+        }
+
+        // Active shared room view
+        const roomCard = el('div', 'rhythm-card');
+        roomCard.appendChild(el('div', 'form-label', shareState.title + ' · ' + shareState.members.length + '/' + shareState.maxMembers + ' people'));
+
+        const membersList = el('div');
+        membersList.style.display = 'flex';
+        membersList.style.flexWrap = 'wrap';
+        membersList.style.gap = '6px';
+        for (let i = 0; i < shareState.members.length; i++) {
+          const m = shareState.members[i];
+          const pill = el('span', 'cat-pill');
+          const d = el('span', 'cat-dot');
+          d.style.background = m.color || '#C4573B';
+          pill.appendChild(d);
+          pill.appendChild(el('span', null, m.name));
+          membersList.appendChild(pill);
+        }
+        roomCard.appendChild(membersList);
+
+        const baseUrl = window.location.origin;
+        const editUrl = baseUrl + '/c/' + shareState.calId;
+        const deskUrl = baseUrl + '/desk/c/' + shareState.calId;
+
+        if (shareState.role === 'editor') {
+          const copyEditBtn = el('button', 'btn-primary', 'Copy Collaborator Link (Can Edit)');
+          copyEditBtn.type = 'button';
+          copyEditBtn.style.justifyContent = 'center';
+          copyEditBtn.addEventListener('click', function () { copyText(editUrl); });
+          roomCard.appendChild(copyEditBtn);
+
+          if (shareState.readToken) {
+            const roUrl = editUrl + '?ro=' + shareState.readToken;
+            const copyRoBtn = el('button', 'btn-soft', 'Copy View-Only Link');
+            copyRoBtn.type = 'button';
+            copyRoBtn.style.justifyContent = 'center';
+            copyRoBtn.addEventListener('click', function () { copyText(roUrl); });
+            roomCard.appendChild(copyRoBtn);
+          }
+
+          const copyDeskBtn = el('button', 'btn-soft', 'Open in Cozy Desk Edition');
+          copyDeskBtn.type = 'button';
+          copyDeskBtn.style.justifyContent = 'center';
+          copyDeskBtn.addEventListener('click', function () { window.location.href = deskUrl; });
+          roomCard.appendChild(copyDeskBtn);
+        }
+        body.appendChild(roomCard);
+
+        const leaveBtn = el('button', 'btn-danger', 'Leave Shared Calendar (Keep Local Copy)');
+        leaveBtn.type = 'button';
+        leaveBtn.addEventListener('click', function () {
+          const oldId = shareState.calId;
+          if (shareState.eventSource) { shareState.eventSource.close(); shareState.eventSource = null; }
+          shareState.calId = null;
+          shareState.readToken = null;
+          shareState.role = 'editor';
+          shareState.members = [];
+          window.history.replaceState({}, '', '/');
+          saveState();
+          updateShareHeaderBadge();
+          closeAllDrawers();
+          showToast('Saved local copy and left shared calendar');
+          if (oldId && typeof fetch === 'function') {
+            fetch('/api/calendars/' + encodeURIComponent(oldId) + '/leave', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ memberId: shareState.memberId })
+            }).catch(function () {});
+          }
+        });
+        body.appendChild(leaveBtn);
+      }
+
+      function initShareFromUrl() {
+        if (typeof window === 'undefined' || !window.location) return;
+        const m = /^\/c\/([a-zA-Z0-9_-]{6,32})/.exec(window.location.pathname || '');
+        const params = new URLSearchParams(window.location.search || '');
+        const calId = (m && m[1]) || params.get('cal');
+        const roToken = params.get('ro');
+        if (calId) {
+          fetchSharedCalendar(calId, roToken, false);
+        } else {
+          updateShareHeaderBadge();
+        }
+      }
+
+      loadState();
+      initEvents();
+      renderAll();
+      initShareFromUrl();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: the-big-year
+    runtime: node
+    plan: free
+    buildCommand: "echo 'No build step needed'"
+    startCommand: "node server.js"
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAX_MEMBERS_PER_CALENDAR
+        value: "12"
+      - key: DATA_DIR
+        value: /tmp/big-year-data

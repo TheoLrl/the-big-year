@@ -1,0 +1,23 @@
+{
+  "name": "the-big-year",
+  "version": "1.0.0",
+  "description": "The Big Year — Cozy annual wall calendar & Cozy Desk Edition with live multi-person sharing.",
+  "main": "server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/verify_all.mjs"
+  },
+  "keywords": [
+    "calendar",
+    "annual-planner",
+    "misogi",
+    "cozy",
+    "collaborative"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,4192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="The Big Year: Cozy Desk Edition — A tactile physical wall and desk calendar where you draw with ink pens, stick curled Post-it notes, stretch torn-edge washi tape, and press rubber stamps." />
+  <meta name="theme-color" content="#D9BE9B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="The Big Year · Cozy Desk" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D9BE9B'/%3E%3Crect x='10' y='12' width='44' height='42' rx='6' fill='%23FBF6EC' stroke='%23C2553A' stroke-width='3.5'/%3E%3Ccircle cx='18' cy='18' r='3.5' fill='%23C89A4B'/%3E%3Ccircle cx='46' cy='18' r='3.5' fill='%23C89A4B'/%3E%3Crect x='16' y='28' width='32' height='9' rx='2' fill='%23E8A895'/%3E%3Crect x='33' y='34' width='16' height='15' rx='2' fill='%23FDF2A7' transform='rotate(-6 41 41)'/%3E%3C/svg%3E" />
+  <title>The Big Year — Cozy Desk Edition</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Cozy World Ambiances — scoped strictly to .cozy-world */
+    .cozy-world[data-ambiance="morning"] {
+      --desk-bg: #D9BE9B;
+      --desk-grain-a: rgba(132, 92, 52, 0.08);
+      --desk-grain-b: rgba(255, 248, 232, 0.14);
+      --desk-light: radial-gradient(ellipse at 18% 8%, rgba(255, 249, 230, 0.48), transparent 58%);
+      --chrome-bg: rgba(251, 246, 236, 0.94);
+      --chrome-border: #D8C7AF;
+      --paper-bg: #FBF6EC;
+      --paper-subtle: #F3EBDC;
+      --paper-weekend: #F2E9D9;
+      --paper-empty: #EDE3D2;
+      --paper-line: #E2D5C2;
+      --paper-line-strong: #CEBD9F;
+      --ink-1: #33281F;
+      --ink-2: #665749;
+      --ink-3: #7A6A5C;
+      --accent: #C2553A;
+      --accent-hover: #A9452C;
+      --accent-soft: #F9E6DF;
+      --accent-ink: #FFFDF8;
+      --brass: #C89A4B;
+      --brass-dark: #9B712C;
+      --success: #487654;
+      --paper-shadow: 0 20px 50px rgba(62, 42, 22, 0.24), 0 4px 12px rgba(62, 42, 22, 0.12);
+      --tray-bg: rgba(250, 243, 231, 0.96);
+      --backdrop: rgba(45, 32, 20, 0.36);
+      --grain-op: 0.03;
+      --sticky-ink: #2E241C;
+      --tape-ink: #2C221A;
+      color-scheme: light;
+    }
+
+    .cozy-world[data-ambiance="rainy"] {
+      --desk-bg: #4B5751;
+      --desk-grain-a: rgba(25, 34, 30, 0.12);
+      --desk-grain-b: rgba(255, 255, 255, 0.05);
+      --desk-light: radial-gradient(ellipse at 78% 14%, rgba(214, 228, 224, 0.18), transparent 62%);
+      --chrome-bg: rgba(244, 240, 230, 0.94);
+      --chrome-border: #C7C1B2;
+      --paper-bg: #F6F2E8;
+      --paper-subtle: #EDE7D8;
+      --paper-weekend: #EAE3D3;
+      --paper-empty: #E4DDD0;
+      --paper-line: #D8D1C2;
+      --paper-line-strong: #C2B9A7;
+      --ink-1: #2A2926;
+      --ink-2: #5B5850;
+      --ink-3: #706C62;
+      --accent: #49755A;
+      --accent-hover: #3B624A;
+      --accent-soft: #E1ECE4;
+      --accent-ink: #FFFDF8;
+      --brass: #B3A177;
+      --brass-dark: #7E6F4E;
+      --success: #49755A;
+      --paper-shadow: 0 22px 54px rgba(17, 23, 20, 0.36), 0 4px 12px rgba(17, 23, 20, 0.20);
+      --tray-bg: rgba(245, 240, 230, 0.96);
+      --backdrop: rgba(22, 28, 25, 0.45);
+      --grain-op: 0.032;
+      --sticky-ink: #2A251F;
+      --tape-ink: #29241E;
+      color-scheme: light;
+    }
+
+    .cozy-world[data-ambiance="lamp"] {
+      --desk-bg: #231B15;
+      --desk-grain-a: rgba(0, 0, 0, 0.22);
+      --desk-grain-b: rgba(222, 138, 78, 0.05);
+      --desk-light: radial-gradient(ellipse at 25% 18%, rgba(238, 162, 92, 0.22), transparent 62%);
+      --chrome-bg: rgba(42, 34, 28, 0.95);
+      --chrome-border: #4D3F34;
+      --paper-bg: #2F261F;
+      --paper-subtle: #382D25;
+      --paper-weekend: #362B23;
+      --paper-empty: #271F19;
+      --paper-line: #473A30;
+      --paper-line-strong: #5E4E42;
+      --ink-1: #F3EAE0;
+      --ink-2: #C7B8A8;
+      --ink-3: #A19080;
+      --accent: #DE8A4E;
+      --accent-hover: #EB9B61;
+      --accent-soft: #4A3122;
+      --accent-ink: #FFFDF8;
+      --brass: #D6A557;
+      --brass-dark: #8F682B;
+      --success: #75A882;
+      --paper-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(222, 138, 78, 0.08);
+      --tray-bg: rgba(42, 34, 28, 0.96);
+      --backdrop: rgba(10, 7, 5, 0.65);
+      --grain-op: 0.035;
+      --sticky-ink: #2E241C;
+      --tape-ink: #2A2018;
+      color-scheme: dark;
+    }
+
+    .cozy-world {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--desk-bg);
+      background-image:
+        var(--desk-light),
+        repeating-linear-gradient(92deg, var(--desk-grain-a) 0px, var(--desk-grain-a) 2px, transparent 2px, transparent 16px),
+        repeating-linear-gradient(88deg, var(--desk-grain-b) 0px, var(--desk-grain-b) 1px, transparent 1px, transparent 24px);
+      color: var(--ink-1);
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
+
+    .serif {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .handwritten {
+      font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Marker Felt", Georgia, cursive;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Cozy Top Shelf */
+    .desk-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--chrome-bg);
+      border-bottom: 1px solid var(--chrome-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .desk-topbar-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--chrome-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-heading {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .edition-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--chrome-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .year-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--paper-subtle);
+      border: 1px solid var(--chrome-border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-2);
+    }
+
+    .step-btn:hover {
+      background: var(--paper-bg);
+      color: var(--ink-1);
+    }
+
+    .year-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .year-btn:hover {
+      background: var(--paper-bg);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--paper-subtle);
+      border: 1px solid var(--chrome-border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-tab {
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .mode-tab[aria-selected="true"] {
+      background: var(--paper-bg);
+      color: var(--ink-1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-wood {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--chrome-border);
+      background: var(--paper-bg);
+      color: var(--ink-1);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-wood:hover {
+      background: var(--paper-subtle);
+    }
+
+    .btn-wood:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .btn-wood.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-terracotta {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-terracotta:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-sq {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--chrome-border);
+      background: var(--paper-bg);
+      color: var(--ink-2);
+      display: grid;
+      place-items: center;
+    }
+
+    .btn-sq:hover {
+      background: var(--paper-subtle);
+      color: var(--ink-1);
+    }
+
+    /* Sample Slip */
+    .sample-slip {
+      max-width: 1500px;
+      width: calc(100% - 36px);
+      margin: 12px auto 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--paper-bg);
+      border: 1px dashed var(--paper-line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-2);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Desk Workspace Stage */
+    .desk-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 18px 18px 136px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    /* Outer Paper Frame with Desk Scroll */
+    .paper-scroll-frame {
+      width: 100%;
+      overflow-x: auto;
+      padding: 14px 6px 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Physical Paper Sheet */
+    .paper-sheet {
+      position: relative;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--paper-line-strong);
+      border-radius: 8px;
+      box-shadow: var(--paper-shadow);
+      padding: 26px 22px 24px;
+      min-width: var(--sheet-min-w, 100%);
+      width: var(--sheet-width, 100%);
+      transition: transform 0.18s ease, background-color 0.25s ease;
+    }
+
+    /* Subtle paper fiber noise overlay */
+    .paper-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 9;
+      opacity: var(--grain-op);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .paper-sheet.flipping {
+      animation: pageFlip 0.26s ease;
+    }
+
+    @keyframes pageFlip {
+      0% { opacity: 0.72; transform: translateY(4px) scale(0.992); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Brass Pushpins & Binder Rings */
+    .pushpin {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 32%, #F5DFAC, var(--brass) 58%, var(--brass-dark) 100%);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .pushpin.tl { top: 9px; left: 11px; }
+    .pushpin.tr { top: 9px; right: 11px; }
+    .pushpin.bl { bottom: 9px; left: 11px; }
+    .pushpin.br { bottom: 9px; right: 11px; }
+
+    .binder-rings {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 48px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .binder-ring {
+      width: 16px;
+      height: 24px;
+      border-radius: 8px;
+      border: 3px solid var(--brass);
+      background: linear-gradient(180deg, rgba(255,255,255,0.35), transparent);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Paper Header */
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 14px 12px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--paper-line-strong);
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sheet-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink-1);
+    }
+
+    .sheet-subtitle {
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .sheet-misogi-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      color: var(--ink-1);
+      font-size: 13px;
+    }
+
+    /* Wall Poster Grid */
+    .wall-grid {
+      position: relative;
+      z-index: 2;
+      border: 1px solid var(--paper-line-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .wall-dow-row {
+      display: grid;
+      grid-template-columns: 54px repeat(37, minmax(0, 1fr));
+      background: var(--paper-subtle);
+      border-bottom: 1px solid var(--paper-line-strong);
+    }
+
+    .wall-dow-corner {
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-3);
+      border-right: 1px solid var(--paper-line-strong);
+    }
+
+    .wall-dow-cell {
+      padding: 6px 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      border-right: 1px solid var(--paper-line);
+    }
+
+    .wall-dow-cell:last-child {
+      border-right: none;
+    }
+
+    .wall-dow-cell.is-weekend {
+      background: var(--paper-weekend);
+      color: var(--ink-2);
+    }
+
+    .wall-month-row {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .wall-month-row:last-child {
+      border-bottom: none;
+    }
+
+    .wall-month-label {
+      border-right: 1px solid var(--paper-line-strong);
+      background: var(--paper-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-1);
+      padding: 4px;
+    }
+
+    .wall-month-label:hover {
+      color: var(--accent);
+    }
+
+    .wall-month-track {
+      display: grid;
+      grid-template-columns: repeat(37, minmax(0, 1fr));
+      grid-template-rows: 22px 24px 24px 26px;
+      row-gap: 3px;
+      min-height: 106px;
+      position: relative;
+      user-select: none;
+    }
+
+    .paper-day-cell {
+      grid-row: 1 / -1;
+      min-width: 0;
+      overflow: hidden;
+      border-right: 1px solid var(--paper-line);
+      padding: 3px 3px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: var(--paper-bg);
+      position: relative;
+    }
+
+    .paper-day-cell:last-of-type {
+      border-right: none;
+    }
+
+    .paper-day-cell.is-weekend {
+      background: var(--paper-weekend);
+    }
+
+    .paper-day-cell.is-empty {
+      background: var(--paper-empty);
+      cursor: default;
+    }
+
+    .paper-day-cell.is-today {
+      box-shadow: inset 0 0 0 2px var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .paper-day-cell.is-drag-select {
+      background: rgba(194, 85, 58, 0.18) !important;
+    }
+
+    .day-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .day-num {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 15px;
+      color: var(--ink-2);
+    }
+
+    .paper-day-cell.is-today .day-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .scribble-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0.8;
+    }
+
+    /* Month Desk Page */
+    .desk-month-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 4px 12px;
+    }
+
+    .desk-month-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .month-tab-chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--paper-line-strong);
+      background: var(--paper-subtle);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .month-tab-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .desk-cal7 {
+      position: relative;
+      z-index: 2;
+      border: 1px solid var(--paper-line-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .desk-cal7-dow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: var(--paper-subtle);
+      border-bottom: 1px solid var(--paper-line-strong);
+    }
+
+    .desk-cal7-dow > div {
+      text-align: center;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .desk-cal7-dow > div.is-weekend {
+      background: var(--paper-weekend);
+    }
+
+    .desk-week-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: 26px 26px 26px minmax(36px, auto);
+      row-gap: 4px;
+      min-height: 126px;
+      border-bottom: 1px solid var(--paper-line);
+      position: relative;
+      user-select: none;
+    }
+
+    .desk-week-row:last-child {
+      border-bottom: none;
+    }
+
+    .desk-day-cell {
+      grid-row: 1 / -1;
+      min-width: 0;
+      overflow: hidden;
+      border-right: 1px solid var(--paper-line);
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper-bg);
+    }
+
+    .desk-day-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .desk-day-cell.is-weekend {
+      background: var(--paper-weekend);
+    }
+
+    .desk-day-cell.is-outside {
+      background: var(--paper-empty);
+      opacity: 0.72;
+    }
+
+    .desk-day-cell.is-today {
+      box-shadow: inset 0 0 0 2px var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .desk-day-cell.is-drag-select {
+      background: rgba(194, 85, 58, 0.18) !important;
+    }
+
+    .desk-day-scribble {
+      margin-top: auto;
+      font-size: 12px;
+      line-height: 1.25;
+      color: var(--ink-2);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Torn-Edge Washi Tape Strips */
+    .washi-strip {
+      z-index: 3;
+      height: 23px;
+      margin: 0 3px;
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tape-ink);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      opacity: 0.94;
+      clip-path: polygon(
+        0% 0%, 100% 0%,
+        98.5% 25%, 100% 50%, 98.5% 75%, 100% 100%,
+        0% 100%,
+        1.5% 75%, 0% 50%, 1.5% 25%
+      );
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .washi-strip:hover {
+      transform: translateY(-1px);
+      opacity: 1;
+      z-index: 4;
+    }
+
+    .washi-strip.clipped-left {
+      margin-left: 0;
+      clip-path: polygon(
+        0% 0%, 100% 0%,
+        98.5% 25%, 100% 50%, 98.5% 75%, 100% 100%,
+        0% 100%
+      );
+    }
+
+    .washi-strip.clipped-right {
+      margin-right: 0;
+      clip-path: polygon(
+        0% 0%, 100% 0%,
+        100% 100%,
+        0% 100%,
+        1.5% 75%, 0% 50%, 1.5% 25%
+      );
+    }
+
+    .washi-strip.is-done {
+      opacity: 0.65;
+    }
+
+    .washi-strip.is-done .washi-label {
+      text-decoration: line-through;
+    }
+
+    .washi-label {
+      background: rgba(255, 253, 248, 0.72);
+      padding: 1px 6px;
+      border-radius: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+      line-height: 1.3;
+    }
+
+    .washi-terracotta-stripes {
+      background-color: #E8A895;
+      background-image: repeating-linear-gradient(135deg, rgba(194, 85, 58, 0.42) 0 6px, rgba(255, 248, 240, 0.48) 6px 12px);
+    }
+
+    .washi-sage-gingham {
+      background-color: #CFE2D1;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(73, 117, 90, 0.24) 0 8px, transparent 8px 16px),
+        repeating-linear-gradient(90deg, rgba(73, 117, 90, 0.24) 0 8px, transparent 8px 16px);
+    }
+
+    .washi-coastal-dots {
+      background-color: #C7DBE7;
+      background-image: radial-gradient(rgba(59, 95, 122, 0.45) 2px, transparent 2.5px);
+      background-size: 11px 11px;
+    }
+
+    .washi-honey-stars {
+      background-color: #F6DFAC;
+      background-image: radial-gradient(rgba(183, 124, 40, 0.48) 2px, transparent 2.5px);
+      background-size: 12px 10px;
+    }
+
+    .washi-rose-check {
+      background-color: #F1CED4;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(169, 79, 98, 0.20) 0 7px, transparent 7px 14px),
+        repeating-linear-gradient(-45deg, rgba(169, 79, 98, 0.16) 0 7px, transparent 7px 14px);
+    }
+
+    .washi-warm-kraft {
+      background-color: #DFC7A7;
+      background-image: repeating-linear-gradient(90deg, rgba(120, 86, 52, 0.12) 0 3px, transparent 3px 9px);
+    }
+
+    /* Rubber Stamps */
+    .date-stamps-wrap {
+      z-index: 5;
+      grid-row: 4;
+      align-self: end;
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0 3px 2px;
+      pointer-events: none;
+    }
+
+    .stamp-badge {
+      pointer-events: auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1.5px dashed currentColor;
+      background: rgba(255, 252, 245, 0.78);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .stamp-badge:hover {
+      transform: scale(1.16);
+    }
+
+    .stamp-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .free-stamp {
+      position: absolute;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) rotate(var(--rot, -6deg));
+      padding: 5px;
+      border-radius: 999px;
+      border: 2px dashed currentColor;
+      background: rgba(255, 252, 245, 0.84);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .free-stamp-del {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--ink-1);
+      color: var(--paper-bg);
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      place-items: center;
+    }
+
+    .free-stamp:hover .free-stamp-del,
+    .free-stamp.selected .free-stamp-del {
+      display: grid;
+    }
+
+    .free-stamp:active {
+      cursor: grabbing;
+    }
+
+    .free-stamp.stamp-pop {
+      animation: stampThud 0.24s cubic-bezier(0.2, 1.35, 0.4, 1);
+    }
+
+    @keyframes stampThud {
+      0% { transform: translate(-50%, -50%) scale(1.38) rotate(var(--rot, -6deg)); opacity: 0.6; }
+      70% { transform: translate(-50%, -50%) scale(0.93) rotate(var(--rot, -6deg)); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(var(--rot, -6deg)); }
+    }
+
+    /* Drawing Canvas inside .paper-sheet */
+    #drawCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+      touch-action: auto;
+      border-radius: 8px;
+    }
+
+    #drawCanvas.is-drawing {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Sticky Post-it Notes Layer */
+    .sticky-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .sticky-note {
+      position: absolute;
+      width: 176px;
+      min-height: 124px;
+      padding: 8px 10px 12px;
+      color: var(--sticky-ink);
+      border-radius: 2px 2px 14px 2px;
+      transform: translate(-50%, -50%) rotate(var(--tilt, -2deg));
+      box-shadow: 0 10px 22px rgba(40, 26, 12, 0.22), 0 2px 5px rgba(40, 26, 12, 0.12);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .cozy-world.drawing-active .sticky-note,
+    .cozy-world.drawing-active .free-stamp {
+      pointer-events: none;
+    }
+
+    .sticky-note.is-dragging {
+      box-shadow: 0 18px 34px rgba(40, 26, 12, 0.34);
+      transform: translate(-50%, -50%) scale(1.03) rotate(var(--tilt, -2deg));
+      z-index: 25;
+    }
+
+    .sticky-note::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.08) 50%, rgba(255, 255, 255, 0.55) 50%);
+      border-top-left-radius: 4px;
+      pointer-events: none;
+    }
+
+    .sticky-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 2px 4px;
+      margin: -4px -6px 0;
+      background: rgba(255, 255, 255, 0.30);
+      border-radius: 2px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .sticky-top:active {
+      cursor: grabbing;
+    }
+
+    .sticky-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sticky-mini-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sticky-ink);
+      opacity: 0.72;
+    }
+
+    .sticky-mini-btn:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .sticky-textarea {
+      width: 100%;
+      flex: 1;
+      min-height: 76px;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--sticky-ink);
+    }
+
+    .sticky-textarea:focus {
+      outline: none;
+    }
+
+    .sticky-textarea::placeholder {
+      color: rgba(46, 36, 28, 0.52);
+    }
+
+    /* Bottom Stationery Tray */
+    .stationery-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 20px);
+    }
+
+    .sub-tray {
+      background: var(--tray-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 14px;
+      padding: 7px 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .sub-tray[hidden] {
+      display: none;
+    }
+
+    .main-tray {
+      background: var(--tray-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 16px;
+      padding: 6px 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .tool-btn {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--paper-subtle);
+      color: var(--ink-1);
+    }
+
+    .tool-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+
+    .swatch-dot.selected {
+      border-color: var(--ink-1);
+      transform: scale(1.14);
+    }
+
+    .nib-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--chrome-border);
+      background: var(--paper-bg);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nib-btn.active {
+      background: var(--ink-1);
+      color: var(--paper-bg);
+    }
+
+    .washi-sample-chip {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tape-ink);
+      border: 2px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .washi-sample-chip.selected {
+      border-color: var(--ink-1);
+      transform: scale(1.06);
+    }
+
+    .stamp-pick-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--chrome-border);
+      background: var(--paper-bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stamp-pick-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.08);
+    }
+
+    /* Cozy Popovers & Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .index-card {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      max-height: 88vh;
+      background: var(--paper-bg);
+      color: var(--ink-1);
+      border: 1px solid var(--paper-line-strong);
+      border-radius: 14px;
+      box-shadow: var(--paper-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .index-card.ruled {
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 31px,
+        var(--paper-line) 31px,
+        var(--paper-line) 32px
+      );
+    }
+
+    .card-head {
+      padding: 14px 18px;
+      background: var(--paper-subtle);
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-foot {
+      padding: 12px 18px;
+      background: var(--paper-subtle);
+      border-top: 1px solid var(--paper-line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .field-box, .field-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--paper-line-strong);
+      background: var(--paper-subtle);
+      color: var(--ink-1);
+      font-size: 14px;
+    }
+
+    .field-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .menu-wrap {
+      position: relative;
+    }
+
+    .menu-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 224px;
+      background: var(--paper-bg);
+      border: 1px solid var(--paper-line-strong);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: var(--paper-shadow);
+      z-index: 60;
+      display: none;
+    }
+
+    .menu-popover.open {
+      display: block;
+    }
+
+    .menu-opt {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      text-align: left;
+      color: var(--ink-1);
+    }
+
+    .menu-opt:hover {
+      background: var(--paper-subtle);
+    }
+
+    .menu-sep {
+      height: 1px;
+      background: var(--paper-line);
+      margin: 4px 6px;
+    }
+
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--paper-line-strong);
+      background: var(--paper-bg);
+      display: grid;
+      place-items: center;
+      color: var(--accent-ink);
+      flex-shrink: 0;
+    }
+
+    .check-circle.done {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .toast-pill {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 90;
+      background: var(--ink-1);
+      color: var(--paper-bg);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.16s ease;
+    }
+
+    .toast-pill.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .mobile-draw-hint {
+      position: fixed;
+      top: 64px;
+      right: 14px;
+      z-index: 45;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .cozy-world.drawing-active .mobile-draw-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 767px) {
+      .desk-topbar-inner {
+        padding: 8px 12px;
+        gap: 6px;
+      }
+
+      .edition-tag {
+        display: none;
+      }
+
+      .desk-stage {
+        padding: 10px 8px 142px;
+      }
+
+      .paper-sheet {
+        padding: 20px 12px 18px;
+      }
+
+      .sheet-title {
+        font-size: 22px;
+      }
+
+      .tool-label {
+        display: none;
+      }
+
+      .tool-btn {
+        padding: 0 10px;
+      }
+
+      .sticky-note {
+        width: 148px;
+        min-height: 108px;
+      }
+
+      .sample-slip {
+        width: calc(100% - 20px);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .desk-week-row {
+        grid-template-rows: 22px 20px 20px 24px;
+        min-height: 92px;
+      }
+
+      .desk-day-scribble {
+        display: none;
+      }
+
+      .washi-strip {
+        height: 18px;
+        padding: 0 6px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.35in;
+      }
+
+      .desk-topbar,
+      .sample-slip,
+      .stationery-dock,
+      .mobile-draw-hint,
+      .modal-backdrop,
+      .toast-pill,
+      .desk-month-nav {
+        display: none !important;
+      }
+
+      .cozy-world {
+        background: #FFFFFF !important;
+      }
+
+      .desk-stage {
+        padding: 0 !important;
+        max-width: none !important;
+      }
+
+      .paper-scroll-frame {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+
+      .paper-sheet {
+        box-shadow: none !important;
+        border: 1px solid #C8B89E !important;
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="cozyWorld" class="cozy-world" data-ambiance="morning">
+    <!-- Top Desk Bar -->
+    <header class="desk-topbar">
+      <div class="desk-topbar-inner">
+        <div class="brand-cluster">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+            </svg>
+          </div>
+          <h1 class="brand-heading serif">The Big Year</h1>
+          <span class="edition-tag">Cozy Desk</span>
+
+          <div class="year-stepper" aria-label="Select year">
+            <button id="prevYearBtn" class="step-btn" type="button" aria-label="Previous year">&#8249;</button>
+            <button id="yearBtn" class="year-btn serif tabular" type="button" title="Jump to current year">2026</button>
+            <button id="nextYearBtn" class="step-btn" type="button" aria-label="Next year">&#8250;</button>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Paper mode">
+          <button id="modeWallBtn" class="mode-tab" type="button" role="tab" data-mode="wall" aria-selected="true">Wall Poster</button>
+          <button id="modeMonthBtn" class="mode-tab" type="button" role="tab" data-mode="month" aria-selected="false">Month Page</button>
+        </div>
+
+        <div class="top-actions">
+          <button id="undoBtn" class="btn-wood" type="button" title="Undo (Ctrl/Cmd+Z)">&#8630; Undo</button>
+          <button id="redoBtn" class="btn-wood" type="button" title="Redo (Ctrl/Cmd+Shift+Z)">&#8631;</button>
+
+          <button id="shareDeskBtn" class="btn-wood" type="button" title="Share Cozy Desk calendar">
+            <span id="shareDeskDot" style="width: 7px; height: 7px; border-radius: 999px; background: var(--success); display: none;"></span>
+            <span id="shareDeskLabel">Share</span>
+          </button>
+
+          <button id="misogiCardBtn" class="btn-terracotta" type="button" title="Open pinned Misogi index card">
+            <span>&#10022; Misogi Card</span>
+          </button>
+
+          <button id="soundToggleBtn" class="btn-sq" type="button" title="Toggle cozy paper &amp; stamp sounds" aria-label="Toggle cozy sounds">
+            <span id="soundIcon">🔊</span>
+          </button>
+
+          <div class="menu-wrap">
+            <button id="deskMenuBtn" class="btn-sq" type="button" aria-label="Desk options" aria-expanded="false">⋯</button>
+            <div id="deskDropdown" class="menu-popover" role="menu">
+              <button id="menuSwitchCleanBtn" class="menu-opt" type="button" role="menuitem"><span>Open Clean Planner</span><span>&#8599;</span></button>
+              <div class="menu-sep"></div>
+              <button id="ambMorningBtn" class="menu-opt" type="button" role="menuitem"><span>☀ Morning Sun</span><span id="ambMarkMorning"></span></button>
+              <button id="ambRainyBtn" class="menu-opt" type="button" role="menuitem"><span>🌧 Rainy Studio</span><span id="ambMarkRainy"></span></button>
+              <button id="ambLampBtn" class="menu-opt" type="button" role="menuitem"><span>🕯 Evening Lamp</span><span id="ambMarkLamp"></span></button>
+              <div class="menu-sep"></div>
+              <button id="exportDeskJsonBtn" class="menu-opt" type="button" role="menuitem"><span>Export Desk (.json)</span></button>
+              <button id="importDeskJsonBtn" class="menu-opt" type="button" role="menuitem"><span>Import Desk (.json)</span></button>
+              <button id="printDeskBtn" class="menu-opt" type="button" role="menuitem"><span>Print Paper Sheet</span></button>
+              <div class="menu-sep"></div>
+              <button id="loadSampleDeskBtn" class="menu-opt" type="button" role="menuitem"><span>Load Cozy Sample</span></button>
+              <button id="clearPaperBtn" class="menu-opt" type="button" role="menuitem" style="color: var(--accent);"><span>Fresh Blank Paper</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Drawing mode helper pill -->
+    <button id="exitDrawHintBtn" class="mobile-draw-hint" type="button">
+      <span>Drawing active · Tap for Hand</span>
+    </button>
+
+    <!-- Sample Paper Slip -->
+    <div id="sampleSlip" class="sample-slip" hidden>
+      <span class="handwritten">Starter cozy desk loaded — sketch with ink, peel &amp; move Post-its, stretch washi tape, or press rubber stamps!</span>
+      <div style="display: flex; gap: 8px; flex-shrink: 0;">
+        <button id="freshBlankBtn" class="btn-terracotta" type="button" style="height: 28px; padding: 0 10px;">Fresh blank paper</button>
+        <button id="hideSlipBtn" class="btn-wood" type="button" style="height: 28px; padding: 0 10px;">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Desk Stage -->
+    <main class="desk-stage">
+      <div class="paper-scroll-frame">
+        <section id="paperSheet" class="paper-sheet" aria-label="Physical calendar sheet">
+          <div id="sheetDecor"></div>
+          <div id="sheetHeader" class="sheet-header"></div>
+          <div id="calendarSurface"></div>
+          <div id="stampLayer" class="stamp-layer"></div>
+          <canvas id="drawCanvas"></canvas>
+          <div id="stickyLayer" class="sticky-layer"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Stationery Dock -->
+    <div class="stationery-dock" role="region" aria-label="Stationery tool tray">
+      <div id="subTray" class="sub-tray" hidden></div>
+      <div id="mainTray" class="main-tray">
+        <button class="tool-btn active" type="button" data-tool="hand" title="Move stickies, tap days, scroll">
+          <span>✋</span><span class="tool-label">Hand</span>
+        </button>
+        <button class="tool-btn" type="button" data-tool="pen" title="Draw with ink pen">
+          <span>✒️</span><span class="tool-label">Ink Pen</span>
+        </button>
+        <button class="tool-btn" type="button" data-tool="highlighter" title="Mildliner highlighter">
+          <span>🖍️</span><span class="tool-label">Highlight</span>
+        </button>
+        <button class="tool-btn" type="button" data-tool="eraser" title="Gum eraser">
+          <span>🧽</span><span class="tool-label">Eraser</span>
+        </button>
+        <button class="tool-btn" type="button" data-tool="postit" title="Drop a curled Post-it note">
+          <span>📝</span><span class="tool-label">Post-it</span>
+        </button>
+        <button class="tool-btn" type="button" data-tool="washi" title="Stretch torn-edge Washi Tape">
+          <span>🎀</span><span class="tool-label">Washi Tape</span>
+        </button>
+        <button class="tool-btn" type="button" data-tool="stamp" title="Press rubber stamps">
+          <span>💮</span><span class="tool-label">Stamps</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Day Scribble Card Modal -->
+    <div id="dayModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+      <div class="index-card ruled">
+        <div class="card-head">
+          <div>
+            <h2 id="dayModalTitle" class="serif">Day Card</h2>
+            <div id="dayModalSub" style="font-size: 12px; color: var(--ink-2);"></div>
+          </div>
+          <button id="closeDayModalBtn" class="btn-sq" type="button" aria-label="Close day card">&times;</button>
+        </div>
+        <div id="dayModalBody" class="card-body"></div>
+        <div class="card-foot">
+          <button id="dayAddTapeBtn" class="btn-terracotta" type="button">+ Washi Tape</button>
+          <div style="display: flex; gap: 6px;">
+            <button id="dayAddStickyBtn" class="btn-wood" type="button">+ Sticky</button>
+            <button id="dayAddStampBtn" class="btn-wood" type="button">+ Stamp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Washi Tape Editor Modal -->
+    <div id="tapeModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tapeModalTitle">
+      <div class="index-card">
+        <div class="card-head">
+          <h2 id="tapeModalTitle" class="serif">Washi Tape Strip</h2>
+          <button id="closeTapeModalBtn" class="btn-sq" type="button" aria-label="Close tape editor">&times;</button>
+        </div>
+        <form id="tapeForm" class="card-body">
+          <div>
+            <label class="field-label" for="tapeTitleInput">Label on tape</label>
+            <input id="tapeTitleInput" class="field-box handwritten" type="text" required maxlength="90" placeholder="e.g., Kyoto Cherry Blossoms, Lake Week..." />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="field-label" for="tapeStartInput">Start date</label>
+              <input id="tapeStartInput" class="field-box tabular" type="date" required />
+            </div>
+            <div>
+              <label class="field-label" for="tapeEndInput">End date</label>
+              <input id="tapeEndInput" class="field-box tabular" type="date" required />
+            </div>
+          </div>
+          <div>
+            <span class="field-label">Tape pattern</span>
+            <div id="tapePatternPicker" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;"></div>
+          </div>
+          <div>
+            <label class="field-label" for="tapeNotesInput">Back-of-tape note</label>
+            <textarea id="tapeNotesInput" class="field-textarea" placeholder="Flights, cabin number, packing thoughts..."></textarea>
+          </div>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+            <input id="tapeDoneInput" type="checkbox" style="width: 16px; height: 16px; accent-color: var(--success);" />
+            <span>Mark trip/plan completed</span>
+          </label>
+        </form>
+        <div class="card-foot">
+          <button id="tapeDeleteBtn" class="btn-wood" type="button" style="color: var(--accent);" hidden>Peel Off Tape</button>
+          <div style="display: flex; gap: 8px; margin-left: auto;">
+            <button id="tapeCancelBtn" class="btn-wood" type="button">Cancel</button>
+            <button id="tapeSaveBtn" class="btn-terracotta" type="submit" form="tapeForm">Stick Washi Tape</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pinned Misogi Index Card Modal -->
+    <div id="misogiModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="misogiModalTitle">
+      <div class="index-card ruled">
+        <div class="card-head">
+          <h2 id="misogiModalTitle" class="serif">&#10022; Misogi Index Card</h2>
+          <button id="closeMisogiModalBtn" class="btn-sq" type="button" aria-label="Close Misogi card">&times;</button>
+        </div>
+        <div id="misogiModalBody" class="card-body"></div>
+      </div>
+    </div>
+
+    <!-- Share Cozy Desk Modal -->
+    <div id="shareModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="index-card">
+        <div class="card-head">
+          <h2 id="shareModalTitle" class="serif">Share Cozy Desk</h2>
+          <button id="closeShareModalBtn" class="btn-sq" type="button" aria-label="Close share modal">&times;</button>
+        </div>
+        <div id="shareModalBody" class="card-body"></div>
+      </div>
+    </div>
+
+    <input id="importDeskFileInput" type="file" accept=".json,application/json" style="display: none;" />
+    <div id="toastPill" class="toast-pill" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'big_year_cozy_desk_v1';
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const MONTH_ABBR = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const DOW_SHORT = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      const DOW_MED = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+      const PEN_COLORS = [
+        { name: 'Walnut Ink', hex: '#2F2721' },
+        { name: 'Terracotta', hex: '#C2553A' },
+        { name: 'Pine Ink', hex: '#3F6F4E' },
+        { name: 'Indigo Ink', hex: '#3B5F7A' },
+        { name: 'Berry Rose', hex: '#A94F62' },
+        { name: 'Ochre Gold', hex: '#B77C28' }
+      ];
+
+      const HIGHLIGHT_COLORS = [
+        { name: 'Butter', hex: '#F3D250' },
+        { name: 'Peach', hex: '#F39E6D' },
+        { name: 'Sage', hex: '#7FBC8C' },
+        { name: 'Rose', hex: '#E38FA0' },
+        { name: 'Sky', hex: '#7DB5DC' }
+      ];
+
+      const STICKY_COLORS = [
+        { name: 'Butter', hex: '#FDF2A7' },
+        { name: 'Blush', hex: '#FAD8DD' },
+        { name: 'Mint', hex: '#D9F0DF' },
+        { name: 'Peach', hex: '#FDE0C2' },
+        { name: 'Sky', hex: '#D9ECF7' },
+        { name: 'Lilac', hex: '#EAE0F5' }
+      ];
+
+      const WASHI_PATTERNS = [
+        { id: 'terracotta-stripes', name: 'Terracotta Stripes' },
+        { id: 'sage-gingham', name: 'Sage Gingham' },
+        { id: 'coastal-dots', name: 'Coastal Dots' },
+        { id: 'honey-stars', name: 'Honey Confetti' },
+        { id: 'rose-check', name: 'Rose Check' },
+        { id: 'warm-kraft', name: 'Warm Kraft' }
+      ];
+
+      const COZY_STAMPS = [
+        { id: 'summit', label: 'Misogi Summit', color: '#C2553A', svg: '<path d="M3 19L9.5 7l4 6.5 2.5-3.5L21 19H3z"/>' },
+        { id: 'tent', label: 'Camp Tent', color: '#3F6F4E', svg: '<path d="M3 19L12 5l9 14H3zm9-8l-3 8h6l-3-8z"/>' },
+        { id: 'plane', label: 'Travel Flight', color: '#3B5F7A', svg: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>' },
+        { id: 'wine', label: 'Date Night', color: '#A94F62', svg: '<path d="M8 2h8l-1 7a3 3 0 0 1-6 0L8 2zm4 10v8m-3 0h6"/>' },
+        { id: 'heart', label: 'Cozy Heart', color: '#C2553A', svg: '<path d="M12 20s-7-4.5-7-9.5A4 4 0 0 1 12 7.5a4 4 0 0 1 7 3c0 5-7 9.5-7 9.5z"/>' },
+        { id: 'campfire', label: 'Campfire', color: '#B77C28', svg: '<path d="M12 3c2 3 4 5 4 8a4 4 0 1 1-8 0c0-2 1-4 4-8zm-6 17l12-3M6 17l12 3"/>' },
+        { id: 'coffee', label: 'Coffee Break', color: '#6D4C3D', svg: '<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 1h2a2 2 0 0 1 0 4h-2"/>' },
+        { id: 'sparkle', label: 'Sparkle Star', color: '#B77C28', svg: '<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>' },
+        { id: 'bike', label: 'Bike Ride', color: '#3F6F4E', svg: '<circle cx="6.5" cy="16.5" r="3.5"/><circle cx="17.5" cy="16.5" r="3.5"/><path d="M6.5 16.5L10 9h4l3.5 7.5M10 9l-2-2m6 2h3"/>' },
+        { id: 'moon', label: 'Night Sky', color: '#3B5F7A', svg: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>' },
+        { id: 'camera', label: 'Snapshot', color: '#5A4D41', svg: '<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>' },
+        { id: 'party', label: 'Celebrate', color: '#A94F62', svg: '<path d="M4 20l5-12 7 7-12 5zm9-14l2-2m3 5l3-1m-1 5l2 2"/>' }
+      ];
+
+      // =========================================================================
+      // Pure Date Utilities (Strict YYYY-MM-DD, UTC math only)
+      // =========================================================================
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function toISODate(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+      function daysInMonth(y, m) { return new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); }
+
+      function parseISODate(iso) {
+        if (typeof iso !== 'string') return null;
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+        if (!m) return null;
+        const y = Number(m[1]), mo = Number(m[2]) - 1, d = Number(m[3]);
+        if (mo < 0 || mo > 11 || d < 1 || d > daysInMonth(y, mo)) return null;
+        return { y: y, m: mo, d: d };
+      }
+
+      function isValidISODate(iso) { return parseISODate(iso) !== null; }
+
+      function todayISO() {
+        const now = new Date();
+        return toISODate(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function dayOfWeekMon0(y, m, d) {
+        return (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;
+      }
+
+      function isoToUTCMs(iso) {
+        const p = parseISODate(iso);
+        return p ? Date.UTC(p.y, p.m, p.d) : 0;
+      }
+
+      function diffDays(a, b) {
+        return Math.round((isoToUTCMs(b) - isoToUTCMs(a)) / 86400000);
+      }
+
+      function addDays(iso, delta) {
+        const dt = new Date(isoToUTCMs(iso) + delta * 86400000);
+        return toISODate(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+      }
+
+      function clampRange(a, b) { return a <= b ? [a, b] : [b, a]; }
+
+      function formatShortDate(iso) {
+        const p = parseISODate(iso);
+        if (!p) return iso;
+        return MONTH_ABBR[p.m].slice(0, 1) + MONTH_ABBR[p.m].slice(1).toLowerCase() + ' ' + p.d;
+      }
+
+      function formatFullDate(iso) {
+        const p = parseISODate(iso);
+        if (!p) return iso;
+        return DOW_MED[dayOfWeekMon0(p.y, p.m, p.d)] + ', ' + MONTH_NAMES[p.m] + ' ' + p.d + ', ' + p.y;
+      }
+
+      function formatReadableRange(startIso, endIso) {
+        const a = parseISODate(startIso), b = parseISODate(endIso);
+        if (!a || !b) return startIso;
+        if (startIso === endIso) return formatShortDate(startIso) + ', ' + a.y;
+        if (a.y === b.y && a.m === b.m) return MONTH_NAMES[a.m].slice(0, 3) + ' ' + a.d + '–' + b.d + ', ' + a.y;
+        return formatShortDate(startIso) + ' – ' + formatShortDate(endIso) + ', ' + b.y;
+      }
+
+      function uid(prefix) {
+        return (prefix || 'id') + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      // =========================================================================
+      // Washi Tape Segment Splitting & Lane Packing
+      // =========================================================================
+      function sliceEventsForRange(tapes, rangeStart, rangeEnd, dayToColFn) {
+        const segs = [];
+        for (let i = 0; i < tapes.length; i++) {
+          const t = tapes[i];
+          if (t.startDate > rangeEnd || t.endDate < rangeStart) continue;
+          const cs = t.startDate < rangeStart ? rangeStart : t.startDate;
+          const ce = t.endDate > rangeEnd ? rangeEnd : t.endDate;
+          const startCol = dayToColFn(cs);
+          const endCol = dayToColFn(ce);
+          if (startCol < 1 || endCol < startCol) continue;
+          segs.push({
+            tape: t,
+            startCol: startCol,
+            endCol: endCol,
+            spanCols: endCol - startCol + 1,
+            clippedLeft: t.startDate < rangeStart,
+            clippedRight: t.endDate > rangeEnd
+          });
+        }
+        return segs;
+      }
+
+      function packSegmentsIntoLanes(segments, maxVisibleLanes) {
+        const sorted = segments.slice().sort(function (a, b) {
+          if (a.startCol !== b.startCol) return a.startCol - b.startCol;
+          return b.spanCols - a.spanCols;
+        });
+        const laneEnds = [];
+        const placed = [];
+        for (let i = 0; i < sorted.length; i++) {
+          const seg = sorted[i];
+          let lane = -1;
+          for (let l = 0; l < laneEnds.length; l++) {
+            if (laneEnds[l] < seg.startCol) { lane = l; break; }
+          }
+          if (lane === -1) { lane = laneEnds.length; laneEnds.push(0); }
+          laneEnds[lane] = seg.endCol;
+          if (typeof maxVisibleLanes !== 'number' || lane < maxVisibleLanes) {
+            placed.push(Object.assign({}, seg, { lane: lane }));
+          }
+        }
+        return { placed: placed, totalLanes: laneEnds.length };
+      }
+
+      // =========================================================================
+      // Canvas Stroke Geometry & Eraser Hit Testing (Normalized 0..1 coordinates)
+      // =========================================================================
+      function distPointToSegmentSq(px, py, ax, ay, bx, by) {
+        const vx = bx - ax, vy = by - ay;
+        const wx = px - ax, wy = py - ay;
+        const lenSq = vx * vx + vy * vy;
+        if (lenSq === 0) return wx * wx + wy * wy;
+        const t = Math.max(0, Math.min(1, (wx * vx + wy * vy) / lenSq));
+        const dx = px - (ax + t * vx);
+        const dy = py - (ay + t * vy);
+        return dx * dx + dy * dy;
+      }
+
+      function hitTestStroke(stroke, nx, ny, aspect, threshold) {
+        if (!stroke || !Array.isArray(stroke.points) || stroke.points.length === 0) return false;
+        const asp = aspect || 1;
+        const threshSq = threshold * threshold;
+        const px = nx * asp;
+        const py = ny;
+        if (stroke.points.length === 1) {
+          const dx = px - stroke.points[0][0] * asp;
+          const dy = py - stroke.points[0][1];
+          return dx * dx + dy * dy <= threshSq;
+        }
+        for (let i = 0; i < stroke.points.length - 1; i++) {
+          const a = stroke.points[i];
+          const b = stroke.points[i + 1];
+          if (distPointToSegmentSq(px, py, a[0] * asp, a[1], b[0] * asp, b[1]) <= threshSq) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      // =========================================================================
+      // Synthesized Cozy Game Audio (Web Audio API, 100% offline, optional)
+      // =========================================================================
+      const CozySound = (function () {
+        let ctx = null;
+        function getCtx() {
+          if (!state.soundEnabled) return null;
+          if (typeof window === 'undefined') return null;
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return null;
+          if (!ctx) ctx = new AudioCtor();
+          if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+          return ctx;
+        }
+        function noiseBurst(durationSec, filterFreq, gainVal) {
+          try {
+            const c = getCtx();
+            if (!c) return;
+            const len = Math.max(1, Math.floor(c.sampleRate * durationSec));
+            const buf = c.createBuffer(1, len, c.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+            }
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            const filter = c.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = filterFreq;
+            const gain = c.createGain();
+            gain.gain.setValueAtTime(gainVal, c.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + durationSec);
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(c.destination);
+            src.start();
+          } catch (e) {}
+        }
+        function tone(freqStart, freqEnd, durationSec, gainVal, type) {
+          try {
+            const c = getCtx();
+            if (!c) return;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freqStart, c.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(freqEnd, c.currentTime + durationSec);
+            gain.gain.setValueAtTime(gainVal, c.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + durationSec);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start();
+            osc.stop(c.currentTime + durationSec);
+          } catch (e) {}
+        }
+        return {
+          playPaperFlip: function () { noiseBurst(0.11, 1400, 0.08); },
+          playStickyPop: function () { tone(280, 440, 0.07, 0.06, 'sine'); },
+          playStampThud: function () { tone(150, 72, 0.085, 0.10, 'triangle'); },
+          playTapeRip: function () { noiseBurst(0.09, 2600, 0.06); },
+          playErase: function () { noiseBurst(0.07, 900, 0.05); },
+          playChime: function () {
+            tone(523.25, 523.25, 0.14, 0.05, 'sine');
+            setTimeout(function () { tone(659.25, 659.25, 0.18, 0.05, 'sine'); }, 65);
+          }
+        };
+      })();
+
+      // =========================================================================
+      // Cozy Starter Sample Setup
+      // =========================================================================
+      function nthWeekdayInMonth(year, m, dowMon0, nth) {
+        const firstDow = dayOfWeekMon0(year, m, 1);
+        const offset = (dowMon0 - firstDow + 7) % 7;
+        let day = 1 + offset + (nth - 1) * 7;
+        const dim = daysInMonth(year, m);
+        while (day > dim) day -= 7;
+        return toISODate(year, m, day);
+      }
+
+      function generateCozySample(year) {
+        const curMonth = new Date().getMonth();
+        const misogiDate = nthWeekdayInMonth(year, 8, 5, 3);
+
+        const springStart = nthWeekdayInMonth(year, 2, 3, 3);
+        const summerStart = nthWeekdayInMonth(year, 6, 4, 2);
+        const autumnStart = nthWeekdayInMonth(year, 10, 2, 2);
+        const decHoliday = toISODate(year, 11, 24);
+
+        const tapes = [
+          {
+            id: uid('tp'),
+            title: 'Kyoto Slow Spring',
+            startDate: springStart,
+            endDate: addDays(springStart, 6),
+            pattern: 'rose-check',
+            notes: 'Morning temple gardens, tea shops & sketchbook.',
+            done: false
+          },
+          {
+            id: uid('tp'),
+            title: 'Lake House Week',
+            startDate: summerStart,
+            endDate: addDays(summerStart, 5),
+            pattern: 'coastal-dots',
+            notes: 'Kayaking at dawn, board games on the porch.',
+            done: false
+          },
+          {
+            id: uid('tp'),
+            title: 'Lisbon & Sintra',
+            startDate: autumnStart,
+            endDate: addDays(autumnStart, 4),
+            pattern: 'honey-stars',
+            notes: 'Trams, pastries & coastal sunset cliffs.',
+            done: false
+          },
+          {
+            id: uid('tp'),
+            title: 'Hearth & Home',
+            startDate: decHoliday,
+            endDate: toISODate(year, 11, 27),
+            pattern: 'sage-gingham',
+            notes: 'Hot cider, puzzle table & family stories.',
+            done: false
+          }
+        ];
+
+        const advFeb = nthWeekdayInMonth(year, 1, 5, 2);
+        const advApr = nthWeekdayInMonth(year, 3, 5, 2);
+        const advJun = nthWeekdayInMonth(year, 5, 5, 2);
+        const advAug = nthWeekdayInMonth(year, 7, 5, 2);
+        const advOct = nthWeekdayInMonth(year, 9, 5, 2);
+        const advDec = nthWeekdayInMonth(year, 11, 5, 2);
+
+        const date1 = nthWeekdayInMonth(year, 0, 4, 2);
+        const date2 = nthWeekdayInMonth(year, 4, 4, 2);
+        const date3 = nthWeekdayInMonth(year, curMonth, 4, 1);
+
+        const stamps = [
+          { id: uid('st'), stampId: 'summit', anchorDate: misogiDate, label: '50km Coastal Misogi' },
+          { id: uid('st'), stampId: 'tent', anchorDate: advFeb, label: 'Snowshoe Cabin' },
+          { id: uid('st'), stampId: 'bike', anchorDate: advApr, label: 'Coastal Bike Loop' },
+          { id: uid('st'), stampId: 'campfire', anchorDate: advJun, label: 'River Campfire' },
+          { id: uid('st'), stampId: 'moon', anchorDate: advAug, label: 'Meteor Shower Camp' },
+          { id: uid('st'), stampId: 'coffee', anchorDate: advOct, label: 'Orchard Cider Run' },
+          { id: uid('st'), stampId: 'sparkle', anchorDate: advDec, label: 'Solstice Hot Springs' },
+          { id: uid('st'), stampId: 'wine', anchorDate: date1, label: 'Candlelight Pasta' },
+          { id: uid('st'), stampId: 'heart', anchorDate: date2, label: 'Sunset Picnic' },
+          { id: uid('st'), stampId: 'wine', anchorDate: date3, label: 'Monthly Date Night' }
+        ];
+
+        const wallKey = 'wall-' + year;
+        const curMonthKey = 'month-' + year + '-' + pad2(curMonth + 1);
+
+        const stickies = [
+          { id: uid('sn'), pageKey: wallKey, nx: 0.87, ny: 0.14, color: '#FDF2A7', tilt: -2.5, text: '✦ Misogi Rule:\nDo 1 thing so bold it shapes the whole year!' },
+          { id: uid('sn'), pageKey: wallKey, nx: 0.18, ny: 0.27, color: '#FAD8DD', tilt: 2.2, text: 'Date Night Idea:\nHandmade pasta & jazz records ♡' },
+          { id: uid('sn'), pageKey: wallKey, nx: 0.85, ny: 0.63, color: '#D9F0DF', tilt: -1.8, text: "Kevin's Rule:\n6 mini-adventures\n(every 8 weeks)" },
+          { id: uid('sn'), pageKey: wallKey, nx: 0.15, ny: 0.84, color: '#FDE0C2', tilt: 1.6, text: 'Keep open weekends\nfor slow mornings ☕' },
+          { id: uid('sn'), pageKey: curMonthKey, nx: 0.84, ny: 0.22, color: '#FDF2A7', tilt: -2.2, text: 'This month:\nPick a cozy afternoon for zero screens & warm tea.' },
+          { id: uid('sn'), pageKey: curMonthKey, nx: 0.19, ny: 0.78, color: '#D9ECF7', tilt: 2.0, text: 'Pack thermos +\nfleece blanket!' }
+        ];
+
+        const strokes = [
+          {
+            id: uid('sk'),
+            pageKey: curMonthKey,
+            tool: 'highlighter',
+            color: '#F3D250',
+            width: 18,
+            points: [[0.32, 0.29], [0.41, 0.28], [0.51, 0.285], [0.59, 0.295]]
+          },
+          {
+            id: uid('sk'),
+            pageKey: wallKey,
+            tool: 'pen',
+            color: '#C2553A',
+            width: 2.6,
+            points: [
+              [0.64, 0.71], [0.66, 0.695], [0.68, 0.705], [0.685, 0.73],
+              [0.665, 0.745], [0.64, 0.74], [0.635, 0.715], [0.65, 0.698]
+            ]
+          }
+        ];
+
+        const dayNotes = {};
+        dayNotes[date3] = 'Date night · 7pm';
+        dayNotes[misogiDate] = 'Big Misogi Day!';
+
+        const misogiByYear = {};
+        misogiByYear[year] = {
+          title: '50km Coastal Ridge Trail',
+          targetDate: misogiDate,
+          done: false,
+          milestones: [
+            { id: uid('ms'), text: 'Complete 3 weekend 20km ridge runs', done: false },
+            { id: uid('ms'), text: 'Test trail snacks & hydration vest', done: false }
+          ]
+        };
+
+        return {
+          tapes: tapes,
+          stamps: stamps,
+          stickies: stickies,
+          strokes: strokes,
+          dayNotes: dayNotes,
+          misogiByYear: misogiByYear
+        };
+      }
+
+      // =========================================================================
+      // Safe Storage & State Management
+      // =========================================================================
+      const memoryFallback = {};
+      const safeStorage = {
+        get: function (k) {
+          try { return window.localStorage ? window.localStorage.getItem(k) : (memoryFallback[k] || null); }
+          catch (e) { return memoryFallback[k] || null; }
+        },
+        set: function (k, v) {
+          memoryFallback[k] = v;
+          try { if (window.localStorage) window.localStorage.setItem(k, v); }
+          catch (e) {}
+        }
+      };
+
+      const currentYear = new Date().getFullYear();
+      const initialMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
+      const state = {
+        year: currentYear,
+        month: new Date().getMonth(),
+        mode: initialMobile ? 'month' : 'wall',
+        ambiancePref: 'auto',
+        soundEnabled: true,
+
+        tool: 'hand',
+        penColor: PEN_COLORS[0].hex,
+        penWidth: 2.5,
+        highlightColor: HIGHLIGHT_COLORS[0].hex,
+        highlightWidth: 18,
+        stickyColor: STICKY_COLORS[0].hex,
+        washiPattern: WASHI_PATTERNS[0].id,
+        stampId: COZY_STAMPS[0].id,
+
+        tapes: [],
+        stamps: [],
+        stickies: [],
+        strokes: [],
+        dayNotes: {},
+        misogiByYear: {},
+        isSample: false,
+        sampleDismissed: false,
+
+        undoStack: [],
+        redoStack: [],
+        editingTapeId: null,
+        activeDayIso: null,
+        dragSelect: null,
+        suppressCellClick: false
+      };
+
+      function getCurrentPageKey() {
+        return state.mode === 'wall'
+          ? 'wall-' + state.year
+          : 'month-' + state.year + '-' + pad2(state.month + 1);
+      }
+
+      function snapshotData() {
+        return JSON.stringify({
+          tapes: state.tapes,
+          stamps: state.stamps,
+          stickies: state.stickies,
+          strokes: state.strokes,
+          dayNotes: state.dayNotes,
+          misogiByYear: state.misogiByYear,
+          isSample: state.isSample,
+          sampleDismissed: state.sampleDismissed
+        });
+      }
+
+      function applySnapshot(jsonStr) {
+        const d = JSON.parse(jsonStr);
+        state.tapes = d.tapes || [];
+        state.stamps = d.stamps || [];
+        state.stickies = d.stickies || [];
+        state.strokes = d.strokes || [];
+        state.dayNotes = d.dayNotes || {};
+        state.misogiByYear = d.misogiByYear || {};
+        state.isSample = Boolean(d.isSample);
+        state.sampleDismissed = Boolean(d.sampleDismissed);
+      }
+
+      function pushUndo() {
+        state.undoStack.push(snapshotData());
+        if (state.undoStack.length > 40) state.undoStack.shift();
+        state.redoStack = [];
+        updateUndoButtons();
+      }
+
+      function performUndo() {
+        if (state.undoStack.length === 0) return false;
+        state.redoStack.push(snapshotData());
+        applySnapshot(state.undoStack.pop());
+        saveState();
+        renderAll();
+        showToast('Undid last change');
+        return true;
+      }
+
+      function performRedo() {
+        if (state.redoStack.length === 0) return false;
+        state.undoStack.push(snapshotData());
+        applySnapshot(state.redoStack.pop());
+        saveState();
+        renderAll();
+        showToast('Redid change');
+        return true;
+      }
+
+      const shareState = {
+        calId: null,
+        readToken: null,
+        role: 'editor',
+        title: 'Our Cozy Desk Year',
+        version: 1,
+        maxMembers: 12,
+        members: [],
+        memberId: safeStorage.get('big_year_member_id') || uid('mem'),
+        memberName: safeStorage.get('big_year_member_name') || '',
+        eventSource: null,
+        syncTimer: null,
+        isRemoteApplying: false
+      };
+      safeStorage.set('big_year_member_id', shareState.memberId);
+
+      function saveState() {
+        if (!shareState.calId) {
+          safeStorage.set(STORAGE_KEY, JSON.stringify({
+            year: state.year,
+            month: state.month,
+            ambiancePref: state.ambiancePref,
+            soundEnabled: state.soundEnabled,
+            tapes: state.tapes,
+            stamps: state.stamps,
+            stickies: state.stickies,
+            strokes: state.strokes,
+            dayNotes: state.dayNotes,
+            misogiByYear: state.misogiByYear,
+            isSample: state.isSample,
+            sampleDismissed: state.sampleDismissed
+          }));
+        } else if (shareState.role === 'editor' && !shareState.isRemoteApplying) {
+          scheduleRemotePush();
+        }
+      }
+
+      function loadState() {
+        const raw = safeStorage.get(STORAGE_KEY);
+        if (raw) {
+          try {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              if (typeof p.year === 'number') state.year = p.year;
+              if (typeof p.month === 'number') state.month = p.month;
+              if (p.ambiancePref) state.ambiancePref = p.ambiancePref;
+              if (typeof p.soundEnabled === 'boolean') state.soundEnabled = p.soundEnabled;
+              if (Array.isArray(p.tapes)) state.tapes = p.tapes;
+              if (Array.isArray(p.stamps)) state.stamps = p.stamps;
+              if (Array.isArray(p.stickies)) state.stickies = p.stickies;
+              if (Array.isArray(p.strokes)) state.strokes = p.strokes;
+              if (p.dayNotes && typeof p.dayNotes === 'object') state.dayNotes = p.dayNotes;
+              if (p.misogiByYear && typeof p.misogiByYear === 'object') state.misogiByYear = p.misogiByYear;
+              state.isSample = Boolean(p.isSample);
+              state.sampleDismissed = Boolean(p.sampleDismissed);
+              return;
+            }
+          } catch (e) {}
+        }
+        const sample = generateCozySample(currentYear);
+        state.tapes = sample.tapes;
+        state.stamps = sample.stamps;
+        state.stickies = sample.stickies;
+        state.strokes = sample.strokes;
+        state.dayNotes = sample.dayNotes;
+        state.misogiByYear = sample.misogiByYear;
+        state.isSample = true;
+        state.sampleDismissed = false;
+        saveState();
+      }
+
+      function getMisogi(year) {
+        if (!state.misogiByYear[year]) {
+          state.misogiByYear[year] = {
+            title: '',
+            targetDate: toISODate(year, 8, 19),
+            done: false,
+            milestones: []
+          };
+        }
+        return state.misogiByYear[year];
+      }
+
+      // =========================================================================
+      // Ambiance Resolution (Zero :root usage)
+      // =========================================================================
+      function resolveAmbiance() {
+        if (state.ambiancePref === 'morning' || state.ambiancePref === 'rainy' || state.ambiancePref === 'lamp') {
+          return state.ambiancePref;
+        }
+        const root = document.documentElement;
+        const hostBg = getComputedStyle(root).getPropertyValue('--background').trim();
+        if (hostBg) {
+          return root.classList.contains('light') ? 'morning' : 'lamp';
+        }
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'lamp';
+        }
+        return 'morning';
+      }
+
+      function applyAmbiance() {
+        const amb = resolveAmbiance();
+        const world = document.getElementById('cozyWorld');
+        world.setAttribute('data-ambiance', amb);
+        document.getElementById('ambMarkMorning').textContent = amb === 'morning' ? '✓' : '';
+        document.getElementById('ambMarkRainy').textContent = amb === 'rainy' ? '✓' : '';
+        document.getElementById('ambMarkLamp').textContent = amb === 'lamp' ? '✓' : '';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', amb === 'lamp' ? '#231B15' : (amb === 'rainy' ? '#4B5751' : '#D9BE9B'));
+        }
+      }
+
+      // =========================================================================
+      // UI Feedback & Helper Creators
+      // =========================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const pill = document.getElementById('toastPill');
+        pill.textContent = msg;
+        pill.classList.add('visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { pill.classList.remove('visible'); }, 2400);
+      }
+
+      function el(tag, className, text) {
+        const n = document.createElement(tag);
+        if (className) n.className = className;
+        if (text !== undefined && text !== null) n.textContent = text;
+        return n;
+      }
+
+      function getStampDef(stampId) {
+        return COZY_STAMPS.find(function (s) { return s.id === stampId; }) || COZY_STAMPS[0];
+      }
+
+      function makeStampSvg(def, size) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', String(size || 15));
+        svg.setAttribute('height', String(size || 15));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', def.color);
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.innerHTML = def.svg;
+        return svg;
+      }
+
+      function updateUndoButtons() {
+        document.getElementById('undoBtn').disabled = state.undoStack.length === 0;
+        document.getElementById('redoBtn').disabled = state.redoStack.length === 0;
+      }
+
+      // =========================================================================
+      // Canvas Drawing Engine
+      // =========================================================================
+      let canvasSize = { w: 1000, h: 800, dpr: 1 };
+
+      function syncCanvasSizeAndRedraw() {
+        const paper = document.getElementById('paperSheet');
+        const canvas = document.getElementById('drawCanvas');
+        if (!paper || !canvas) return;
+        const rect = paper.getBoundingClientRect();
+        const w = Math.max(100, Math.round(rect.width || 960));
+        const h = Math.max(100, Math.round(rect.height || 700));
+        const maxDim = 4096;
+        const dpr = Math.min(window.devicePixelRatio || 1, maxDim / Math.max(w, h), 2);
+        canvasSize = { w: w, h: h, dpr: dpr };
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        renderCanvasStrokes();
+      }
+
+      function drawSmoothStroke(ctx, stroke, w, h) {
+        const pts = stroke.points;
+        if (!pts || pts.length === 0) return;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = stroke.color || '#2F2721';
+        ctx.fillStyle = stroke.color || '#2F2721';
+        ctx.lineWidth = stroke.width || 2.5;
+        ctx.globalAlpha = stroke.tool === 'highlighter' ? 0.34 : 0.92;
+
+        if (pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(pts[0][0] * w, pts[0][1] * h, Math.max(1.2, (stroke.width || 2.5) / 2), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0] * w, pts[0][1] * h);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const mx = ((pts[i][0] + pts[i + 1][0]) * 0.5) * w;
+          const my = ((pts[i][1] + pts[i + 1][1]) * 0.5) * h;
+          ctx.quadraticCurveTo(pts[i][0] * w, pts[i][1] * h, mx, my);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last[0] * w, last[1] * h);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderCanvasStrokes(liveStroke) {
+        const canvas = document.getElementById('drawCanvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.setTransform(canvasSize.dpr, 0, 0, canvasSize.dpr, 0, 0);
+        ctx.clearRect(0, 0, canvasSize.w, canvasSize.h);
+        const pageKey = getCurrentPageKey();
+        for (let i = 0; i < state.strokes.length; i++) {
+          if (state.strokes[i].pageKey === pageKey) {
+            drawSmoothStroke(ctx, state.strokes[i], canvasSize.w, canvasSize.h);
+          }
+        }
+        if (liveStroke) {
+          drawSmoothStroke(ctx, liveStroke, canvasSize.w, canvasSize.h);
+        }
+      }
+
+      // =========================================================================
+      // Render Calendar Sheet (Wall Poster or Month Desk Page)
+      // =========================================================================
+      function createWashiElement(seg) {
+        const t = seg.tape;
+        const strip = el('div', 'washi-strip washi-' + (t.pattern || 'terracotta-stripes'));
+        if (seg.clippedLeft) strip.classList.add('clipped-left');
+        if (seg.clippedRight) strip.classList.add('clipped-right');
+        if (t.done) strip.classList.add('is-done');
+        strip.style.gridColumn = seg.startCol + ' / span ' + seg.spanCols;
+        strip.style.gridRow = String(seg.lane + 2);
+        strip.title = t.title + ' (' + formatReadableRange(t.startDate, t.endDate) + ')';
+        const label = el('span', 'washi-label handwritten', (t.done ? '✓ ' : '') + t.title);
+        strip.appendChild(label);
+        strip.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openTapeModal(t.id);
+        });
+        return strip;
+      }
+
+      function attachDayInteractions(cell, iso) {
+        cell.addEventListener('pointerdown', function (e) {
+          if (state.tool !== 'washi' || e.pointerType !== 'mouse' || e.button !== 0) return;
+          state.dragSelect = { anchor: iso, current: iso, moved: false };
+          updateDragSelection();
+        });
+        cell.addEventListener('pointerenter', function (e) {
+          if (!state.dragSelect || e.pointerType !== 'mouse') return;
+          if (state.dragSelect.current !== iso) {
+            state.dragSelect.current = iso;
+            state.dragSelect.moved = true;
+            updateDragSelection();
+          }
+        });
+        cell.addEventListener('click', function (e) {
+          if (state.suppressCellClick) { state.suppressCellClick = false; return; }
+          if (state.tool === 'stamp') {
+            e.stopPropagation();
+            pushUndo();
+            state.stamps.push({
+              id: uid('st'),
+              stampId: state.stampId,
+              anchorDate: iso,
+              label: getStampDef(state.stampId).label
+            });
+            state.isSample = false;
+            saveState();
+            CozySound.playStampThud();
+            renderPaper();
+          } else if (state.tool === 'washi') {
+            openTapeModal(null, iso, iso);
+          } else if (state.tool === 'postit') {
+            placeStickyFromPointer(e);
+          } else if (state.tool === 'hand') {
+            openDayModal(iso);
+          }
+        });
+      }
+
+      function updateDragSelection() {
+        const prev = document.querySelectorAll('.is-drag-select');
+        for (let i = 0; i < prev.length; i++) prev[i].classList.remove('is-drag-select');
+        if (!state.dragSelect) return;
+        const r = clampRange(state.dragSelect.anchor, state.dragSelect.current);
+        const cells = document.querySelectorAll('[data-date]');
+        for (let i = 0; i < cells.length; i++) {
+          const d = cells[i].getAttribute('data-date');
+          if (d >= r[0] && d <= r[1]) cells[i].classList.add('is-drag-select');
+        }
+      }
+
+      function renderStickiesLayer() {
+        const layer = document.getElementById('stickyLayer');
+        layer.innerHTML = '';
+        const pageKey = getCurrentPageKey();
+        const list = state.stickies.filter(function (s) { return s.pageKey === pageKey; });
+
+        for (let i = 0; i < list.length; i++) {
+          const sn = list[i];
+          const card = el('div', 'sticky-note');
+          card.style.left = (sn.nx * 100) + '%';
+          card.style.top = (sn.ny * 100) + '%';
+          card.style.backgroundColor = sn.color || '#FDF2A7';
+          card.style.setProperty('--tilt', (sn.tilt || 0) + 'deg');
+
+          const top = el('div', 'sticky-top');
+          const handleLabel = el('span', 'handwritten', '⠿');
+          handleLabel.style.fontSize = '12px';
+          handleLabel.style.opacity = '0.55';
+          top.appendChild(handleLabel);
+
+          const ctrls = el('div', 'sticky-controls');
+          const colorBtn = el('button', 'sticky-mini-btn', '●');
+          colorBtn.type = 'button';
+          colorBtn.title = 'Cycle sticky color';
+          colorBtn.style.color = '#7C5E44';
+          colorBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+          colorBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            pushUndo();
+            const idx = STICKY_COLORS.findIndex(function (c) { return c.hex === sn.color; });
+            sn.color = STICKY_COLORS[(idx + 1) % STICKY_COLORS.length].hex;
+            CozySound.playStickyPop();
+            saveState();
+            renderStickiesLayer();
+          });
+
+          const delBtn = el('button', 'sticky-mini-btn', '×');
+          delBtn.type = 'button';
+          delBtn.title = 'Peel off sticky';
+          delBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+          delBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            pushUndo();
+            state.stickies = state.stickies.filter(function (x) { return x.id !== sn.id; });
+            CozySound.playStickyPop();
+            saveState();
+            renderStickiesLayer();
+          });
+
+          ctrls.appendChild(colorBtn);
+          ctrls.appendChild(delBtn);
+          top.appendChild(ctrls);
+          card.appendChild(top);
+
+          const ta = el('textarea', 'sticky-textarea handwritten');
+          ta.value = sn.text || '';
+          ta.placeholder = 'Jot a cozy note...';
+          ta.addEventListener('input', function () {
+            sn.text = ta.value;
+            state.isSample = false;
+            saveState();
+          });
+          card.appendChild(ta);
+
+          top.addEventListener('pointerdown', function (e) {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            e.stopPropagation();
+            e.preventDefault();
+            const paper = document.getElementById('paperSheet');
+            const rect = paper.getBoundingClientRect();
+            const startSnap = snapshotData();
+            let moved = false;
+            card.classList.add('is-dragging');
+            CozySound.playStickyPop();
+            if (top.setPointerCapture) {
+              try { top.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+
+            function onMove(ev) {
+              moved = true;
+              const nx = Math.max(0.06, Math.min(0.94, (ev.clientX - rect.left) / rect.width));
+              const ny = Math.max(0.08, Math.min(0.92, (ev.clientY - rect.top) / rect.height));
+              sn.nx = nx;
+              sn.ny = ny;
+              card.style.left = (nx * 100) + '%';
+              card.style.top = (ny * 100) + '%';
+            }
+            function onUp() {
+              card.classList.remove('is-dragging');
+              top.removeEventListener('pointermove', onMove);
+              top.removeEventListener('pointerup', onUp);
+              top.removeEventListener('pointercancel', onUp);
+              if (moved) {
+                state.undoStack.push(startSnap);
+                if (state.undoStack.length > 40) state.undoStack.shift();
+                state.redoStack = [];
+                updateUndoButtons();
+                state.isSample = false;
+                saveState();
+              }
+            }
+            top.addEventListener('pointermove', onMove);
+            top.addEventListener('pointerup', onUp);
+            top.addEventListener('pointercancel', onUp);
+          });
+
+          layer.appendChild(card);
+        }
+      }
+
+      function renderFreeStampsLayer() {
+        const layer = document.getElementById('stampLayer');
+        layer.innerHTML = '';
+        const pageKey = getCurrentPageKey();
+        const list = state.stamps.filter(function (s) { return !s.anchorDate && s.pageKey === pageKey; });
+
+        for (let i = 0; i < list.length; i++) {
+          const st = list[i];
+          const def = getStampDef(st.stampId);
+          const node = el('div', 'free-stamp');
+          node.style.left = (st.nx * 100) + '%';
+          node.style.top = (st.ny * 100) + '%';
+          node.style.color = def.color;
+          node.style.setProperty('--rot', (st.rot || -5) + 'deg');
+          node.title = def.label + ' (drag to move, double-click to remove)';
+          node.appendChild(makeStampSvg(def, 18));
+
+          const rmBtn = el('button', 'free-stamp-del', '×');
+          rmBtn.type = 'button';
+          rmBtn.setAttribute('aria-label', 'Remove stamp');
+          rmBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+          rmBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            pushUndo();
+            state.stamps = state.stamps.filter(function (x) { return x.id !== st.id; });
+            saveState();
+            renderFreeStampsLayer();
+          });
+          node.appendChild(rmBtn);
+
+          node.addEventListener('dblclick', function (e) {
+            e.stopPropagation();
+            pushUndo();
+            state.stamps = state.stamps.filter(function (x) { return x.id !== st.id; });
+            saveState();
+            renderFreeStampsLayer();
+          });
+
+          node.addEventListener('pointerdown', function (e) {
+            if (state.tool !== 'hand' && state.tool !== 'stamp') return;
+            e.stopPropagation();
+            const paper = document.getElementById('paperSheet');
+            const rect = paper.getBoundingClientRect();
+            const snap = snapshotData();
+            let moved = false;
+            if (node.setPointerCapture) {
+              try { node.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+            function onMove(ev) {
+              moved = true;
+              st.nx = Math.max(0.03, Math.min(0.97, (ev.clientX - rect.left) / rect.width));
+              st.ny = Math.max(0.04, Math.min(0.96, (ev.clientY - rect.top) / rect.height));
+              node.style.left = (st.nx * 100) + '%';
+              node.style.top = (st.ny * 100) + '%';
+            }
+            function onUp() {
+              node.removeEventListener('pointermove', onMove);
+              node.removeEventListener('pointerup', onUp);
+              if (moved) {
+                state.undoStack.push(snap);
+                updateUndoButtons();
+                saveState();
+              } else {
+                node.classList.toggle('selected');
+              }
+            }
+            node.addEventListener('pointermove', onMove);
+            node.addEventListener('pointerup', onUp);
+          });
+
+          layer.appendChild(node);
+        }
+      }
+
+      function renderPaper() {
+        const paper = document.getElementById('paperSheet');
+        const decor = document.getElementById('sheetDecor');
+        const head = document.getElementById('sheetHeader');
+        const surface = document.getElementById('calendarSurface');
+        const today = todayISO();
+
+        decor.innerHTML = '';
+        head.innerHTML = '';
+        surface.innerHTML = '';
+
+        if (state.mode === 'wall') {
+          paper.style.setProperty('--sheet-min-w', '1040px');
+          paper.style.setProperty('--sheet-width', '100%');
+          ['tl', 'tr', 'bl', 'br'].forEach(function (pos) {
+            decor.appendChild(el('div', 'pushpin ' + pos));
+          });
+        } else {
+          paper.style.setProperty('--sheet-min-w', '0px');
+          paper.style.setProperty('--sheet-width', 'min(980px, 100%)');
+          const rings = el('div', 'binder-rings');
+          rings.appendChild(el('div', 'binder-ring'));
+          rings.appendChild(el('div', 'binder-ring'));
+          decor.appendChild(rings);
+        }
+
+        const titleWrap = el('div', 'sheet-title-wrap');
+        if (state.mode === 'wall') {
+          titleWrap.appendChild(el('h2', 'sheet-title serif', String(state.year) + ' Big Wall Calendar'));
+          titleWrap.appendChild(el('span', 'sheet-subtitle handwritten', 'Sketch, stick & plan the whole year'));
+        } else {
+          titleWrap.appendChild(el('h2', 'sheet-title serif', MONTH_NAMES[state.month] + ' ' + state.year));
+          titleWrap.appendChild(el('span', 'sheet-subtitle handwritten', 'Desk Page'));
+        }
+        head.appendChild(titleWrap);
+
+        const misogi = getMisogi(state.year);
+        const misogiChip = el('button', 'sheet-misogi-note handwritten');
+        misogiChip.type = 'button';
+        misogiChip.textContent = misogi.title
+          ? '✦ Misogi: ' + misogi.title + (misogi.done ? ' ✓' : '')
+          : '✦ Pin your ' + state.year + ' Misogi challenge';
+        misogiChip.addEventListener('click', openMisogiModal);
+        head.appendChild(misogiChip);
+
+        if (state.mode === 'wall') {
+          renderWallGrid(surface, today);
+        } else {
+          renderMonthDeskPage(surface, today);
+        }
+
+        renderFreeStampsLayer();
+        renderStickiesLayer();
+        syncCanvasSizeAndRedraw();
+      }
+
+      function renderWallGrid(surface, today) {
+        const grid = el('div', 'wall-grid');
+        const dowRow = el('div', 'wall-dow-row');
+        dowRow.appendChild(el('div', 'wall-dow-corner tabular', String(state.year)));
+        for (let c = 0; c < 37; c++) {
+          const dow = c % 7;
+          dowRow.appendChild(el('div', 'wall-dow-cell' + (dow >= 5 ? ' is-weekend' : ''), DOW_SHORT[dow]));
+        }
+        grid.appendChild(dowRow);
+
+        for (let m = 0; m < 12; m++) {
+          const dim = daysInMonth(state.year, m);
+          const firstDow = dayOfWeekMon0(state.year, m, 1);
+          const mStart = toISODate(state.year, m, 1);
+          const mEnd = toISODate(state.year, m, dim);
+
+          const segments = sliceEventsForRange(state.tapes, mStart, mEnd, function (iso) {
+            return firstDow + parseISODate(iso).d;
+          });
+          const packed = packSegmentsIntoLanes(segments, 2);
+
+          const row = el('div', 'wall-month-row');
+          const mBtn = el('button', 'wall-month-label', MONTH_ABBR[m]);
+          mBtn.type = 'button';
+          mBtn.title = 'Flip to ' + MONTH_NAMES[m] + ' desk page';
+          mBtn.addEventListener('click', function () {
+            state.month = m;
+            state.mode = 'month';
+            CozySound.playPaperFlip();
+            triggerPaperFlip();
+            renderAll();
+          });
+          row.appendChild(mBtn);
+
+          const track = el('div', 'wall-month-track');
+          for (let col = 1; col <= 37; col++) {
+            const dNum = col - firstDow;
+            const valid = dNum >= 1 && dNum <= dim;
+            const cell = el('div', 'paper-day-cell');
+            cell.style.gridColumn = String(col);
+            if (!valid) {
+              cell.classList.add('is-empty');
+              if ((col - 1) % 7 >= 5) cell.classList.add('is-weekend');
+              track.appendChild(cell);
+              continue;
+            }
+            const iso = toISODate(state.year, m, dNum);
+            const dow = dayOfWeekMon0(state.year, m, dNum);
+            cell.setAttribute('data-date', iso);
+            if (dow >= 5) cell.classList.add('is-weekend');
+            if (iso === today) cell.classList.add('is-today');
+
+            const top = el('div', 'day-top-row');
+            top.appendChild(el('span', 'day-num tabular', String(dNum)));
+            if (state.dayNotes[iso]) top.appendChild(el('span', 'scribble-dot'));
+            cell.appendChild(top);
+
+            attachDayInteractions(cell, iso);
+            track.appendChild(cell);
+
+            const dayStamps = state.stamps.filter(function (s) { return s.anchorDate === iso; });
+            if (dayStamps.length > 0) {
+              const sWrap = el('div', 'date-stamps-wrap');
+              sWrap.style.gridColumn = String(col);
+              const sDef = getStampDef(dayStamps[0].stampId);
+              const badge = el('button', 'stamp-badge');
+              badge.type = 'button';
+              badge.style.color = sDef.color;
+              badge.title = dayStamps.map(function (x) { return x.label; }).join(', ');
+              badge.appendChild(makeStampSvg(sDef, 13));
+              badge.addEventListener('click', function (e) {
+                e.stopPropagation();
+                openDayModal(iso);
+              });
+              sWrap.appendChild(badge);
+              track.appendChild(sWrap);
+            }
+          }
+
+          for (let s = 0; s < packed.placed.length; s++) {
+            track.appendChild(createWashiElement(packed.placed[s]));
+          }
+
+          row.appendChild(track);
+          grid.appendChild(row);
+        }
+        surface.appendChild(grid);
+      }
+
+      function renderMonthDeskPage(surface, today) {
+        const nav = el('div', 'desk-month-nav');
+        for (let m = 0; m < 12; m++) {
+          const chip = el('button', 'month-tab-chip' + (state.month === m ? ' active' : ''), MONTH_ABBR[m]);
+          chip.type = 'button';
+          chip.addEventListener('click', function () {
+            if (state.month === m) return;
+            state.month = m;
+            CozySound.playPaperFlip();
+            triggerPaperFlip();
+            renderAll();
+          });
+          nav.appendChild(chip);
+        }
+        surface.appendChild(nav);
+
+        const cal = el('div', 'desk-cal7');
+        const dowRow = el('div', 'desk-cal7-dow');
+        for (let i = 0; i < 7; i++) {
+          dowRow.appendChild(el('div', i >= 5 ? 'is-weekend' : '', DOW_MED[i]));
+        }
+        cal.appendChild(dowRow);
+
+        const dim = daysInMonth(state.year, state.month);
+        const firstDow = dayOfWeekMon0(state.year, state.month, 1);
+        const weeks = Math.ceil((firstDow + dim) / 7);
+        const firstGridDate = addDays(toISODate(state.year, state.month, 1), -firstDow);
+
+        for (let w = 0; w < weeks; w++) {
+          const wStart = addDays(firstGridDate, w * 7);
+          const wEnd = addDays(wStart, 6);
+          const segments = sliceEventsForRange(state.tapes, wStart, wEnd, function (iso) {
+            return diffDays(wStart, iso) + 1;
+          });
+          const packed = packSegmentsIntoLanes(segments, 2);
+
+          const wRow = el('div', 'desk-week-row');
+          for (let d = 0; d < 7; d++) {
+            const col = d + 1;
+            const iso = addDays(wStart, d);
+            const p = parseISODate(iso);
+            const isOutside = !p || p.m !== state.month || p.y !== state.year;
+
+            const cell = el('div', 'desk-day-cell');
+            cell.style.gridColumn = String(col);
+            cell.setAttribute('data-date', iso);
+            if (d >= 5) cell.classList.add('is-weekend');
+            if (isOutside) cell.classList.add('is-outside');
+            if (iso === today) cell.classList.add('is-today');
+
+            const top = el('div', 'day-top-row');
+            top.appendChild(el('span', 'day-num tabular', p ? String(p.d) : ''));
+            cell.appendChild(top);
+
+            if (state.dayNotes[iso]) {
+              cell.appendChild(el('div', 'desk-day-scribble handwritten', state.dayNotes[iso]));
+            }
+
+            attachDayInteractions(cell, iso);
+            wRow.appendChild(cell);
+
+            const dayStamps = state.stamps.filter(function (s) { return s.anchorDate === iso; });
+            if (dayStamps.length > 0) {
+              const sWrap = el('div', 'date-stamps-wrap');
+              sWrap.style.gridColumn = String(col);
+              for (let k = 0; k < Math.min(2, dayStamps.length); k++) {
+                const sDef = getStampDef(dayStamps[k].stampId);
+                const badge = el('button', 'stamp-badge');
+                badge.type = 'button';
+                badge.style.color = sDef.color;
+                badge.title = dayStamps[k].label;
+                badge.appendChild(makeStampSvg(sDef, 14));
+                badge.addEventListener('click', function (e) {
+                  e.stopPropagation();
+                  openDayModal(iso);
+                });
+                sWrap.appendChild(badge);
+              }
+              wRow.appendChild(sWrap);
+            }
+          }
+
+          for (let s = 0; s < packed.placed.length; s++) {
+            wRow.appendChild(createWashiElement(packed.placed[s]));
+          }
+
+          cal.appendChild(wRow);
+        }
+
+        surface.appendChild(cal);
+      }
+
+      function triggerPaperFlip() {
+        const paper = document.getElementById('paperSheet');
+        paper.classList.remove('flipping');
+        void paper.offsetWidth;
+        paper.classList.add('flipping');
+      }
+
+      // =========================================================================
+      // Stationery Tray & Tool Switching
+      // =========================================================================
+      function renderStationeryTray() {
+        const world = document.getElementById('cozyWorld');
+        const canvas = document.getElementById('drawCanvas');
+        const isDrawTool = state.tool === 'pen' || state.tool === 'highlighter' || state.tool === 'eraser';
+        world.classList.toggle('drawing-active', isDrawTool);
+        canvas.classList.toggle('is-drawing', isDrawTool);
+
+        const btns = document.querySelectorAll('#mainTray .tool-btn');
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-tool') === state.tool);
+        }
+
+        const sub = document.getElementById('subTray');
+        sub.innerHTML = '';
+
+        if (state.tool === 'hand') {
+          sub.hidden = true;
+          return;
+        }
+        sub.hidden = false;
+
+        if (state.tool === 'pen') {
+          for (let i = 0; i < PEN_COLORS.length; i++) {
+            const c = PEN_COLORS[i];
+            const dot = el('button', 'swatch-dot' + (state.penColor === c.hex ? ' selected' : ''));
+            dot.type = 'button';
+            dot.style.background = c.hex;
+            dot.title = c.name;
+            dot.addEventListener('click', function () { state.penColor = c.hex; renderStationeryTray(); });
+            sub.appendChild(dot);
+          }
+          [['Fine', 1.8], ['Med', 3.0], ['Bold', 5.0]].forEach(function (pair) {
+            const b = el('button', 'nib-btn' + (state.penWidth === pair[1] ? ' active' : ''), pair[0]);
+            b.type = 'button';
+            b.addEventListener('click', function () { state.penWidth = pair[1]; renderStationeryTray(); });
+            sub.appendChild(b);
+          });
+        } else if (state.tool === 'highlighter') {
+          for (let i = 0; i < HIGHLIGHT_COLORS.length; i++) {
+            const c = HIGHLIGHT_COLORS[i];
+            const dot = el('button', 'swatch-dot' + (state.highlightColor === c.hex ? ' selected' : ''));
+            dot.type = 'button';
+            dot.style.background = c.hex;
+            dot.title = c.name;
+            dot.addEventListener('click', function () { state.highlightColor = c.hex; renderStationeryTray(); });
+            sub.appendChild(dot);
+          }
+          [['Slim', 12], ['Wide', 20]].forEach(function (pair) {
+            const b = el('button', 'nib-btn' + (state.highlightWidth === pair[1] ? ' active' : ''), pair[0]);
+            b.type = 'button';
+            b.addEventListener('click', function () { state.highlightWidth = pair[1]; renderStationeryTray(); });
+            sub.appendChild(b);
+          });
+        } else if (state.tool === 'eraser') {
+          const hint = el('span', null, 'Drag across strokes to erase');
+          hint.style.fontSize = '12px';
+          hint.style.color = 'var(--ink-2)';
+          sub.appendChild(hint);
+          const clrBtn = el('button', 'nib-btn', 'Clear page ink');
+          clrBtn.type = 'button';
+          clrBtn.addEventListener('click', function () {
+            const pk = getCurrentPageKey();
+            if (!state.strokes.some(function (s) { return s.pageKey === pk; })) return;
+            pushUndo();
+            state.strokes = state.strokes.filter(function (s) { return s.pageKey !== pk; });
+            CozySound.playErase();
+            saveState();
+            renderCanvasStrokes();
+          });
+          sub.appendChild(clrBtn);
+        } else if (state.tool === 'postit') {
+          for (let i = 0; i < STICKY_COLORS.length; i++) {
+            const c = STICKY_COLORS[i];
+            const dot = el('button', 'swatch-dot' + (state.stickyColor === c.hex ? ' selected' : ''));
+            dot.type = 'button';
+            dot.style.background = c.hex;
+            dot.title = c.name;
+            dot.addEventListener('click', function () { state.stickyColor = c.hex; renderStationeryTray(); });
+            sub.appendChild(dot);
+          }
+          const dropBtn = el('button', 'nib-btn active', '+ Drop Sticky');
+          dropBtn.type = 'button';
+          dropBtn.addEventListener('click', function () {
+            addStickyNote(0.5 + (Math.random() - 0.5) * 0.2, 0.45 + (Math.random() - 0.5) * 0.2);
+          });
+          sub.appendChild(dropBtn);
+        } else if (state.tool === 'washi') {
+          for (let i = 0; i < WASHI_PATTERNS.length; i++) {
+            const wp = WASHI_PATTERNS[i];
+            const chip = el('button', 'washi-sample-chip washi-' + wp.id + (state.washiPattern === wp.id ? ' selected' : ''), wp.name);
+            chip.type = 'button';
+            chip.addEventListener('click', function () { state.washiPattern = wp.id; renderStationeryTray(); });
+            sub.appendChild(chip);
+          }
+          const addBtn = el('button', 'nib-btn active', '+ Add Tape');
+          addBtn.type = 'button';
+          addBtn.addEventListener('click', function () {
+            const d = state.mode === 'month' ? toISODate(state.year, state.month, 10) : todayISO();
+            openTapeModal(null, d, addDays(d, 3));
+          });
+          sub.appendChild(addBtn);
+        } else if (state.tool === 'stamp') {
+          for (let i = 0; i < COZY_STAMPS.length; i++) {
+            const st = COZY_STAMPS[i];
+            const btn = el('button', 'stamp-pick-btn' + (state.stampId === st.id ? ' selected' : ''));
+            btn.type = 'button';
+            btn.title = st.label;
+            btn.appendChild(makeStampSvg(st, 18));
+            btn.addEventListener('click', function () { state.stampId = st.id; renderStationeryTray(); });
+            sub.appendChild(btn);
+          }
+        }
+      }
+
+      function addStickyNote(nx, ny, initialText) {
+        pushUndo();
+        const tilt = Number(((Math.random() - 0.5) * 5.2).toFixed(1));
+        state.stickies.push({
+          id: uid('sn'),
+          pageKey: getCurrentPageKey(),
+          nx: Math.max(0.08, Math.min(0.92, nx)),
+          ny: Math.max(0.10, Math.min(0.90, ny)),
+          color: state.stickyColor,
+          tilt: tilt,
+          text: initialText || ''
+        });
+        state.isSample = false;
+        CozySound.playStickyPop();
+        saveState();
+        renderStickiesLayer();
+      }
+
+      function placeStickyFromPointer(e) {
+        const paper = document.getElementById('paperSheet');
+        const rect = paper.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
+        addStickyNote(nx, ny);
+      }
+
+      // =========================================================================
+      // Modals: Day Scribble Card, Washi Tape Editor, Misogi Index Card
+      // =========================================================================
+      function closeAllModals() {
+        document.getElementById('dayModalBackdrop').classList.remove('open');
+        document.getElementById('tapeModalBackdrop').classList.remove('open');
+        document.getElementById('misogiModalBackdrop').classList.remove('open');
+        document.getElementById('shareModalBackdrop').classList.remove('open');
+        state.activeDayIso = null;
+      }
+
+      function openDayModal(iso) {
+        closeAllModals();
+        state.activeDayIso = iso;
+        renderDayModalContent(iso);
+        document.getElementById('dayModalBackdrop').classList.add('open');
+      }
+
+      function renderDayModalContent(iso) {
+        document.getElementById('dayModalTitle').textContent = formatShortDate(iso);
+        document.getElementById('dayModalSub').textContent = formatFullDate(iso);
+        const body = document.getElementById('dayModalBody');
+        body.innerHTML = '';
+
+        const noteLabel = el('label', 'field-label', 'Handwritten note on this square');
+        noteLabel.setAttribute('for', 'dayScribbleInput');
+        body.appendChild(noteLabel);
+
+        const ta = el('textarea', 'field-textarea handwritten');
+        ta.id = 'dayScribbleInput';
+        ta.value = state.dayNotes[iso] || '';
+        ta.placeholder = 'Coffee with Maya, dentist 3pm, trail run...';
+        ta.addEventListener('change', function () {
+          pushUndo();
+          const v = ta.value.trim();
+          if (v) state.dayNotes[iso] = v;
+          else delete state.dayNotes[iso];
+          state.isSample = false;
+          saveState();
+          renderPaper();
+        });
+        body.appendChild(ta);
+
+        const tapes = state.tapes.filter(function (t) { return t.startDate <= iso && t.endDate >= iso; });
+        if (tapes.length > 0) {
+          body.appendChild(el('div', 'field-label', 'Washi tape strips'));
+          for (let i = 0; i < tapes.length; i++) {
+            const t = tapes[i];
+            const row = el('div');
+            row.style.display = 'flex';
+            row.style.alignItems = 'center';
+            row.style.gap = '8px';
+            row.style.padding = '8px 10px';
+            row.style.borderRadius = '8px';
+            row.style.background = 'var(--paper-subtle)';
+
+            const chk = el('button', 'check-circle' + (t.done ? ' done' : ''), t.done ? '✓' : '');
+            chk.type = 'button';
+            chk.addEventListener('click', function () {
+              pushUndo();
+              t.done = !t.done;
+              if (t.done) CozySound.playChime();
+              saveState();
+              renderPaper();
+              renderDayModalContent(iso);
+            });
+            row.appendChild(chk);
+
+            const info = el('div');
+            info.style.flex = '1';
+            info.style.cursor = 'pointer';
+            info.appendChild(el('div', 'handwritten', t.title));
+            const sub = el('div', 'tabular', formatReadableRange(t.startDate, t.endDate));
+            sub.style.fontSize = '12px';
+            sub.style.color = 'var(--ink-2)';
+            info.appendChild(sub);
+            info.addEventListener('click', function () { openTapeModal(t.id); });
+            row.appendChild(info);
+            body.appendChild(row);
+          }
+        }
+
+        const stamps = state.stamps.filter(function (s) { return s.anchorDate === iso; });
+        if (stamps.length > 0) {
+          body.appendChild(el('div', 'field-label', 'Rubber stamps pressed here'));
+          for (let i = 0; i < stamps.length; i++) {
+            const st = stamps[i];
+            const def = getStampDef(st.stampId);
+            const row = el('div');
+            row.style.display = 'flex';
+            row.style.alignItems = 'center';
+            row.style.gap = '8px';
+            row.style.padding = '6px 10px';
+            row.style.borderRadius = '8px';
+            row.style.background = 'var(--paper-subtle)';
+            row.appendChild(makeStampSvg(def, 16));
+            const lbl = el('span', 'handwritten', st.label || def.label);
+            lbl.style.flex = '1';
+            row.appendChild(lbl);
+            const rm = el('button', 'btn-wood', 'Remove');
+            rm.type = 'button';
+            rm.style.height = '26px';
+            rm.addEventListener('click', function () {
+              pushUndo();
+              state.stamps = state.stamps.filter(function (x) { return x.id !== st.id; });
+              saveState();
+              renderPaper();
+              renderDayModalContent(iso);
+            });
+            row.appendChild(rm);
+            body.appendChild(row);
+          }
+        }
+      }
+
+      function openTapeModal(tapeId, presetStart, presetEnd) {
+        closeAllModals();
+        state.editingTapeId = tapeId || null;
+        const existing = tapeId ? state.tapes.find(function (t) { return t.id === tapeId; }) : null;
+
+        document.getElementById('tapeModalTitle').textContent = existing ? 'Edit Washi Tape' : 'New Washi Tape Strip';
+        document.getElementById('tapeTitleInput').value = existing ? existing.title : '';
+        document.getElementById('tapeStartInput').value = existing ? existing.startDate : (presetStart || todayISO());
+        document.getElementById('tapeEndInput').value = existing ? existing.endDate : (presetEnd || presetStart || todayISO());
+        document.getElementById('tapeNotesInput').value = existing ? (existing.notes || '') : '';
+        document.getElementById('tapeDoneInput').checked = existing ? Boolean(existing.done) : false;
+        document.getElementById('tapeDeleteBtn').hidden = !existing;
+        document.getElementById('tapeSaveBtn').textContent = existing ? 'Update Tape' : 'Stick Washi Tape';
+
+        const chosenPattern = existing ? existing.pattern : state.washiPattern;
+        const picker = document.getElementById('tapePatternPicker');
+        picker.innerHTML = '';
+        picker.setAttribute('data-pattern', chosenPattern);
+        for (let i = 0; i < WASHI_PATTERNS.length; i++) {
+          const wp = WASHI_PATTERNS[i];
+          const chip = el('button', 'washi-sample-chip washi-' + wp.id + (wp.id === chosenPattern ? ' selected' : ''), wp.name);
+          chip.type = 'button';
+          chip.addEventListener('click', function () {
+            picker.setAttribute('data-pattern', wp.id);
+            const all = picker.querySelectorAll('.washi-sample-chip');
+            for (let k = 0; k < all.length; k++) all[k].classList.toggle('selected', all[k] === chip);
+          });
+          picker.appendChild(chip);
+        }
+
+        document.getElementById('tapeModalBackdrop').classList.add('open');
+        setTimeout(function () { document.getElementById('tapeTitleInput').focus(); }, 30);
+      }
+
+      function openMisogiModal() {
+        closeAllModals();
+        renderMisogiModalContent();
+        document.getElementById('misogiModalBackdrop').classList.add('open');
+      }
+
+      function renderMisogiModalContent() {
+        const body = document.getElementById('misogiModalBody');
+        body.innerHTML = '';
+        const misogi = getMisogi(state.year);
+
+        body.appendChild(el('label', 'field-label', state.year + ' Year-Defining Misogi Challenge'));
+        const titleIn = el('input', 'field-box handwritten');
+        titleIn.type = 'text';
+        titleIn.value = misogi.title || '';
+        titleIn.placeholder = 'One bold adventure or challenge...';
+        titleIn.addEventListener('change', function () {
+          pushUndo();
+          misogi.title = titleIn.value.trim();
+          state.isSample = false;
+          saveState();
+          renderPaper();
+        });
+        body.appendChild(titleIn);
+
+        const dateRow = el('div');
+        dateRow.style.display = 'flex';
+        dateRow.style.gap = '10px';
+        dateRow.style.alignItems = 'flex-end';
+
+        const dateWrap = el('div');
+        dateWrap.style.flex = '1';
+        dateWrap.appendChild(el('label', 'field-label', 'Target Date'));
+        const dateIn = el('input', 'field-box tabular');
+        dateIn.type = 'date';
+        dateIn.value = misogi.targetDate || toISODate(state.year, 8, 19);
+        dateIn.addEventListener('change', function () {
+          if (!isValidISODate(dateIn.value)) return;
+          pushUndo();
+          misogi.targetDate = dateIn.value;
+          saveState();
+          renderPaper();
+        });
+        dateWrap.appendChild(dateIn);
+        dateRow.appendChild(dateWrap);
+
+        const doneBtn = el('button', misogi.done ? 'btn-terracotta' : 'btn-wood', misogi.done ? 'Completed ✓' : 'Mark Done');
+        doneBtn.type = 'button';
+        doneBtn.style.height = '38px';
+        doneBtn.addEventListener('click', function () {
+          pushUndo();
+          misogi.done = !misogi.done;
+          if (misogi.done) CozySound.playChime();
+          saveState();
+          renderPaper();
+          renderMisogiModalContent();
+        });
+        dateRow.appendChild(doneBtn);
+        body.appendChild(dateRow);
+
+        body.appendChild(el('div', 'field-label', 'Prep steps'));
+        for (let i = 0; i < misogi.milestones.length; i++) {
+          const ms = misogi.milestones[i];
+          const row = el('div');
+          row.style.display = 'flex';
+          row.style.alignItems = 'center';
+          row.style.gap = '8px';
+          const chk = el('button', 'check-circle' + (ms.done ? ' done' : ''), ms.done ? '✓' : '');
+          chk.type = 'button';
+          chk.addEventListener('click', function () {
+            pushUndo();
+            ms.done = !ms.done;
+            if (ms.done) CozySound.playChime();
+            saveState();
+            renderMisogiModalContent();
+          });
+          const txt = el('span', 'handwritten', ms.text);
+          txt.style.flex = '1';
+          if (ms.done) { txt.style.textDecoration = 'line-through'; txt.style.opacity = '0.6'; }
+          const del = el('button', 'sticky-mini-btn', '×');
+          del.type = 'button';
+          del.addEventListener('click', function () {
+            pushUndo();
+            misogi.milestones.splice(i, 1);
+            saveState();
+            renderMisogiModalContent();
+          });
+          row.appendChild(chk);
+          row.appendChild(txt);
+          row.appendChild(del);
+          body.appendChild(row);
+        }
+
+        const addForm = el('form');
+        addForm.style.display = 'flex';
+        addForm.style.gap = '8px';
+        const stepIn = el('input', 'field-box');
+        stepIn.type = 'text';
+        stepIn.placeholder = 'Add prep milestone...';
+        const addBtn = el('button', 'btn-terracotta', 'Add');
+        addBtn.type = 'submit';
+        addBtn.style.height = '38px';
+        addForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const v = stepIn.value.trim();
+          if (!v) return;
+          pushUndo();
+          misogi.milestones.push({ id: uid('ms'), text: v, done: false });
+          saveState();
+          renderMisogiModalContent();
+        });
+        addForm.appendChild(stepIn);
+        addForm.appendChild(addBtn);
+        body.appendChild(addForm);
+      }
+
+      // =========================================================================
+      // Render Header & Main Orchestrator
+      // =========================================================================
+      function renderHeader() {
+        document.getElementById('yearBtn').textContent = String(state.year);
+        document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sampleSlip').hidden = !(state.isSample && !state.sampleDismissed);
+        const tabs = document.querySelectorAll('.mode-tab');
+        for (let i = 0; i < tabs.length; i++) {
+          tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-mode') === state.mode ? 'true' : 'false');
+        }
+        updateUndoButtons();
+      }
+
+      function renderAll() {
+        applyAmbiance();
+        renderHeader();
+        renderPaper();
+        renderStationeryTray();
+      }
+
+      // =========================================================================
+      // Event Initialization
+      // =========================================================================
+      function initEvents() {
+        document.getElementById('prevYearBtn').addEventListener('click', function () {
+          state.year -= 1; CozySound.playPaperFlip(); triggerPaperFlip(); saveState(); renderAll();
+        });
+        document.getElementById('nextYearBtn').addEventListener('click', function () {
+          state.year += 1; CozySound.playPaperFlip(); triggerPaperFlip(); saveState(); renderAll();
+        });
+        document.getElementById('yearBtn').addEventListener('click', function () {
+          const td = parseISODate(todayISO());
+          state.year = td.y; state.month = td.m;
+          CozySound.playPaperFlip(); triggerPaperFlip(); saveState(); renderAll();
+        });
+
+        const modeTabs = document.querySelectorAll('.mode-tab');
+        for (let i = 0; i < modeTabs.length; i++) {
+          modeTabs[i].addEventListener('click', function () {
+            const nextMode = this.getAttribute('data-mode');
+            if (nextMode !== state.mode) {
+              state.mode = nextMode;
+              CozySound.playPaperFlip();
+              triggerPaperFlip();
+              renderAll();
+            }
+          });
+        }
+
+        const toolBtns = document.querySelectorAll('#mainTray .tool-btn');
+        for (let i = 0; i < toolBtns.length; i++) {
+          toolBtns[i].addEventListener('click', function () {
+            state.tool = this.getAttribute('data-tool');
+            renderStationeryTray();
+          });
+        }
+
+        document.getElementById('exitDrawHintBtn').addEventListener('click', function () {
+          state.tool = 'hand';
+          renderStationeryTray();
+        });
+
+        document.getElementById('undoBtn').addEventListener('click', performUndo);
+        document.getElementById('redoBtn').addEventListener('click', performRedo);
+        document.getElementById('misogiCardBtn').addEventListener('click', openMisogiModal);
+        document.getElementById('soundToggleBtn').addEventListener('click', function () {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          renderHeader();
+          if (state.soundEnabled) CozySound.playChime();
+          showToast(state.soundEnabled ? 'Cozy sounds on' : 'Sounds muted');
+        });
+
+        document.getElementById('freshBlankBtn').addEventListener('click', function () {
+          pushUndo();
+          state.tapes = []; state.stamps = []; state.stickies = [];
+          state.strokes = []; state.dayNotes = {}; state.misogiByYear = {};
+          state.isSample = false; state.sampleDismissed = true;
+          CozySound.playPaperFlip();
+          saveState();
+          renderAll();
+          showToast('Fresh blank paper ready');
+        });
+        document.getElementById('hideSlipBtn').addEventListener('click', function () {
+          state.sampleDismissed = true;
+          saveState();
+          renderHeader();
+        });
+
+        const menuBtn = document.getElementById('deskMenuBtn');
+        const dropdown = document.getElementById('deskDropdown');
+        function closeDeskMenu() {
+          dropdown.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = !dropdown.classList.contains('open');
+          dropdown.classList.toggle('open', open);
+          menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('click', function (e) {
+          if (!dropdown.contains(e.target) && e.target !== menuBtn) closeDeskMenu();
+        });
+
+        function setAmbiance(amb) {
+          state.ambiancePref = amb;
+          saveState();
+          applyAmbiance();
+          closeDeskMenu();
+        }
+        document.getElementById('ambMorningBtn').addEventListener('click', function () { setAmbiance('morning'); });
+        document.getElementById('ambRainyBtn').addEventListener('click', function () { setAmbiance('rainy'); });
+        document.getElementById('ambLampBtn').addEventListener('click', function () { setAmbiance('lamp'); });
+
+        document.getElementById('exportDeskJsonBtn').addEventListener('click', function () {
+          closeDeskMenu();
+          const data = JSON.stringify({
+            version: 1,
+            tapes: state.tapes, stamps: state.stamps, stickies: state.stickies,
+            strokes: state.strokes, dayNotes: state.dayNotes, misogiByYear: state.misogiByYear
+          }, null, 2);
+          const blob = new Blob([data], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'the-big-year-cozy-desk-' + state.year + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('Exported Cozy Desk backup');
+        });
+
+        document.getElementById('importDeskJsonBtn').addEventListener('click', function () {
+          closeDeskMenu();
+          document.getElementById('importDeskFileInput').click();
+        });
+        document.getElementById('importDeskFileInput').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const r = new FileReader();
+          r.onload = function () {
+            try {
+              const d = JSON.parse(String(r.result || '{}'));
+              if (!Array.isArray(d.tapes) && !Array.isArray(d.stickies) && !Array.isArray(d.strokes)) {
+                throw new Error('Invalid');
+              }
+              pushUndo();
+              state.tapes = Array.isArray(d.tapes) ? d.tapes : [];
+              state.stamps = Array.isArray(d.stamps) ? d.stamps : [];
+              state.stickies = Array.isArray(d.stickies) ? d.stickies : [];
+              state.strokes = Array.isArray(d.strokes) ? d.strokes : [];
+              state.dayNotes = d.dayNotes && typeof d.dayNotes === 'object' ? d.dayNotes : {};
+              state.misogiByYear = d.misogiByYear && typeof d.misogiByYear === 'object' ? d.misogiByYear : {};
+              state.isSample = false;
+              saveState();
+              renderAll();
+              showToast('Imported Cozy Desk backup');
+            } catch (err) {
+              showToast('Invalid JSON desk backup');
+            }
+          };
+          r.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('printDeskBtn').addEventListener('click', function () {
+          closeDeskMenu();
+          setTimeout(function () { window.print(); }, 60);
+        });
+
+        document.getElementById('loadSampleDeskBtn').addEventListener('click', function () {
+          closeDeskMenu();
+          pushUndo();
+          const s = generateCozySample(state.year);
+          state.tapes = s.tapes; state.stamps = s.stamps; state.stickies = s.stickies;
+          state.strokes = s.strokes; state.dayNotes = s.dayNotes; state.misogiByYear = s.misogiByYear;
+          state.isSample = true; state.sampleDismissed = false;
+          saveState();
+          renderAll();
+          showToast('Loaded cozy sample desk');
+        });
+
+        document.getElementById('clearPaperBtn').addEventListener('click', function () {
+          closeDeskMenu();
+          pushUndo();
+          state.tapes = []; state.stamps = []; state.stickies = [];
+          state.strokes = []; state.dayNotes = {}; state.misogiByYear = {};
+          state.isSample = false; state.sampleDismissed = true;
+          saveState();
+          renderAll();
+          showToast('Cleared paper (Undo available)');
+        });
+
+        const canvas = document.getElementById('drawCanvas');
+        let activeStroke = null;
+        let eraserChanged = false;
+        let preDrawSnap = null;
+
+        function getNormalizedPos(e) {
+          const rect = canvas.getBoundingClientRect();
+          const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+          const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+          return [Number(nx.toFixed(5)), Number(ny.toFixed(5))];
+        }
+
+        canvas.addEventListener('pointerdown', function (e) {
+          if (state.tool !== 'pen' && state.tool !== 'highlighter' && state.tool !== 'eraser') return;
+          e.preventDefault();
+          if (canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          preDrawSnap = snapshotData();
+          const pt = getNormalizedPos(e);
+
+          if (state.tool === 'eraser') {
+            eraserChanged = false;
+            const asp = canvasSize.w / Math.max(1, canvasSize.h);
+            const pk = getCurrentPageKey();
+            const beforeLen = state.strokes.length;
+            state.strokes = state.strokes.filter(function (s) {
+              return s.pageKey !== pk || !hitTestStroke(s, pt[0], pt[1], asp, 0.022);
+            });
+            if (state.strokes.length < beforeLen) {
+              eraserChanged = true;
+              CozySound.playErase();
+              renderCanvasStrokes();
+            }
+            activeStroke = { isEraser: true };
+            return;
+          }
+
+          activeStroke = {
+            id: uid('sk'),
+            pageKey: getCurrentPageKey(),
+            tool: state.tool,
+            color: state.tool === 'highlighter' ? state.highlightColor : state.penColor,
+            width: state.tool === 'highlighter' ? state.highlightWidth : state.penWidth,
+            points: [pt]
+          };
+          renderCanvasStrokes(activeStroke);
+        });
+
+        canvas.addEventListener('pointermove', function (e) {
+          if (!activeStroke) return;
+          const pt = getNormalizedPos(e);
+          if (activeStroke.isEraser) {
+            const asp = canvasSize.w / Math.max(1, canvasSize.h);
+            const pk = getCurrentPageKey();
+            const beforeLen = state.strokes.length;
+            state.strokes = state.strokes.filter(function (s) {
+              return s.pageKey !== pk || !hitTestStroke(s, pt[0], pt[1], asp, 0.022);
+            });
+            if (state.strokes.length < beforeLen) {
+              eraserChanged = true;
+              renderCanvasStrokes();
+            }
+            return;
+          }
+          const last = activeStroke.points[activeStroke.points.length - 1];
+          const dx = pt[0] - last[0], dy = pt[1] - last[1];
+          if (dx * dx + dy * dy > 0.000004) {
+            activeStroke.points.push(pt);
+            renderCanvasStrokes(activeStroke);
+          }
+        });
+
+        function finishStroke() {
+          if (!activeStroke) return;
+          if (activeStroke.isEraser) {
+            if (eraserChanged && preDrawSnap) {
+              state.undoStack.push(preDrawSnap);
+              if (state.undoStack.length > 40) state.undoStack.shift();
+              state.redoStack = [];
+              updateUndoButtons();
+              saveState();
+            }
+            activeStroke = null;
+            preDrawSnap = null;
+            return;
+          }
+          if (preDrawSnap) {
+            state.undoStack.push(preDrawSnap);
+            if (state.undoStack.length > 40) state.undoStack.shift();
+            state.redoStack = [];
+            updateUndoButtons();
+          }
+          state.strokes.push(activeStroke);
+          state.isSample = false;
+          activeStroke = null;
+          preDrawSnap = null;
+          saveState();
+          renderCanvasStrokes();
+        }
+        canvas.addEventListener('pointerup', finishStroke);
+        canvas.addEventListener('pointercancel', finishStroke);
+
+        document.getElementById('paperSheet').addEventListener('click', function (e) {
+          if (e.target.closest('.sticky-note') || e.target.closest('.washi-strip') || e.target.closest('.free-stamp') || e.target.closest('[data-date]')) return;
+          if (state.tool === 'postit') {
+            placeStickyFromPointer(e);
+          } else if (state.tool === 'stamp') {
+            const rect = this.getBoundingClientRect();
+            const nx = Math.max(0.04, Math.min(0.96, (e.clientX - rect.left) / Math.max(1, rect.width)));
+            const ny = Math.max(0.05, Math.min(0.95, (e.clientY - rect.top) / Math.max(1, rect.height)));
+            pushUndo();
+            state.stamps.push({
+              id: uid('st'),
+              stampId: state.stampId,
+              pageKey: getCurrentPageKey(),
+              nx: nx,
+              ny: ny,
+              rot: Number(((Math.random() - 0.5) * 16).toFixed(1))
+            });
+            state.isSample = false;
+            CozySound.playStampThud();
+            saveState();
+            renderFreeStampsLayer();
+          }
+        });
+
+        window.addEventListener('pointerup', function (e) {
+          if (!state.dragSelect) return;
+          const ds = state.dragSelect;
+          state.dragSelect = null;
+          updateDragSelection();
+          if (e.pointerType !== 'mouse') return;
+          state.suppressCellClick = true;
+          setTimeout(function () { state.suppressCellClick = false; }, 0);
+          const range = clampRange(ds.anchor, ds.current);
+          openTapeModal(null, range[0], range[1]);
+        });
+
+        document.getElementById('closeDayModalBtn').addEventListener('click', closeAllModals);
+        document.getElementById('closeTapeModalBtn').addEventListener('click', closeAllModals);
+        document.getElementById('tapeCancelBtn').addEventListener('click', closeAllModals);
+        document.getElementById('closeMisogiModalBtn').addEventListener('click', closeAllModals);
+
+        document.getElementById('dayAddTapeBtn').addEventListener('click', function () {
+          const iso = state.activeDayIso || todayISO();
+          openTapeModal(null, iso, iso);
+        });
+        document.getElementById('dayAddStickyBtn').addEventListener('click', function () {
+          closeAllModals();
+          addStickyNote(0.5 + (Math.random() - 0.5) * 0.25, 0.45 + (Math.random() - 0.5) * 0.25);
+        });
+        document.getElementById('dayAddStampBtn').addEventListener('click', function () {
+          const iso = state.activeDayIso;
+          if (!iso) return;
+          pushUndo();
+          state.stamps.push({
+            id: uid('st'),
+            stampId: state.stampId,
+            anchorDate: iso,
+            label: getStampDef(state.stampId).label
+          });
+          CozySound.playStampThud();
+          saveState();
+          renderPaper();
+          renderDayModalContent(iso);
+        });
+
+        document.getElementById('tapeForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const title = document.getElementById('tapeTitleInput').value.trim();
+          const start = document.getElementById('tapeStartInput').value;
+          const end = document.getElementById('tapeEndInput').value || start;
+          if (!title || !isValidISODate(start) || !isValidISODate(end)) return;
+          const range = clampRange(start, end);
+          const pattern = document.getElementById('tapePatternPicker').getAttribute('data-pattern') || state.washiPattern;
+          const notes = document.getElementById('tapeNotesInput').value.trim();
+          const done = document.getElementById('tapeDoneInput').checked;
+
+          pushUndo();
+          if (state.editingTapeId) {
+            const tp = state.tapes.find(function (t) { return t.id === state.editingTapeId; });
+            if (tp) {
+              tp.title = title; tp.startDate = range[0]; tp.endDate = range[1];
+              tp.pattern = pattern; tp.notes = notes; tp.done = done;
+            }
+          } else {
+            state.tapes.push({
+              id: uid('tp'),
+              title: title,
+              startDate: range[0],
+              endDate: range[1],
+              pattern: pattern,
+              notes: notes,
+              done: done
+            });
+          }
+          state.isSample = false;
+          CozySound.playTapeRip();
+          saveState();
+          closeAllModals();
+          renderPaper();
+        });
+
+        document.getElementById('tapeDeleteBtn').addEventListener('click', function () {
+          if (!state.editingTapeId) return;
+          pushUndo();
+          state.tapes = state.tapes.filter(function (t) { return t.id !== state.editingTapeId; });
+          CozySound.playTapeRip();
+          saveState();
+          closeAllModals();
+          renderPaper();
+        });
+
+        ['dayModalBackdrop', 'tapeModalBackdrop', 'misogiModalBackdrop', 'shareModalBackdrop'].forEach(function (id) {
+          const bd = document.getElementById(id);
+          bd.addEventListener('click', function (e) { if (e.target === bd) closeAllModals(); });
+        });
+        document.getElementById('closeShareModalBtn').addEventListener('click', closeAllModals);
+        document.getElementById('shareDeskBtn').addEventListener('click', openShareModal);
+        document.getElementById('menuSwitchCleanBtn').addEventListener('click', function () {
+          closeDeskMenu();
+          if (shareState.calId) {
+            const ro = shareState.role === 'viewer' && shareState.readToken ? ('?ro=' + encodeURIComponent(shareState.readToken)) : '';
+            window.location.href = '/c/' + encodeURIComponent(shareState.calId) + ro;
+          } else {
+            window.location.href = './index.html';
+          }
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(function () { syncCanvasSizeAndRedraw(); });
+          ro.observe(document.getElementById('paperSheet'));
+        }
+        window.addEventListener('resize', syncCanvasSizeAndRedraw);
+
+        window.addEventListener('themechange', applyAmbiance);
+        if (window.matchMedia) {
+          const mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) mq.addEventListener('change', applyAmbiance);
+        }
+
+        document.addEventListener('keydown', function (e) {
+          const mod = e.ctrlKey || e.metaKey;
+          if (mod && e.key.toLowerCase() === 'z') {
+            const tag = (e.target && e.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea') return;
+            e.preventDefault();
+            if (e.shiftKey) performRedo(); else performUndo();
+          } else if (e.key === 'Escape') {
+            closeAllModals();
+            closeDeskMenu();
+          }
+        });
+      }
+
+      // =========================================================================
+      // Shared Cozy Desk & Live SSE Sync
+      // =========================================================================
+      function updateShareBadge() {
+        const dot = document.getElementById('shareDeskDot');
+        const lbl = document.getElementById('shareDeskLabel');
+        if (!dot || !lbl) return;
+        if (shareState.calId) {
+          dot.style.display = 'inline-block';
+          dot.style.background = shareState.role === 'viewer' ? '#B8822E' : 'var(--success)';
+          lbl.textContent = shareState.role === 'viewer'
+            ? 'View Only'
+            : ('Shared (' + shareState.members.length + '/' + shareState.maxMembers + ')');
+        } else {
+          dot.style.display = 'none';
+          lbl.textContent = 'Share';
+        }
+      }
+
+      function applyRemoteDesk(cal, role) {
+        shareState.isRemoteApplying = true;
+        try {
+          shareState.calId = cal.id;
+          shareState.role = role || shareState.role;
+          if (cal.readToken) shareState.readToken = cal.readToken;
+          shareState.title = cal.title || shareState.title;
+          shareState.version = cal.version || 1;
+          shareState.maxMembers = cal.maxMembers || 12;
+          shareState.members = Array.isArray(cal.members) ? cal.members : [];
+          if (cal.desk && typeof cal.desk === 'object') {
+            state.tapes = Array.isArray(cal.desk.tapes) ? cal.desk.tapes : [];
+            state.stamps = Array.isArray(cal.desk.stamps) ? cal.desk.stamps : [];
+            state.stickies = Array.isArray(cal.desk.stickies) ? cal.desk.stickies : [];
+            state.strokes = Array.isArray(cal.desk.strokes) ? cal.desk.strokes : [];
+            state.dayNotes = cal.desk.dayNotes && typeof cal.desk.dayNotes === 'object' ? cal.desk.dayNotes : {};
+            state.misogiByYear = cal.desk.misogiByYear && typeof cal.desk.misogiByYear === 'object' ? cal.desk.misogiByYear : {};
+            state.isSample = false;
+          }
+          updateShareBadge();
+          renderAll();
+          if (document.getElementById('shareModalBackdrop').classList.contains('open')) {
+            renderShareModal();
+          }
+        } finally {
+          shareState.isRemoteApplying = false;
+        }
+      }
+
+      function connectDeskSse() {
+        if (shareState.eventSource) { shareState.eventSource.close(); shareState.eventSource = null; }
+        if (!shareState.calId || typeof EventSource === 'undefined') return;
+        const es = new EventSource('/api/calendars/' + encodeURIComponent(shareState.calId) + '/events');
+        es.addEventListener('update', function (ev) {
+          try {
+            const p = JSON.parse(ev.data || '{}');
+            if (p.version && p.version > shareState.version) {
+              fetchRemoteDesk(shareState.calId, shareState.readToken, true);
+              showToast('Updated by ' + (p.updatedBy || 'a collaborator'));
+            }
+          } catch (e) {}
+        });
+        es.addEventListener('members', function (ev) {
+          try {
+            const p = JSON.parse(ev.data || '{}');
+            if (Array.isArray(p.members)) {
+              shareState.members = p.members;
+              updateShareBadge();
+              if (document.getElementById('shareModalBackdrop').classList.contains('open')) renderShareModal();
+            }
+          } catch (e) {}
+        });
+        shareState.eventSource = es;
+      }
+
+      function scheduleRemotePush() {
+        if (shareState.syncTimer) clearTimeout(shareState.syncTimer);
+        shareState.syncTimer = setTimeout(pushDeskToRemote, 350);
+      }
+
+      function pushDeskToRemote() {
+        if (!shareState.calId || shareState.role !== 'editor' || typeof fetch !== 'function') return;
+        fetch('/api/calendars/' + encodeURIComponent(shareState.calId), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            memberId: shareState.memberId,
+            memberName: shareState.memberName || 'Friend',
+            version: shareState.version,
+            section: 'desk',
+            data: {
+              tapes: state.tapes,
+              stamps: state.stamps,
+              stickies: state.stickies,
+              strokes: state.strokes,
+              dayNotes: state.dayNotes,
+              misogiByYear: state.misogiByYear
+            }
+          })
+        }).then(function (r) {
+          return r.json().then(function (d) { return { status: r.status, data: d }; });
+        }).then(function (res) {
+          if (res.status === 200) {
+            shareState.version = res.data.version;
+            if (Array.isArray(res.data.members)) shareState.members = res.data.members;
+            updateShareBadge();
+          } else if (res.status === 409 && res.data && res.data.calendar) {
+            applyRemoteDesk(res.data.calendar, 'editor');
+            showToast('Synced newer changes from a collaborator');
+          }
+        }).catch(function () {});
+      }
+
+      function fetchRemoteDesk(calId, roToken, silent) {
+        if (typeof fetch !== 'function') return Promise.resolve();
+        const qs = roToken
+          ? ('?ro=' + encodeURIComponent(roToken))
+          : ('?memberId=' + encodeURIComponent(shareState.memberId) + '&memberName=' + encodeURIComponent(shareState.memberName || 'Friend'));
+        return fetch('/api/calendars/' + encodeURIComponent(calId) + qs)
+          .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (res) {
+            if (res.status === 200 && res.data && res.data.calendar) {
+              if (roToken) shareState.readToken = roToken;
+              applyRemoteDesk(res.data.calendar, res.data.role);
+              if (!shareState.eventSource) connectDeskSse();
+              if (!silent) showToast(res.data.role === 'viewer' ? 'Opened shared desk (View Only)' : 'Connected to shared Cozy Desk');
+            } else {
+              showToast((res.data && res.data.message) || 'Could not open shared desk');
+            }
+          }).catch(function () {
+            if (!silent) showToast('Server unavailable — staying in local mode');
+          });
+      }
+
+      function openShareModal() {
+        closeAllModals();
+        renderShareModal();
+        document.getElementById('shareModalBackdrop').classList.add('open');
+      }
+
+      function copyDeskLink(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast('Link copied!'); }).catch(function () { showToast(text); });
+        } else {
+          showToast(text);
+        }
+      }
+
+      function renderShareModal() {
+        const body = document.getElementById('shareModalBody');
+        body.innerHTML = '';
+
+        body.appendChild(el('label', 'field-label', 'Your display name'));
+        const nameIn = el('input', 'field-box');
+        nameIn.type = 'text';
+        nameIn.value = shareState.memberName;
+        nameIn.placeholder = 'e.g., Alex, Sam...';
+        nameIn.addEventListener('change', function () {
+          shareState.memberName = nameIn.value.trim();
+          safeStorage.set('big_year_member_name', shareState.memberName);
+          if (shareState.calId && shareState.role === 'editor') pushDeskToRemote();
+        });
+        body.appendChild(nameIn);
+
+        if (!shareState.calId) {
+          const createForm = el('form');
+          createForm.style.display = 'flex';
+          createForm.style.flexDirection = 'column';
+          createForm.style.gap = '8px';
+          createForm.style.padding = '10px';
+          createForm.style.borderRadius = '10px';
+          createForm.style.background = 'var(--paper-subtle)';
+          createForm.appendChild(el('div', 'field-label', 'Share this Cozy Desk (up to 12 people)'));
+          const titleIn = el('input', 'field-box');
+          titleIn.type = 'text';
+          titleIn.value = 'Our ' + state.year + ' Cozy Desk';
+          createForm.appendChild(titleIn);
+          const createBtn = el('button', 'btn-terracotta', 'Create Shared Desk Link');
+          createBtn.type = 'submit';
+          createBtn.style.justifyContent = 'center';
+          createForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            shareState.memberName = nameIn.value.trim() || 'Host';
+            safeStorage.set('big_year_member_name', shareState.memberName);
+            fetch('/api/calendars', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                title: titleIn.value.trim() || ('Our ' + state.year + ' Cozy Desk'),
+                memberId: shareState.memberId,
+                memberName: shareState.memberName,
+                desk: {
+                  tapes: state.tapes, stamps: state.stamps, stickies: state.stickies,
+                  strokes: state.strokes, dayNotes: state.dayNotes, misogiByYear: state.misogiByYear
+                }
+              })
+            }).then(function (r) { return r.json(); }).then(function (res) {
+              if (res && res.calendar) {
+                window.history.replaceState({}, '', '/desk/c/' + res.calendar.id);
+                applyRemoteDesk(res.calendar, 'editor');
+                connectDeskSse();
+                renderShareModal();
+                showToast('Shared Cozy Desk created!');
+              }
+            }).catch(function () {
+              showToast('Start server (npm start) to enable live sharing');
+            });
+          });
+          createForm.appendChild(createBtn);
+          body.appendChild(createForm);
+
+          const joinForm = el('form');
+          joinForm.style.display = 'flex';
+          joinForm.style.flexDirection = 'column';
+          joinForm.style.gap = '8px';
+          joinForm.style.padding = '10px';
+          joinForm.style.borderRadius = '10px';
+          joinForm.style.background = 'var(--paper-subtle)';
+          joinForm.appendChild(el('div', 'field-label', 'Or join an existing shared calendar'));
+          const codeIn = el('input', 'field-box');
+          codeIn.type = 'text';
+          codeIn.placeholder = 'Paste share link or code...';
+          joinForm.appendChild(codeIn);
+          const joinBtn = el('button', 'btn-wood', 'Join Shared Desk');
+          joinBtn.type = 'submit';
+          joinBtn.style.justifyContent = 'center';
+          joinForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const raw = codeIn.value.trim();
+            if (!raw) return;
+            let calId = raw;
+            let ro = null;
+            const m = /\/(?:desk\/)?c\/([a-zA-Z0-9_-]+)/.exec(raw);
+            if (m) calId = m[1];
+            const roM = /[?&]ro=([a-zA-Z0-9_-]+)/.exec(raw);
+            if (roM) ro = roM[1];
+            shareState.memberName = nameIn.value.trim() || 'Friend';
+            safeStorage.set('big_year_member_name', shareState.memberName);
+            window.history.replaceState({}, '', '/desk/c/' + encodeURIComponent(calId) + (ro ? '?ro=' + encodeURIComponent(ro) : ''));
+            fetchRemoteDesk(calId, ro, false).then(renderShareModal);
+          });
+          joinForm.appendChild(joinBtn);
+          body.appendChild(joinForm);
+          return;
+        }
+
+        const info = el('div');
+        info.style.display = 'flex';
+        info.style.flexDirection = 'column';
+        info.style.gap = '8px';
+        info.style.padding = '10px';
+        info.style.borderRadius = '10px';
+        info.style.background = 'var(--paper-subtle)';
+        info.appendChild(el('div', 'field-label', shareState.title + ' · ' + shareState.members.length + '/' + shareState.maxMembers + ' people'));
+
+        const memWrap = el('div');
+        memWrap.style.display = 'flex';
+        memWrap.style.flexWrap = 'wrap';
+        memWrap.style.gap = '6px';
+        for (let i = 0; i < shareState.members.length; i++) {
+          const m = shareState.members[i];
+          const chip = el('span', 'nib-btn', '● ' + m.name);
+          chip.style.borderColor = m.color || 'var(--accent)';
+          memWrap.appendChild(chip);
+        }
+        info.appendChild(memWrap);
+
+        const deskUrl = window.location.origin + '/desk/c/' + shareState.calId;
+        if (shareState.role === 'editor') {
+          const cEdit = el('button', 'btn-terracotta', 'Copy Collaborator Link (Can Edit)');
+          cEdit.type = 'button';
+          cEdit.style.justifyContent = 'center';
+          cEdit.addEventListener('click', function () { copyDeskLink(deskUrl); });
+          info.appendChild(cEdit);
+
+          if (shareState.readToken) {
+            const cRo = el('button', 'btn-wood', 'Copy View-Only Link');
+            cRo.type = 'button';
+            cRo.style.justifyContent = 'center';
+            cRo.addEventListener('click', function () { copyDeskLink(deskUrl + '?ro=' + shareState.readToken); });
+            info.appendChild(cRo);
+          }
+        }
+        body.appendChild(info);
+
+        const leaveBtn = el('button', 'btn-wood', 'Leave Shared Desk (Keep Local Copy)');
+        leaveBtn.type = 'button';
+        leaveBtn.style.color = 'var(--accent)';
+        leaveBtn.style.justifyContent = 'center';
+        leaveBtn.addEventListener('click', function () {
+          const oldId = shareState.calId;
+          if (shareState.eventSource) { shareState.eventSource.close(); shareState.eventSource = null; }
+          shareState.calId = null; shareState.readToken = null; shareState.role = 'editor'; shareState.members = [];
+          window.history.replaceState({}, '', '/desk');
+          saveState();
+          updateShareBadge();
+          closeAllModals();
+          showToast('Saved local copy and left shared desk');
+          if (oldId && typeof fetch === 'function') {
+            fetch('/api/calendars/' + encodeURIComponent(oldId) + '/leave', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ memberId: shareState.memberId })
+            }).catch(function () {});
+          }
+        });
+        body.appendChild(leaveBtn);
+      }
+
+      function initShareFromUrl() {
+        if (typeof window === 'undefined' || !window.location) return;
+        const m = /^\/desk\/c\/([a-zA-Z0-9_-]{6,32})/.exec(window.location.pathname || '');
+        const params = new URLSearchParams(window.location.search || '');
+        const calId = (m && m[1]) || params.get('cal');
+        const ro = params.get('ro');
+        if (calId) fetchRemoteDesk(calId, ro, false);
+        else updateShareBadge();
+      }
+
+      loadState();
+      initEvents();
+      renderAll();
+      initShareFromUrl();
+    })();
+  </script>
+</body>
+</html>
